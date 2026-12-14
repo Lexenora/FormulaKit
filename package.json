@@ -95,8 +95,9 @@
   ],
   "agentsUpstream": {
     "schema": 1,
-    "upstreamRepository": "jcempro/agents.md",
+    "upstreamRepository": "Axiotrel/agents.md",
     "predecessorRepositories": [
+      "jcempro/agents.md",
       "JeanCarloEM/agents.md"
     ]
   },
@@ -230,7 +231,13 @@
     "agent:convert": "node .ia.rules/core/runtime/scripts/repo-tools.js agent:convert",
     "agent:validate-data": "node .ia.rules/core/runtime/scripts/repo-tools.js agent:validate-data",
     "agent:index-data": "node .ia.rules/core/runtime/scripts/repo-tools.js agent:index-data",
-    "agent:query-data": "node .ia.rules/core/runtime/scripts/repo-tools.js agent:query-data"
+    "agent:query-data": "node .ia.rules/core/runtime/scripts/repo-tools.js agent:query-data",
+    "agent:units": "node .ia.rules/core/runtime/scripts/unit-manager.js",
+    "agent:long-run": "node .ia.rules/core/runtime/scripts/long-running.js",
+    "agent:visual": "node .ia.rules/core/runtime/scripts/visual-evidence.js",
+    "agent:state": "node .ia.rules/core/runtime/scripts/state-manager.js",
+    "agent:editorial": "node .ia.rules/core/runtime/scripts/editorial-authoring.js",
+    "agent:spoken": "node .ia.rules/core/runtime/scripts/spoken-normalization.js"
   },
   "devDependencies": {
     "@microsoft/tsdoc": "0.16.0",

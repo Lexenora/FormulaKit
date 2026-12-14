@@ -13,13 +13,15 @@ const path = require("path");
 
 const { createZipFromDirectory } = require("./archive");
 const { loadConfiguration } = require("./configuration");
-const { buildDistributionMap, distributionMapFileName, distributionMapRelativePath, validateDistributionMap } = require("./distribution-map");
+const { deliverSessionContext } = require("./context-session-cache");
+const { RELEASE_METADATA, buildDistributionMap, createReleaseMetadata, readReleaseMetadata, distributionMapFileName, distributionMapRelativePath, validateDistributionMap } = require("./distribution-map");
 const { validateRefusedDecisions } = require("./refused-decisions");
 const { resolveExistingReleaseTrigger } = require("./release-trigger-policy");
 const { filterOutput } = require("./to-ia");
 const { runPackageRegistryLifecycle } = require("../../../scenarios/release/scripts/package-registry");
 const { runReleaseHook } = require("../../../scenarios/release/scripts/release-hooks");
-const { assertRepositoryGit, assertRepositoryTarget, resolveRepositoryBoundary } = require("./repository-boundary");
+const { assertRepositoryGit, assertRepositoryTarget, replaceRepositoryFile, resolveRepositoryBoundary } = require("./repository-boundary");
+const { loadCatalog, sha256, validateDescriptor } = require("./unit-manager");
 
 const RUNTIME_ROOT = path.resolve(__dirname, "..", "..", "..", "..");
 // FIX-BUG: o mesmo runtime executa na fonte src/.ia.rules e no pacote .ia.rules.
@@ -49,6 +51,7 @@ const SOURCE_DISTRIBUTION_PROFILES = new Set([
   "generated-release",
 ]);
 const LEGACY_UPDATE_BRIDGE_CONDITION = "legacy-update-bridge";
+const LEGACY_UPDATE_ENTRY = "scripts/.agents/update-agents.js";
 const LEGACY_UPDATE_EXTENSIONS = new Set([".js", ".json", ".md"]);
 const LEGACY_UPDATE_TARGETS = new Map([
   ["scripts/.agents/bootstrap/core/contracts.md", ".agents/core/contracts.md"],
@@ -270,7 +273,7 @@ Object.assign(COMMANDS, {
   },
   "agent:context": {
     description: "gera contexto executivo compacto",
-    run: context,
+    run: (args) => context(args),
     status: "available",
   },
   "agent:workspace": {
@@ -468,6 +471,7 @@ function buildIndex() {
       path: toPosix(path.join("src", entry.path)),
       profile: entry.profile,
       ...(entry.language ? { language: entry.language } : {}),
+      ...(entry.unit ? { unit: entry.unit } : {}),
     };
     if (!entry.artifact) return [source];
     return [source, {
@@ -501,6 +505,7 @@ function buildIndex() {
       path: toPosix(path.relative(ROOT_DIR, SOURCE_DISTRIBUTION_MANIFEST_PATH)),
       version: sourceManifest.version,
     },
+    units: buildUnitIndex(SRC_DIR),
   };
   index.update = createGovernanceManifest(buildDistributionFiles(index), distributionContent);
   index.update.files.push({
@@ -543,6 +548,10 @@ function validateSourceDistributionManifest(manifest, sourceRoot) {
       !Array.isArray(entry.roles) || entry.roles.length === 0 ||
       !Array.isArray(entry.validation) || entry.validation.length === 0) {
       throw new Error(`MANIFESTO_FONTE_ENTRADA_INVALIDA:${JSON.stringify(entry)}`);
+    }
+    if (entry.unit && (!entry.unit.id || !["skill", "subagent", "adapter", "catalog"].includes(entry.unit.kind) ||
+      !entry.unit.version || !entry.unit.license || !entry.unit.trust || !Array.isArray(entry.unit.clients))) {
+      throw new Error(`MANIFESTO_FONTE_UNIDADE_INVALIDA:${entry.path}`);
     }
     entry.path = normalizeSourceDistributionPath(entry.path, "origem");
     entry.destination = normalizeSourceDistributionPath(entry.destination, "destino");
@@ -588,7 +597,33 @@ function validateSourceDistributionManifest(manifest, sourceRoot) {
   if (physical.length !== sources.size) {
     throw new Error(`MANIFESTO_FONTE_NAO_EXAUSTIVO:physical=${physical.length}:declared=${sources.size}`);
   }
+  validateCommonJsArtifactBoundaries(manifest.entries, sourceRoot);
   return manifest;
+}
+
+/** Garante que todo JavaScript CommonJS gerado permaneça sob pacote explicitamente CommonJS. */
+function validateCommonJsArtifactBoundaries(entries, sourceRoot) {
+  const byDestination = new Map(entries.map((entry) => [entry.destination, entry]));
+  const boundaries = new Map([
+    [".ia.rules/", ".ia.rules/package.json"],
+    ["scripts/.agents/", "scripts/.agents/package.json"],
+  ]);
+  for (const entry of entries.filter((candidate) => candidate.artifact && candidate.artifact.format === "commonjs")) {
+    const artifactPath = entry.artifact.destination;
+    const matched = [...boundaries.entries()].find(([prefix]) => artifactPath.startsWith(prefix));
+    if (!matched) throw new Error(`MANIFESTO_FONTE_FRONTEIRA_COMMONJS_AUSENTE:${artifactPath}`);
+    const boundaryEntry = byDestination.get(matched[1]);
+    if (!boundaryEntry) throw new Error(`MANIFESTO_FONTE_FRONTEIRA_COMMONJS_AUSENTE:${artifactPath}:${matched[1]}`);
+    let boundary;
+    try {
+      boundary = JSON.parse(fs.readFileSync(path.join(sourceRoot, boundaryEntry.path), "utf8"));
+    } catch (error) {
+      throw new Error(`MANIFESTO_FONTE_FRONTEIRA_COMMONJS_INVALIDA:${matched[1]}:${error.message}`);
+    }
+    if (!boundary || boundary.type !== "commonjs") {
+      throw new Error(`MANIFESTO_FONTE_FRONTEIRA_COMMONJS_INVALIDA:${matched[1]}`);
+    }
+  }
 }
 
 /** Executa normalizeSourceDistributionPath no fluxo deste módulo; centraliza contrato reutilizável e preserva validações do chamador. */
@@ -624,6 +659,10 @@ function buildDist(options = {}) {
   writeJsonMinified(DISTRIBUTION_PACKAGE_PATH, buildDistributionPackage());
   const effectiveVersion = releaseVersion || readPackageVersion();
   const distributionMapPath = distributionMapRelativePath(effectiveVersion);
+  const generatedMetadata = [RELEASE_METADATA.version, RELEASE_METADATA.package, RELEASE_METADATA.manifest]
+    .map((relativePath) => ({ name: path.posix.basename(relativePath), path: relativePath, profile: "generated-release" }));
+  fs.writeFileSync(path.join(DIST_DIR, RELEASE_METADATA.version), `${effectiveVersion}\n`, "utf8");
+  fs.copyFileSync(DISTRIBUTION_PACKAGE_PATH, path.join(DIST_DIR, RELEASE_METADATA.package));
 
   const releaseIndex = {
     files: [...files.map(({ condition, name, path: releasePath, profile, sourcePath }) => ({
@@ -644,7 +683,8 @@ function buildDist(options = {}) {
       name: distributionMapFileName(effectiveVersion),
       path: distributionMapPath,
       profile: "generated-release",
-    }],
+    }, ...generatedMetadata],
+    releaseMetadata: { format: RELEASE_METADATA.format, manifest: RELEASE_METADATA.manifest, version: effectiveVersion },
     distributionMap: {
       format: "agents-distribution-map/v1",
       path: distributionMapPath,
@@ -652,6 +692,7 @@ function buildDist(options = {}) {
     },
     root: ".",
     schema: 1,
+    units: index.units,
   };
   if (releaseNotes) {
     guardTarget(RELEASE_NOTE_PATH, { allowHardlink: true });
@@ -671,10 +712,17 @@ function buildDist(options = {}) {
       notesSha256: crypto.createHash("sha256").update(releaseNotes, "utf8").digest("hex"),
       previousRelease: preservedRelease.previousRelease || preservedRelease.baseTag || "",
       issues: releaseIssueLinks(releaseVersion),
+      ...((options.documentation || preservedRelease.documentation) ? { documentation: options.documentation || preservedRelease.documentation } : {}),
       tag: `v${releaseVersion}`,
       version: releaseVersion,
     };
   }
+  const metadataInventory = createGovernanceManifest(
+    releaseIndex.files.filter((entry) => !["release.json", "release-note.txt", distributionMapPath, RELEASE_METADATA.manifest].includes(entry.path)),
+    (entry) => fs.readFileSync(path.join(DIST_DIR, entry.path)),
+    { installedSource: true },
+  );
+  writeJsonMinified(path.join(DIST_DIR, RELEASE_METADATA.manifest), createReleaseMetadata(metadataInventory, effectiveVersion));
   releaseIndex.canonicalUpdate = createGovernanceManifest(
     releaseIndex.files.filter((entry) => !["release.json", "release-note.txt", distributionMapPath].includes(entry.path)),
     (entry) => fs.readFileSync(path.join(DIST_DIR, entry.path)),
@@ -697,6 +745,7 @@ function buildDist(options = {}) {
     })),
     rootDir: DIST_DIR,
     selfPath: distributionMapPath,
+    units: releaseIndex.units,
     version: effectiveVersion,
   });
   fs.mkdirSync(path.dirname(path.join(DIST_DIR, distributionMapPath)), { recursive: true });
@@ -727,7 +776,29 @@ function buildDistributionFiles(index) {
     profile: file.profile,
     runtime: file.runtime || null,
     sourcePath: file.path,
+    unit: file.unit || null,
   })).sort((a, b) => a.path.localeCompare(b.path, "en"));
+}
+
+/** Gera índice de unidades com hashes efetivos, origem e suporte declarado. */
+function buildUnitIndex(rootDir) {
+  const catalog = loadCatalog(rootDir);
+  return catalog.units.map((unit) => {
+    const descriptorPath = path.join(rootDir, unit.descriptor);
+    const descriptor = validateDescriptor(JSON.parse(fs.readFileSync(descriptorPath, "utf8")), unit.kind);
+    const sourcePath = path.join(rootDir, unit.source);
+    const sources = [...new Set([descriptorPath, ...(fs.statSync(sourcePath).isDirectory() ? listFiles(sourcePath) : [sourcePath])])];
+    const hash = crypto.createHash("sha256");
+    for (const filePath of sources.sort((a, b) => a.localeCompare(b, "en"))) {
+      hash.update(toPosix(path.relative(rootDir, filePath))); hash.update("\0"); hash.update(fs.readFileSync(filePath)); hash.update("\0");
+    }
+    return {
+      id: unit.id, kind: unit.kind, schema: descriptor.schema, version: descriptor.version,
+      origin: descriptor.origin, license: descriptor.license, trust: descriptor.trust,
+      clients: descriptor.clients, destinations: unit.destinations, precedence: descriptor.precedence,
+      sha256: hash.digest("hex"),
+    };
+  }).sort((a, b) => a.id.localeCompare(b.id, "en"));
 }
 
 /** Executa copyDistributionFile no fluxo deste módulo; centraliza contrato reutilizável e preserva validações do chamador. */
@@ -766,9 +837,19 @@ function transpileTypeScript(sourcePath, options = {}) {
     target: "node24",
     treeShaking: true,
   };
-  const code = options.bundle
-    ? esbuild.buildSync({ ...common, bundle: true, entryPoints: [sourcePath], write: false }).outputFiles[0].text
-    : esbuild.transformSync(source, { ...common, loader: "ts" }).code;
+  let code;
+  if (options.bundle) {
+    const build = esbuild.buildSync({ ...common, bundle: true, entryPoints: [sourcePath], metafile: true, write: false });
+    code = build.outputFiles[0].text;
+    const dependencies = new Set(Object.keys(build.metafile.inputs).map(file =>
+      file.replace(/\\/gu, "/").match(/(?:^|\/)node_modules\/((?:@[^/]+\/)?[^/]+)/u)?.[1]).filter(Boolean));
+    for (const name of [...dependencies].sort()) {
+      const dir = path.join(ROOT_DIR, "node_modules", name);
+      const license = fs.readdirSync(dir).find(file => /^licen[sc]e(?:[.-].*)?$/iu.test(file));
+      if (!license) throw new Error("LICENCA_DEPENDENCIA_AUSENTE:" + name);
+      code += "\n/*! " + name + "\n" + fs.readFileSync(path.join(dir, license), "utf8").replace(/\r\n/gu, "\n").replace(/\*\//gu, "* /") + "\n*/";
+    }
+  } else code = esbuild.transformSync(source, { ...common, loader: "ts" }).code;
   return `${distributionBanner()}\n// Gerado de: ${toPosix(options.sourceLabel || path.relative(ROOT_DIR, sourcePath))}; TypeScript 7.0.2 + esbuild 0.28.1; Node 24+.\n\n${code.trim()}\n`;
 }
 
@@ -781,10 +862,19 @@ function syncActiveRuntime() {
     const targetPath = path.join(ROOT_DIR, entry.artifact.destination);
     guardTarget(targetPath, { allowHardlink: true });
     fs.mkdirSync(path.dirname(targetPath), { recursive: true });
-    fs.writeFileSync(targetPath, transpileTypeScript(sourcePath, {
+    replaceRepositoryFile(REPOSITORY_BOUNDARY, targetPath, transpileTypeScript(sourcePath, {
+      bundle: Boolean(entry.artifact.bundle),
       minify: true,
       sourceLabel: toPosix(path.join("src", entry.path)),
-    }), "utf8");
+    }));
+    generated += 1;
+  }
+  for (const entry of manifest.entries.filter((item) => item.unit && !item.artifact)) {
+    const sourcePath = path.join(SRC_DIR, entry.path);
+    const targetPath = path.join(ROOT_DIR, entry.destination);
+    guardTarget(targetPath, { allowHardlink: true });
+    fs.mkdirSync(path.dirname(targetPath), { recursive: true });
+    replaceRepositoryFile(REPOSITORY_BOUNDARY, targetPath, fs.readFileSync(sourcePath));
     generated += 1;
   }
   return generated;
@@ -925,6 +1015,7 @@ function buildDistributionPackage() {
     files: [".ia.rules/", "AGENTS.md", "INIT-REPO.md", "release.json"],
     license: source.license || "MPL-2.0",
     description: source.description || "Governanca operacional portavel para agentes IA.",
+    ...Object.fromEntries(["repository", "homepage", "bugs", "author"].filter((key) => source[key]).map((key) => [key, source[key]])),
     main: source.main || "AGENTS.md",
     ...(source["agentsUpstream"] ? { agentsUpstream: source["agentsUpstream"] } : {}),
     scripts,
@@ -1027,6 +1118,8 @@ function verifyInstalledGovernance() {
   }
   const installed = new Set();
   for (const entry of sourceManifest.entries) {
+    // Bridges transitórios pertencem ao ZIP de handoff, não à instalação moderna.
+    if (entry.condition === LEGACY_UPDATE_BRIDGE_CONDITION && entry.profile === "consumer-bootstrap") continue;
     for (const destination of [entry.destination, entry.artifact && entry.artifact.destination].filter(Boolean)) {
       const normalized = normalizeSourceDistributionPath(destination, "destination");
       if (installed.has(normalized)) throw new Error(`MANIFESTO_INSTALADO_DESTINO_DUPLICADO:${normalized}`);
@@ -1096,7 +1189,18 @@ function testAll() {
   runProcess(process.execPath, [path.join(ROOT_DIR, "test", "consumer-verify.test.js")]);
   runProcess(process.execPath, [path.join(ROOT_DIR, "test", "updater-git-state.test.js")]);
   runProcess(process.execPath, [path.join(ROOT_DIR, "test", "handoff-fallback.test.js")]);
-  return ok("TEST_OK", { suites: 23 });
+  runProcess(process.execPath, [path.join(ROOT_DIR, "test", "governance-evolution.test.js")]);
+  runProcess(process.execPath, [path.join(ROOT_DIR, "test", "editorial-authoring.test.js")]);
+  runProcess(process.execPath, [path.join(ROOT_DIR, "test", "editorial-review.test.js")]);
+  runProcess(process.execPath, [path.join(ROOT_DIR, "test", "spoken-normalization.test.js")]);
+  runProcess(process.execPath, [path.join(ROOT_DIR, "test", "editorial-tts-integration.test.js")]);
+  runProcess(process.execPath, [path.join(ROOT_DIR, "test", "context-cost-audit.test.js")]);
+  runProcess(process.execPath, [path.join(ROOT_DIR, "test", "context-cost-report.test.js")]);
+  runProcess(process.execPath, [path.join(ROOT_DIR, "test", "context-session-cache.test.js")]);
+  runProcess(process.execPath, [path.join(ROOT_DIR, "test", "context-command-cache.test.js")]);
+  runProcess(process.execPath, [path.join(ROOT_DIR, "test", "state-request.test.js")]);
+  runProcess(process.execPath, [path.join(ROOT_DIR, "test", "documentation-consumer.test.js")]);
+  return ok("TEST_OK", { suites: 34 });
 }
 
 /** Executa validateIndex no fluxo deste módulo; centraliza contrato reutilizável e preserva validações do chamador. */
@@ -1170,6 +1274,10 @@ function hasExactPathCase(root, relativePath) {
 /** Executa validateDist no fluxo deste módulo; centraliza contrato reutilizável e preserva validações do chamador. */
 function validateDist() {
   assertFile(path.join(DIST_DIR, "AGENTS.md"), "dist/AGENTS.md ausente.");
+  assertFile(path.join(DIST_DIR, ".ia.rules", "package.json"), "dist/.ia.rules/package.json ausente.");
+  if (JSON.parse(fs.readFileSync(path.join(DIST_DIR, ".ia.rules", "package.json"), "utf8")).type !== "commonjs") {
+    throw new Error("dist/.ia.rules/package.json nao declara fronteira CommonJS.");
+  }
   assertFile(path.join(DIST_DIR, ".ia.rules", "core", "contracts.md"), "dist/.ia.rules/core/contracts.md ausente.");
   assertFile(path.join(DIST_DIR, ".ia.rules", "core", "update", "scenario.md"), "dist/.ia.rules/core/update/scenario.md ausente.");
   assertFile(path.join(DIST_DIR, ".ia.rules", "core", "concepts", "microconceitos.md"), "dist/.ia.rules/core/concepts/microconceitos.md ausente.");
@@ -1186,6 +1294,8 @@ function validateDist() {
   assertFile(DISTRIBUTION_PACKAGE_PATH, "dist/package.json ausente.");
   assertFile(RELEASE_PATH, "dist/release.json ausente.");
   const release = JSON.parse(fs.readFileSync(RELEASE_PATH, "utf8"));
+  if (!release.releaseMetadata) throw new Error("RELEASE_METADATA_DESCRITOR_AUSENTE");
+  readReleaseMetadata(DIST_DIR, release);
   if (release.root !== "." || !Array.isArray(release.files)) {
     throw new Error("dist/release.json invalido.");
   }
@@ -1232,6 +1342,9 @@ function validateDist() {
   }
   if (!release.update.files.some((entry) => entry.path === "scripts/.agents/autoupdate.js")) {
     throw new Error("dist/release.json:update omite bridge versionavel pelo coletor fisico.");
+  }
+  if (!release.update.files.some((entry) => entry.path === LEGACY_UPDATE_ENTRY)) {
+    throw new Error("dist/release.json:update omite entrypoint carregado por dispatchers historicos.");
   }
 }
 
@@ -1395,6 +1508,10 @@ function cleanGeneratedArtifacts() {
 
 /** Executa repairGeneratedArtifacts no fluxo deste módulo; centraliza contrato reutilizável e preserva validações do chamador. */
 function repairGeneratedArtifacts() {
+  if (repositoryProfile() === "consumer") {
+    runNodeScript(path.join(".ia.rules", "core", "runtime", "scripts", "autoupdate.js"), ["--force"]);
+    return verifyInstalledGovernance();
+  }
   const index = buildIndex();
   writeJsonMinified(INDEX_PATH, index);
   runNodeScript(path.join(".ia.rules", "core", "runtime", "scripts", "generate-agents-status.js"));
@@ -1418,6 +1535,7 @@ function setup() {
 
 /** Executa doctor no fluxo deste módulo; centraliza contrato reutilizável e preserva validações do chamador. */
 function doctor() {
+  if (repositoryProfile() === "consumer") verifyInstalledGovernance();
   const scripts = readPackageScripts();
   const commandSummary = summarizeCommands(scripts);
   const published = fs.existsSync(path.join(ROOT_DIR, ".ia.rules"));
@@ -1434,13 +1552,84 @@ function doctor() {
 }
 
 /** Executa context no fluxo deste módulo; centraliza contrato reutilizável e preserva validações do chamador. */
-function context() {
+function context(args = []) {
   const index = buildIndex();
   const log = runProcess("git", ["log", "--oneline", "-5"], { optional: true }).stdout.trim().split(/\r?\n/u).filter(Boolean);
-  return ok("CONTEXT_OK", {
+  const common = {
     branch: runProcess("git", ["branch", "--show-current"], { optional: true }).stdout.trim(),
     latestCommits: log,
-    normativeFiles: index.files,
+  };
+  const options = parseContextArguments(args);
+  if (!options.explicit && !options.sessionId) return ok("CONTEXT_OK", { ...common, normativeFiles: index.files });
+  const delivery = deliverSessionContext({
+    enabled: options.enabled,
+    reset: options.reset,
+    rootDir: ROOT_DIR,
+    sessionId: options.sessionId,
+    tokenizer: "utf8-json-bytes/4-ceil-estimate",
+    units: contextCacheUnits(index),
+  });
+  const misses = delivery.units.filter((unit) => unit.status === "miss");
+  const hits = delivery.units.filter((unit) => unit.status === "hit");
+  return ok("CONTEXT_OK", {
+    ...common,
+    contextCache: {
+      ...delivery.cache,
+      ...delivery.metrics,
+      invalidated: misses.filter((unit) => !["cold-context", "cache-disabled"].includes(unit.reason)).map((unit) => ({ id: unit.id, reason: unit.reason })),
+      removed: delivery.removed,
+      reusedFingerprint: hits.length ? crypto.createHash("sha256").update(hits.map((unit) => `${unit.id}:${unit.fingerprint}`).sort().join("\n"), "utf8").digest("hex") : "",
+    },
+    normativeFiles: misses.map((unit) => JSON.parse(unit.content).descriptor),
+  });
+}
+
+/** Interpreta apenas opções do cache oficial, preservando a saída legada quando nenhuma for usada. */
+function parseContextArguments(args) {
+  const options = {
+    enabled: true,
+    explicit: args.length > 0,
+    reset: false,
+    sessionId: String(process.env.AGENTS_CONTEXT_SESSION_ID || ""),
+  };
+  for (let index = 0; index < args.length; index += 1) {
+    const argument = args[index];
+    if (argument === "--session") options.sessionId = String(args[++index] || "");
+    else if (argument === "--no-cache") options.enabled = false;
+    else if (argument === "--reset-cache") options.reset = true;
+    else throw new Error(`CONTEXT_ARGUMENTO_INVALIDO:${argument}`);
+  }
+  if (options.sessionId.length > 256) throw new Error("CONTEXT_SESSION_MUITO_LONGA");
+  if (options.enabled && options.explicit && !options.sessionId) throw new Error("CONTEXT_SESSION_AUSENTE");
+  if (options.reset && (!options.enabled || !options.sessionId)) throw new Error("CONTEXT_RESET_SEM_SESSION");
+  return options;
+}
+
+/** Projeta cada destino do índice como unidade independente com integridade, papel, rota e dependência explícitos. */
+function contextCacheUnits(index) {
+  const sourceManifest = readSourceDistributionManifest();
+  const manifestByDestination = new Map();
+  for (const entry of sourceManifest.entries) {
+    manifestByDestination.set(entry.destination, entry);
+    if (entry.artifact) manifestByDestination.set(entry.artifact.destination, entry);
+  }
+  const integrityByDestination = new Map(index.update.files.map((entry) => [entry.path, entry.sha256 || ""]));
+  const sourceDestinationByPath = new Map(index.files.filter((entry) => !entry.artifact).map((entry) => [entry.path, entry.destination]));
+  return index.files.map((file) => {
+    const manifest = manifestByDestination.get(file.destination) || {};
+    const serialized = JSON.stringify({ descriptor: file, integrity: integrityByDestination.get(file.destination) || "" });
+    return {
+      authority: sourceManifest.authority,
+      content: serialized,
+      dependencies: file.artifact && sourceDestinationByPath.has(file.generatedFrom) ? [sourceDestinationByPath.get(file.generatedFrom)] : [],
+      id: file.destination,
+      path: file.path,
+      precedence: file.profile,
+      role: manifest.roles || ["final", "constructor"],
+      route: file.condition,
+      tokens: Math.ceil(Buffer.byteLength(JSON.stringify(file), "utf8") / 4),
+      version: manifest.unit ? manifest.unit.version : String(sourceManifest.version),
+    };
   });
 }
 
@@ -1453,19 +1642,24 @@ function workspace() {
 }
 
 /** Executa docs no fluxo deste módulo; centraliza contrato reutilizável e preserva validações do chamador. */
-function docs() {
+function docs(args = []) {
+  if (args[0] === "portal") {
+    const portal = require("../../../scenarios/content-publication/scripts/documentation-portal");
+    commandBoundary("agent:docs", args);
+    return ok("PORTAL_OK", portal.buildPublishedPortal(ROOT_DIR));
+  }
   const docsFiles = ["README.md", "RCF.md", "AGENTS.md", "handoff.md"].filter((entry) => fs.existsSync(path.join(ROOT_DIR, entry)));
   return ok("DOCS_OK", { files: docsFiles });
 }
 
 /** Executa rcf no fluxo deste módulo; centraliza contrato reutilizável e preserva validações do chamador. */
 function rcf() {
-  const rcfPath = path.join(ROOT_DIR, "RCF.md");
-  assertFile(rcfPath, "RCF.md ausente.");
-  const content = fs.readFileSync(rcfPath, "utf8");
+  const structure = require("../../../scenarios/content-publication/scripts/documentation-portal").workingRcf(ROOT_DIR);
+  const content = structure.files.map(file => fs.readFileSync(path.join(ROOT_DIR, file), "utf8")).join("\n");
   const trace = validateRcfTraceIfPresent();
-  return ok(content.includes("## 13.") && content.includes("## 20.") ? "RCF_OK" : "RCF_DEGRADED", {
-    path: "RCF.md",
+  const complete = repositoryProfile() === "consumer" || (content.includes("## 13.") && content.includes("## 20."));
+  return ok(complete ? "RCF_OK" : "RCF_DEGRADED", {
+    path: structure.entry, modules: structure.files.slice(1),
     bytes: Buffer.byteLength(content),
     trace,
   });
@@ -1588,11 +1782,12 @@ function gitReleaseNotes() {
 function releaseLocal(args = []) {
   const release = resolveRelease(args[0] || "");
   const prepare = runReleaseHook("prepare", release);
+  const documentation = require("../../../scenarios/release/scripts/release-workflow").documentationAsset(ROOT_DIR, release.version, release.commit);
   const notes = buildReleaseNotes(release.version);
-  const result = buildDist({ releaseMetadata: release, releaseNotes: notes, version: release.version });
+  const result = buildDist({ releaseMetadata: release, releaseNotes: notes, version: release.version, documentation });
   const packageRegistry = runPackageRegistryLifecycle("release", { ...release, ...result, packageRegistry: CONFIGURATION.packageRegistry || {} }, { rootDir: ROOT_DIR });
-  const verify = runReleaseHook("verify", { ...release, ...result });
-  return ok("RELEASE_OK", { ...result, inference: release.inference, packageRegistry, prepare, verify });
+  const verify = runReleaseHook("verify", { ...release, ...result, documentation });
+  return ok("RELEASE_OK", { ...result, documentation, inference: release.inference, packageRegistry, prepare, verify });
 }
 
 /** Executa releaseTrigger no fluxo deste módulo; centraliza contrato reutilizável e preserva validações do chamador. */
@@ -1987,7 +2182,8 @@ function listFiles(dirPath) {
 function writeJsonMinified(filePath, value) {
   guardTarget(filePath, { allowHardlink: true });
   fs.mkdirSync(path.dirname(filePath), { recursive: true });
-  fs.writeFileSync(filePath, JSON.stringify(value), "utf8");
+  const content = JSON.stringify(value);
+  if (!fs.existsSync(filePath) || fs.readFileSync(filePath, "utf8") !== content) replaceRepositoryFile(REPOSITORY_BOUNDARY, filePath, content);
 }
 
 /** Valida destino físico pelo contrato comum antes de qualquer escrita/remoção deste runtime. */
