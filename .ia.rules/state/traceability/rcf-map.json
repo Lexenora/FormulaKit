@@ -316,19 +316,16 @@
     },
     {
       "artifacts": [
-        "src/logic/basic.ts",
-        "src/math/basic.ts",
-        "src/text/mask.ts",
         "src/validation/basic.ts",
-        "tests/functions.test.mjs"
+        "tests/validation-primitives.test.mjs"
       ],
-      "commit": "",
+      "commit": "f3453c48deaa79940c5a6c7d55df15d6e044aaee",
       "ft": "FT-013",
       "id": "6377ae03c6634446fa3c1c44",
       "line": 23,
       "rcf": "_RCF/utilitarios.md",
       "sentenceSha256": "a2361e43727a79c86b8a6644ee5d099debefa07deddb542314b988244a893298",
-      "state": "pending",
+      "state": "synchronized",
       "syncCommit": ""
     },
     {
