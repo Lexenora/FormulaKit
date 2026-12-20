@@ -7,8 +7,10 @@ rcf=RCF.md, _RCF/utilitarios.md
 dependencias=FT-012, FT-014
 autorizacao_codigo=humana|registrada_em=2026-12-20T17:27:30.264Z|fonte=.ia.rules/state/requests/FT-014/adendo-06.md|sha256=dd43382921d09d1b54c91bf2374510529aa1684593d86c4c197c164da97331e5|base=2a8d893ad9e93e169537477d2da605395327335c
 testes=.ia.rules/state/requests/FT-014/adendo-07.md
+incremento_mascaras=1d363f219dbd63bf552d91baa15d5d165057fdc3|testes=26/26|release=pendente_FT-015_e_FT-016
 aceite=Build, distribuição, documentação e testes cobrem exemplos, coerção, locale, opções e compatibilidade.
 1/2 Execução [em_andamento]
-  1/1 Reutilizar primitivas de validação, lógica e extremos e corrigir limites [em_andamento]
+  1/2 Corrigir profundidade e saída de máscaras e validar alternativas [concluído]
+  2/2 Reutilizar primitivas de validação, lógica e extremos [pendente]
 2/2 Integração e validação [pendente]
   1/1 Verificar exemplos, tipos, artefatos e paridade com FT-011 [pendente]
