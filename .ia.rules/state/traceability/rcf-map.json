@@ -344,19 +344,21 @@
     },
     {
       "artifacts": [
-        "src/logic/basic.ts",
+        "src/decimal.ts",
         "src/math/basic.ts",
-        "src/text/mask.ts",
+        "src/numeric-locale.ts",
+        "src/statistics/basic.ts",
         "src/validation/basic.ts",
-        "tests/functions.test.mjs"
+        "tests/extremes.test.mjs",
+        "tests/validation-primitives.test.mjs"
       ],
-      "commit": "",
+      "commit": "d7133197ea2d7adeb28b85ad5723236ac6bac97e",
       "ft": "FT-013",
       "id": "0fade5321205c37b5f15d561",
       "line": 29,
       "rcf": "_RCF/utilitarios.md",
       "sentenceSha256": "a7d82fc2a94dee4773ca4c6176c9571ec6ffcd63103fa2336b882a171762d65d",
-      "state": "pending",
+      "state": "synchronized",
       "syncCommit": ""
     },
     {
@@ -409,19 +411,16 @@
     },
     {
       "artifacts": [
-        "src/logic/basic.ts",
         "src/math/basic.ts",
-        "src/text/mask.ts",
-        "src/validation/basic.ts",
-        "tests/functions.test.mjs"
+        "tests/extremes.test.mjs"
       ],
-      "commit": "",
+      "commit": "d7133197ea2d7adeb28b85ad5723236ac6bac97e",
       "ft": "FT-013",
       "id": "036367773132e832d0adfbcb",
       "line": 44,
       "rcf": "_RCF/utilitarios.md",
       "sentenceSha256": "2037458b14b457dc9013845a886c5710b1413f3496c4ed0cefd3f4b1db1eb1ca",
-      "state": "pending",
+      "state": "synchronized",
       "syncCommit": ""
     },
     {

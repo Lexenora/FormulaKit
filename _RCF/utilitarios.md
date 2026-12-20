@@ -26,7 +26,7 @@ A condição de IF DEVE aceitar unknown e escolher o segundo argumento exclusiva
 
 ## Normalização decimal compartilhada
 
-isNum, isInt, isFloat, min e max DEVEM consumir uma única análise que preserve validade, valor e presença de separador decimal. O resultado não autoriza estreitar uma string original para number. A validação por finitude dos contratos exclusivamente numéricos e a conversão explícita de toNumber e toInteger DEVEM conservar domínio e falhas anteriores. [PENDENTE-CODIGO]
+isNum, isInt, isFloat, min e max DEVEM consumir uma única análise que preserve validade, valor e presença de separador decimal. O resultado não autoriza estreitar uma string original para number. A validação por finitude dos contratos exclusivamente numéricos e a conversão explícita de toNumber e toInteger DEVEM conservar domínio e falhas anteriores. [6bac97e]
 
 A análise DEVE aceitar number finito ou string com trim externo, sinal ASCII opcional e um ou mais dígitos ASCII inteiros, seguidos opcionalmente de um separador e pelo menos um dígito fracionário. Rejeitar vazio, espaços internos, prefixos de base, expoente textual, NaN, infinitos, excesso sem finitude e coerção de outros tipos. Usar IEEE 754 com arredondamento documentado, rejeitar texto integral fora da faixa segura e perda de valor não nulo para zero. isInt DEVE usar o valor integral da base válida, distinguindo-o do contrato de inteiro seguro. [dcf4606]
 
@@ -41,7 +41,7 @@ A opção `locale` DEVE orientar a desambiguação por `Intl.NumberFormat(...).f
 | `1.234,56` | 1234.56 | 1234.56 | 1234.56 |
 | `1,234.56` | 1234.56 | 1234.56 | 1234.56 |
 
-min e max DEVEM preservar a assinatura de vetor readonly de números e aceitar vetor de números e strings com opções finais ou argumentos escalares mistos sem opções. Retornar number, preservar o desempate de Math.min e Math.max para ±0, rejeitar ausência ou vetor vazio com RangeError e valor inválido, buraco ou vetor aninhado com TypeError. Percorrer uma vez sem mutar, expandir a coleção em argumentos ou descartar inválidos. [PENDENTE-CODIGO]
+min e max DEVEM preservar a assinatura de vetor readonly de números e aceitar vetor de números e strings com opções finais ou argumentos escalares mistos sem opções. Retornar number, preservar o desempate de Math.min e Math.max para ±0, rejeitar ausência ou vetor vazio com RangeError e valor inválido, buraco ou vetor aninhado com TypeError. Percorrer uma vez sem mutar, expandir a coleção em argumentos ou descartar inválidos. [6bac97e]
 
 ## Exemplos e limites
 
