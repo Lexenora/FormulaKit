@@ -1,0 +1,18 @@
+FT-010|nome=Contrato de implementações e DSLens|tipo=implementacao_normativa|escopo=tecnico|prioridade=alta|status=em_andamento|criado_em=2026-12-20T14:01:10-03:00
+objetivo=Definir a fronteira do parser e a matriz TypeScript e Rust/WASM.
+origem=.ia.rules/state/requests/FT-010/request.md
+origem_hash=68d5c62a31394930aa0c0464d7a28abf8159a4e810cf4c2a8ba8ad1447ba3e17
+plano=.ia.rules/state/contexts/FT-014/master.md
+rcf=RCF.md, _RCF/implementacoes.md
+issue_id=github:Lexenora/FormulaKit#1
+issue_repo=Lexenora/FormulaKit
+issue_number=1
+issue_url=https://github.com/Lexenora/FormulaKit/issues/1
+issue_state=aberta
+release=pendente
+dependencias=FT-002
+aceite=Origem fixada, 13 critérios de #1 cobertos, paridade e isolamento verificáveis.
+1/2 Análise e conciliação [concluído]
+  1/1 Conferir API real do DSLens, granularidade e viabilidade [concluído]
+2/2 Contrato e validação [pendente]
+  1/1 Vincular matriz, escopos, limitações e vetores ao RCF [pendente]

@@ -1,0 +1,31 @@
+FT-004|nome=Assinatura pública por artefato|tipo=implementacao_normativa|escopo=normativo|status=concluido|criado_em=2026-08-09T21:46:02-03:00
+objetivo=Normatizar manifesto ultracompacto e exclusivo por arquivo distribuído, com registro global de consulta no navegador e validação bloqueante de equivalência.
+origem=.ia.rules/state/requests/FT-004/request.md
+origem_hash=db7758b17380a4a04fccbf27ae515babc568a2248b9309057848b7c4c3b348b6
+rcf=RCF.md
+dependencias=FT-001 e FT-003 concluídas
+prioridade=alta
+nao_escopo=código funcional no commit normativo; alteração da Norma Operacional gerenciada; publicação remota sem ambiente e credenciais válidos
+aceite=RCF, README e FT-002 cobrem assinatura por artefato, mínima nominalidade, namespace global imutável, composição determinística, colisão segura e equivalência bloqueante; rastreabilidade e validação focada aprovadas; commit normativo criado antes do código
+autorizacao_posterior=prompt FT-004 autoriza expressamente iniciar e concluir FT-002 depois do commit normativo, sem nova pergunta
+validacao_focada=agent:rcf OK; rcf-trace 162/162; FT004_COVERAGE_OK; 146/147 sentenças anteriores preservadas literalmente e única ordem anterior estritamente ampliada
+commit_normativo=ce1f473840c91860bedaaa37df2653a49aa5faae
+correcao_normativa=integridade de assinatura sem autorreferência, identificada na arquitetura executável da FT-002
+concluido_em=2026-08-09T21:54:39-03:00
+reter_ate=2026-08-24T21:54:39-03:00
+1/4 Captura e conciliação [concluído]
+  1/3 Preservar fonte integral e hash [concluído]
+  2/3 Triar recusas e conflitos [concluído]
+  3/3 Conciliar FT-002 e autorização técnica [concluído]
+2/4 Contrato de assinatura individual [concluído]
+  1/3 Normatizar identidade e delimitação por artefato [concluído]
+  2/3 Normatizar representação tipada mínima [concluído]
+  3/3 Normatizar geração e equivalência automática [concluído]
+3/4 Registro global no navegador [concluído]
+  1/3 Normatizar namespace e consulta somente leitura [concluído]
+  2/3 Normatizar composição independente da ordem [concluído]
+  3/3 Normatizar colisão segura e ausência de mutação externa [concluído]
+4/4 Validação e transição técnica [concluído]
+  1/3 Validar cobertura origem→RCF→FT e preservação [concluído]
+  2/3 Atualizar documentação, mapa causal e handoff [concluído]
+  3/3 Commitar norma e iniciar FT-002 conforme autorização expressa [concluído]

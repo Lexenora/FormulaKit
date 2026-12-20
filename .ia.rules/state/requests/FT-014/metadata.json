@@ -1,0 +1,20 @@
+{
+  "id": "FT-014",
+  "source": "prompt-implementacao-integrada-issues-remotas.md e adendos do chat",
+  "captured": "2026-12-20",
+  "fts": [
+    "FT-014",
+    "FT-015",
+    "FT-016"
+  ],
+  "rcf": "_RCF/entrega.md",
+  "plan": ".ia.rules/state/contexts/FT-014/master.md",
+  "sha256": {
+    "adendo-01.md": "5158421751491ca16b3f9428653e09db3519272b71be5d6cb8eef6262487ee01",
+    "adendo-02.md": "b5d31997759e0dcb4dc6634daba6a5bc54629f218a741ac3d576b4a933bed9df",
+    "adendo-03.md": "be109b5a25081fc32c38b1a95ad583dabe77756ede8f2039059de7bebe24953c",
+    "adendo-04.md": "004fc85128f8c2949c3ec3f6b5062cb46674e5b93ed1dd59b6ffdfb68476866d",
+    "adendo-05.md": "948ebafbd949d9c1223e2820b4968da6462bd37a61944e67d1f9996f9d8893d6",
+    "request.md": "b43319798c1aa1fd7dd104b34ef607655e13d492543c1c74de5f82afd1072bd1"
+  }
+}

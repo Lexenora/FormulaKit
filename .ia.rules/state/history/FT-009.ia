@@ -1,0 +1,38 @@
+FT-009|nome=Publicação automatizada do histórico de chaves|tipo=implementacao_codigo|escopo=seguranca_distribuicao|status=concluido|criado_em=2026-08-10T01:10:01-03:00
+objetivo=Materializar, validar, assinar e disponibilizar o histórico público de keyIds e chaves públicas em todas as superfícies de distribuição aprovadas, atualizando-o a cada release sem expor chave privada.
+origem=.ia.rules/state/requests/FT-009/request.md
+origem_hash=5ff59c119ad283e5c4e0341a46e121d069a5782a71cf73d9822f2f494ab6e47e
+rcf=RCF.md
+dependencias=FT-008 concluída e autorização humana explícita posterior
+prioridade=alta
+nao_escopo=alterar a Norma Operacional gerenciada, gerar ou exfiltrar segredos, publicar release não autorizado ou tratar um endpoint como fonte única de confiança
+aceite=gerador determinístico, cadeia de rotação validada, histórico assinado e append-only, presença sincronizada no pacote/Release/endpoint público, gates locais e CI, e teste de consumidor com chaves históricas aprovados
+autorizacao_codigo=humana
+autorizacao_texto=autorizo explícita iniciar a FT-009 técnica
+autorizacao_recebida_em=2026-08-11
+commit_material=dd5e74f40754d18396a7bc8c2c56728182d58a15
+validacao_focada=npm run check OK (19/19 testes, build 538 artefatos, docs, dist e size); validate:package OK (544 arquivos); provenance:check OK; workflow YAML OK; rcf-trace 180/179 e agent:rcf RCF_OK
+validacao_global=agent:verify reexecutado: TYPECHECK_OK e bloqueio gerenciado preexistente MANIFESTO_FONTE_AUSENTE, sem aprovação inferida
+nao_publicado=nenhum Release, publicação npm, configuração de segredo ou alteração externa executados nesta FT
+concluido_em=2026-08-11T03:20:40-03:00
+reter_ate=2026-08-26T03:20:40-03:00
+1/5 Arquitetura executável [concluído]
+  1/3 Derivar schema e localizações da FT-008 [concluído]
+  2/3 Definir armazenamento seguro e injeção externa da chave privada [concluído]
+  3/3 Definir matriz de distribuição e recuperação [concluído]
+2/5 Geração e verificação [concluído]
+  1/3 Gerar histórico canônico e assinaturas [concluído]
+  2/3 Validar continuidade, rotação, revogação e hashes [concluído]
+  3/3 Expor verificador reutilizável ao consumidor [concluído]
+3/5 Integração de release [concluído]
+  1/3 Incluir histórico no pacote e asset do Release [concluído]
+  2/3 Publicar espelho web após release publicado [concluído]
+  3/3 Bloquear release diante de divergência [concluído]
+4/5 Testes e documentação [concluído]
+  1/3 Cobrir consumidor atual, histórico e rotação [concluído]
+  2/3 Documentar fontes e recuperação sem exclusividade [concluído]
+  3/3 Executar gates locais e CI [concluído]
+5/5 Integração e encerramento [concluído]
+  1/3 Auditar regressões e segredos [concluído]
+  2/3 Sincronizar rastreabilidade causal [concluído]
+  3/3 Commitar, publicar e convergir conforme autorização [concluído]

@@ -1,0 +1,1 @@
+Usando o localworker, retome a execução do prompt anexo, conforme as instruções atualizadas do AGENTS.md.

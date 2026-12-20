@@ -1,0 +1,1 @@
+Usando o localworker, execute o prompt anexo.

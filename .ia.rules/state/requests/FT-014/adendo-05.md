@@ -1,0 +1,1 @@
+Continue a execução do FormulaKit com o LocalWorker, retomando o job existente sem duplicar o despacho e seguindo integralmente o último adendo. Crie os hooks que forem preciso e integrações necessárias. Não há pendencias e aprovação na GUI do chatgpt.

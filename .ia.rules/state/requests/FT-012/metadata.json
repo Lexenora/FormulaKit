@@ -1,0 +1,14 @@
+{
+  "id": "FT-012",
+  "source": "TODO.ia.md:221 até o fim em 7b03eda64ee8708ee80391ca9c21a5d4a002e382 (marcador original * [ ] recuperável no Git)",
+  "captured": "2026-12-20",
+  "fts": [
+    "FT-012",
+    "FT-013"
+  ],
+  "rcf": "_RCF/utilitarios.md",
+  "plan": ".ia.rules/state/contexts/FT-014/master.md",
+  "sha256": {
+    "request.md": "32d87f7cc0674c460b370ac630262abfcd93b50fb244f39214ee873c0624b313"
+  }
+}

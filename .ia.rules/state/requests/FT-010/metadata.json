@@ -1,0 +1,15 @@
+{
+  "id": "FT-010",
+  "source": "https://github.com/Lexenora/FormulaKit/issues/1",
+  "captured": "2026-12-20",
+  "fts": [
+    "FT-010",
+    "FT-011"
+  ],
+  "rcf": "_RCF/implementacoes.md",
+  "plan": ".ia.rules/state/contexts/FT-014/master.md",
+  "sha256": {
+    "request.md": "68d5c62a31394930aa0c0464d7a28abf8159a4e810cf4c2a8ba8ad1447ba3e17"
+  },
+  "updated_at": "2026-12-11T18:53:20Z"
+}

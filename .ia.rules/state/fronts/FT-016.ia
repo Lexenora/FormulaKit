@@ -1,0 +1,12 @@
+FT-016|nome=Publicações incrementais e encerramento|tipo=release|escopo=tecnico|prioridade=alta|status=pendente|criado_em=2026-12-20T14:01:16-03:00
+objetivo=Publicar cada recurso validado e confirmar a versão final e todos os canais.
+origem=.ia.rules/state/requests/FT-014/request.md
+origem_hash=b43319798c1aa1fd7dd104b34ef607655e13d492543c1c74de5f82afd1072bd1
+plano=.ia.rules/state/contexts/FT-014/master.md
+rcf=RCF.md, _RCF/entrega.md
+dependencias=FT-015 e recurso validado de FT-011 ou FT-013, final após ambos
+aceite=Identidade npm, tag, assets por linguagem, documentação, hashes, Pages e branches confirmados por leitura.
+1/2 Execução [pendente]
+  1/1 Confirmar cada incremento patch e validar os canais sem duplicar efeitos [pendente]
+2/2 Integração e validação [pendente]
+  1/1 Publicar o minor final com patch zero e auditar fechamento e convergência [pendente]

@@ -2,334 +2,163 @@ schema=agents-continue/v1
 repositorio=FormulaKit
 branch=dev
 fonte=TODO.ia.md
-fonte_hash_sha256=6a5d8097a69e7d86f8b38706b50710c309ea68faa534650d885d96b66745e0b7
+fonte_hash_sha256=bb94e33f7d5b777e4bf2d86414478d6af683432b971b490a1cfdc13752e5a1f3
 equalizer=perene_intocado
-objetivo_global=Normatizar e, somente após nova autorização humana, implementar a biblioteca TypeScript universal FormulaKit.
+objetivo_global=Integrar as implementações, os utilitários e a publicação verificável do FormulaKit.
 
-FT-001|nome=Derivação normativa do FormulaKit|tipo=implementacao_normativa|escopo=normativo|status=concluido|criado_em=2026-08-09T20:47:39-03:00
+FT-001|nome=Derivação normativa do FormulaKit|tipo=implementacao_normativa|escopo=normativo|status=concluido|criado_em=2026-08-09T20:47:39-03:00|validacao=pendente_desenvolvedor
 objetivo=Derivar de _RCF.md um RCF autossuficiente para a biblioteca FormulaKit, atualizar a documentação e preservar rastreabilidade integral com TODO.ia.md.
 origem=TODO.ia.md:30
-origem_hash=6a5d8097a69e7d86f8b38706b50710c309ea68faa534650d885d96b66745e0b7
-rcf=RCF.md
-dependencias=nenhuma
-prioridade=alta
-nao_escopo=código funcional, dependências, build, testes executáveis, workflows, pacote e release
-aceite=RCF autossuficiente sem especializações DSL; README veraz e conciso; TODO subordinado concluído; _RCF.md removido; validação documental e rastreabilidade aprovadas; commit e push comprovados
-1/4 Equalização e decomposição [concluído]
-  1/3 Ler fonte e normas aplicáveis [concluído]
-  2/3 Conciliar objetivo, precedência, dependências e terminologia [concluído]
-  3/3 Separar normatização e implementação [concluído]
-validacao_focada=agent:rcf OK; rcf-trace 103/103; DOC_CONTRACT_OK; links, licença, autoria, TODO e ausência de DSL residual verificados
-validacao_global=agent:verify e npm test bloqueados por TSCONFIG_AUSENTE; gate técnico esperado antes da FT-002, não aprovação global
-commit_normativo=86df563f817a590c596d89ccf5eca8f2b8acec9b
-publicacao_normativa=origin/dev confirmada em 2026-08-09
-concluido_em=2026-08-09T20:57:47-03:00
-reter_ate=2026-08-24T20:57:47-03:00
-2/4 Derivação do RCF [concluído]
-  1/3 Preservar contratos transversais do RCF-base [concluído]
-  2/3 Substituir o domínio DSL pelo catálogo FormulaKit [concluído]
-  3/3 Registrar requisitos futuros com marcador material pendente [concluído]
-3/4 Documentação e rastreabilidade [concluído]
-  1/3 Refatorar README sem anunciar implementação inexistente [concluído]
-  2/3 Atualizar TODO e retirar o RCF-base transitório [concluído]
-  3/3 Atualizar estado canônico e projeção de handoff [concluído]
-4/4 Validação e encerramento normativo [concluído]
-  1/3 Validar cobertura, links, licença, autoria e ausência de código [concluído]
-  2/3 Revisar diff e comprovar estado Git [concluído]
-  3/3 Commitar, publicar dev e interromper antes do código [concluído]
+pendencias=Validação do desenvolvedor.
+historico=.ia.rules/state/history/FT-001.ia|sha256=666452675eb2dc60bfacea1355e1dd1d75508ed02f13d4f06b271f83915c3cf6
 
-FT-002|nome=Implementação técnica do FormulaKit|tipo=implementacao_codigo|escopo=tecnico|status=concluido|criado_em=2026-08-09T20:47:40-03:00
+FT-002|nome=Implementação técnica do FormulaKit|tipo=implementacao_codigo|escopo=tecnico|status=concluido|criado_em=2026-08-09T20:47:40-03:00|validacao=pendente_desenvolvedor
 objetivo=Implementar, testar, transpilar, empacotar e preparar para publicação a biblioteca FormulaKit por escopo e nível de capacidade, em conformidade integral com RCF.md.
 origem=TODO.ia.md:30
-origem_hash=6a5d8097a69e7d86f8b38706b50710c309ea68faa534650d885d96b66745e0b7
-origens_adicionais=.ia.rules/state/requests/FT-003/request.md;.ia.rules/state/requests/FT-004/request.md
-origens_adicionais_hash=d298f6fe933fc3f78815ff88fa13621d3faf0c2bdd78b310bd33dacb7905747e;db7758b17380a4a04fccbf27ae515babc568a2248b9309057848b7c4c3b348b6
-rcf=RCF.md
-dependencias=FT-001, FT-003 e FT-004 concluídas; autorização humana expressa registrada no prompt FT-004 para prosseguir após o commit normativo
-prioridade=alta
-nao_escopo=alterar a Norma Operacional gerenciada ou antecipar capacidades não normatizadas
-aceite=escopos e níveis cumulativos implementados; máscaras, validação e lógica variádica conformes; assinatura exclusiva por artefato e registro global imutável conformes; contratos, testes, builds granulares/combinados/completo, tarball npm, documentação, browser real e consumo externo conformes ao RCF; publicação remota preservada como operação de release separada
-validacao_focada=npm run check OK com 12/12 testes; 524 artefatos inventariados e assinados; 185 medições; rcf-trace e agent:rcf 162/162; npm pack dry-run 529 arquivos e 962598 bytes; consumidor externo ESM, CJS e TypeScript OK; 299 arquivos de código publicados com assinatura; browser real OK com composição ordenada e congelada
-validacao_global=agent:verify alcança TYPECHECK_OK e bloqueia em MANIFESTO_FONTE_AUSENTE porque o verificador gerenciado é o construtor da distribuição da Norma e substituiria dist do produto; gate não foi contornado nem declarado aprovado
-commit_material=8c89028a22506f1b65ac56971636fc92ea2d98f2
-commit_correcao_distribuicao=5d361b0ef6f7354f575611de40bc5a6322ad9117
-commit_rastreabilidade=946a88a00a6ac418f1ce1d3c30ac239f6ba40cbf
-publicacao_remota=não executada; exige operação de release própria, identidade npm ratificada, credenciais e aceite externo
-concluido_em=2026-08-09T23:00:56-03:00
-reter_ate=2026-08-24T23:00:56-03:00
-1/9 Decisões e arquitetura executável [concluído]
-  1/3 Resolver decisões humanas pendentes [concluído]
-  2/3 Definir catálogo inicial e matriz de capacidades [concluído]
-  3/3 Materializar estrutura, manifestos, assinaturas e schemas [concluído]
-2/9 Escopos e níveis de capacidade [concluído]
-  1/3 Classificar cada família como escopo importável [concluído]
-  2/3 Definir níveis basic, advanced e terceiro nível justificado [concluído]
-  3/3 Garantir cumulatividade, identidade e rastreabilidade [concluído]
-3/9 Núcleo e famílias funcionais [concluído]
-  1/3 Implementar primitivas e contratos comuns [concluído]
-  2/3 Implementar famílias priorizadas sem duplicação semântica [concluído]
-  3/3 Documentar API pública e divergências deliberadas [concluído]
-4/9 Máscaras, validação e lógica variádica [concluído]
-  1/3 Implementar compilador seguro e cacheável de máscaras [concluído]
-  2/3 Implementar validadores prontos, regex e composição [concluído]
-  3/3 Implementar operadores lógicos estritos, truthy e orientados a valor [concluído]
-5/9 Ambientes e superfície pública [concluído]
-  1/3 Segregar núcleo, browser, worker e Node [concluído]
-  2/3 Definir exports e subpaths por escopo e nível [concluído]
-  3/3 Validar tipos, assinaturas e compatibilidade entre entry points [concluído]
-6/9 Build e distribuição [concluído]
-  1/3 Implementar target ECMAScript temporal determinístico [concluído]
-  2/3 Produzir builds por escopo/nível, combinados e completo com assinatura própria [concluído]
-  3/3 Medir tamanhos e fixar budgets após baseline aprovado [concluído]
-7/9 Qualidade e segurança [concluído]
-  1/3 Implementar vetores unitários, de borda e regressão [concluído]
-  2/3 Validar cadeia de suprimentos, licenças e segredos [concluído]
-  3/3 Certificar browser, registro global, Node, formatos e consumo externo [concluído]
-8/9 Automação e publicação [concluído]
-  1/3 Implementar CI seletiva e verificações reproduzíveis [concluído]
-  2/3 Validar tarball e projeto consumidor limpo [concluído]
-  3/3 Preparar npm e GitHub Release sem executar publicação remota não autorizada [concluído]
-9/9 Integração e sincronização causal [concluído]
-  1/3 Auditar regressões e objetivo global [concluído]
-  2/3 Sincronizar assinaturas RCF com commits materiais [concluído]
-  3/3 Concluir a FT técnica na branch dev; convergência primária permanece gate de release [concluído]
+pendencias=Validação do desenvolvedor.
+historico=.ia.rules/state/history/FT-002.ia|sha256=aeb90af18128ef699ff0275e35ece3b131e9a113c2ad32811a2e7c66d3eb4821
 
-FT-003|nome=Escopos e níveis de capacidade|tipo=implementacao_normativa|escopo=normativo|status=concluido|criado_em=2026-08-09T21:31:38-03:00
+FT-003|nome=Escopos e níveis de capacidade|tipo=implementacao_normativa|escopo=normativo|status=concluido|criado_em=2026-08-09T21:31:38-03:00|validacao=pendente_desenvolvedor
 objetivo=Ampliar RCF, README e FT-002 com distribuição cumulativa por escopo/nível e contratos de máscaras, validação e lógica variádica, sem reduzir contratos anteriores.
 origem=.ia.rules/state/requests/FT-003/request.md
-origem_hash=d298f6fe933fc3f78815ff88fa13621d3faf0c2bdd78b310bd33dacb7905747e
-rcf=RCF.md
-dependencias=FT-001 concluída
-prioridade=alta
-nao_escopo=código funcional, dependências, build, testes executáveis, workflows, pacote e release
-aceite=RCF e README explicitam escopos, níveis cumulativos, artefatos, máscaras, validação e lógica variádica; FT-002 conciliada; rastreabilidade e validação focada aprovadas; commit e push comprovados
-validacao_focada=agent:rcf OK; rcf-trace 147/147; FT003_COVERAGE_OK; DOC_LINKS_AND_SOURCE_OK; preservação literal 102/103 e ordem de implementação anterior integralmente ampliada
-validacao_global=agent:verify e npm test bloqueados por TSCONFIG_AUSENTE; gate técnico mantido para FT-002, não aprovação global
-commit_normativo=674b49cf8d899869c5e8fccd38d545b8dda293b1
-publicacao_normativa=origin/dev confirmada em 2026-08-09
-concluido_em=2026-08-09T21:39:29-03:00
-reter_ate=2026-08-24T21:39:29-03:00
-1/4 Captura e equalização [concluído]
-  1/3 Preservar fonte integral e hash [concluído]
-  2/3 Triar recusas e conflitos [concluído]
-  3/3 Conciliar FT-002 sem antecipar código [concluído]
-2/4 Escopos, níveis e distribuição [concluído]
-  1/3 Normatizar identidade e cumulatividade [concluído]
-  2/3 Normatizar exports, builds e bundles [concluído]
-  3/3 Integrar tipos, maps, tree-shaking e ECMAScript [concluído]
-3/4 Contratos funcionais ampliados [concluído]
-  1/3 Normatizar máscaras declarativas [concluído]
-  2/3 Normatizar validadores reutilizáveis e seguros [concluído]
-  3/3 Normatizar operadores lógicos variádicos [concluído]
-4/4 Validação e encerramento [concluído]
-  1/3 Validar preservação e cobertura origem→RCF→FT [concluído]
-  2/3 Atualizar rastreabilidade e documentação [concluído]
-  3/3 Commitar, publicar dev e interromper antes do código [concluído]
+pendencias=Validação do desenvolvedor.
+historico=.ia.rules/state/history/FT-003.ia|sha256=d19d4837bd057aa66d0f96ad68a00a8559141b4a5680d35b533e87820f035929
 
-FT-004|nome=Assinatura pública por artefato|tipo=implementacao_normativa|escopo=normativo|status=concluido|criado_em=2026-08-09T21:46:02-03:00
+FT-004|nome=Assinatura pública por artefato|tipo=implementacao_normativa|escopo=normativo|status=concluido|criado_em=2026-08-09T21:46:02-03:00|validacao=pendente_desenvolvedor
 objetivo=Normatizar manifesto ultracompacto e exclusivo por arquivo distribuído, com registro global de consulta no navegador e validação bloqueante de equivalência.
 origem=.ia.rules/state/requests/FT-004/request.md
-origem_hash=db7758b17380a4a04fccbf27ae515babc568a2248b9309057848b7c4c3b348b6
-rcf=RCF.md
-dependencias=FT-001 e FT-003 concluídas
-prioridade=alta
-nao_escopo=código funcional no commit normativo; alteração da Norma Operacional gerenciada; publicação remota sem ambiente e credenciais válidos
-aceite=RCF, README e FT-002 cobrem assinatura por artefato, mínima nominalidade, namespace global imutável, composição determinística, colisão segura e equivalência bloqueante; rastreabilidade e validação focada aprovadas; commit normativo criado antes do código
-autorizacao_posterior=prompt FT-004 autoriza expressamente iniciar e concluir FT-002 depois do commit normativo, sem nova pergunta
-validacao_focada=agent:rcf OK; rcf-trace 162/162; FT004_COVERAGE_OK; 146/147 sentenças anteriores preservadas literalmente e única ordem anterior estritamente ampliada
-commit_normativo=ce1f473840c91860bedaaa37df2653a49aa5faae
-correcao_normativa=integridade de assinatura sem autorreferência, identificada na arquitetura executável da FT-002
-concluido_em=2026-08-09T21:54:39-03:00
-reter_ate=2026-08-24T21:54:39-03:00
-1/4 Captura e conciliação [concluído]
-  1/3 Preservar fonte integral e hash [concluído]
-  2/3 Triar recusas e conflitos [concluído]
-  3/3 Conciliar FT-002 e autorização técnica [concluído]
-2/4 Contrato de assinatura individual [concluído]
-  1/3 Normatizar identidade e delimitação por artefato [concluído]
-  2/3 Normatizar representação tipada mínima [concluído]
-  3/3 Normatizar geração e equivalência automática [concluído]
-3/4 Registro global no navegador [concluído]
-  1/3 Normatizar namespace e consulta somente leitura [concluído]
-  2/3 Normatizar composição independente da ordem [concluído]
-  3/3 Normatizar colisão segura e ausência de mutação externa [concluído]
-4/4 Validação e transição técnica [concluído]
-  1/3 Validar cobertura origem→RCF→FT e preservação [concluído]
-  2/3 Atualizar documentação, mapa causal e handoff [concluído]
-  3/3 Commitar norma e iniciar FT-002 conforme autorização expressa [concluído]
+pendencias=Validação do desenvolvedor.
+historico=.ia.rules/state/history/FT-004.ia|sha256=6b94e8dc26ed5dc71ff1d2b850b0d3d78fd33da4c460fc555a5c6dd494b21cef
 
-FT-005|nome=Convergência do gate gerenciado|tipo=manutencao_operacional|escopo=governanca_consumidora|status=concluido|criado_em=2026-08-09T23:20:07-03:00
+FT-005|nome=Convergência do gate gerenciado|tipo=manutencao_operacional|escopo=governanca_consumidora|status=concluido|criado_em=2026-08-09T23:20:07-03:00|validacao=pendente_desenvolvedor
 objetivo=Atualizar a governança pelo mecanismo oficial, comprovar a persistência do gate incompatível e encaminhar proposta upstream genérica e sanitizada sem alterar o núcleo gerenciado no consumidor.
 origem=prompt de retomada de 2026-08-09
-rcf=RCF.md
-dependencias=FT-002 concluída; autorização humana expressa para resolução upstream; papel Final preservado
-prioridade=alta
-nao_escopo=editar diretamente a fonte upstream, tratar a própria issue como Construtor, substituir mecanismo oficial ou publicar segredo/evidência exclusiva do consumidor
-aceite=update:agents oficial aplicado e publicado; agent:verify reexecutado; lacuna reproduzível registrada; proposta upstream preparada/publicada pelo comando canônico; regressões locais do atualizador revertidas somente na superfície do produto; estado e backup preservados
-evidencia_inicial=update:agents detectou e aplicou release v0.1.2 no commit 01fdc32; push automático falhou por credencial indisponível no sandbox; agent:verify ainda encerra em MANIFESTO_FONTE_AUSENTE; package.json teve build/check/test/prepare do produto substituídos pelo merge gerenciado; backup criado em agents-governance-backups/2026-08-10/
-upstream_issue=https://github.com/jcempro/agents.md/issues/11
-commit_update=01fdc32974dd4695dafa83e7e0f980a7a853a0d6
-commit_preservacao=96da455f6badbb443a3aa5a6e9bb85f38b989d6e
-validacao_focada=agent:test:upstream OK; agent:upstream:check confirmou papel consumer; proposta b692f55f4d4555bd preparada e publicada; npm run check OK com 12/12 testes, 524 artefatos e 185 medições; backup ignorado e recuperável
-validacao_global=agent:verify reexecutado após v0.1.2 e ainda bloqueado em MANIFESTO_FONTE_AUSENTE; issue upstream #11 registra correção necessária sem sucesso inferido
-concluido_em=2026-08-09T23:36:00-03:00
-reter_ate=2026-08-24T23:36:00-03:00
-1/4 Atualização e reprodução [concluído]
-  1/3 Consultar atualização oficial [concluído]
-  2/3 Aplicar release upstream pelo update:agents [concluído]
-  3/3 Reproduzir gate e auditar regressões de merge [concluído]
-2/4 Proposta upstream [concluído]
-  1/3 Configurar papel consumidor e produzir evidência sanitizada [concluído]
-  2/3 Preparar e validar proposta pelo comando oficial [concluído]
-  3/3 Publicar proposta autorizada e registrar URL [concluído]
-3/4 Preservação do produto [concluído]
-  1/3 Restaurar scripts públicos alterados pelo atualizador [concluído]
-  2/3 Validar FormulaKit e ausência de alteração no núcleo [concluído]
-  3/3 Publicar commits pendentes na branch dev [concluído]
-4/4 Encerramento [concluído]
-  1/3 Registrar resultado upstream e condição de retomada [concluído]
-  2/3 Atualizar handoff derivado [concluído]
-  3/3 Concluir FT sem declarar o gate aprovado enquanto incompatível [concluído]
+pendencias=Validação do desenvolvedor.
+historico=.ia.rules/state/history/FT-005.ia|sha256=d0849428d774b3dfa903acc4d40ed203091fd9b62a96108e20093163722f3b9a
 
-FT-006|nome=Primeira publicação remota do FormulaKit|tipo=release|escopo=distribuicao|status=concluido|criado_em=2026-08-09T23:20:08-03:00
+FT-006|nome=Primeira publicação remota do FormulaKit|tipo=release|escopo=distribuicao|status=concluido|criado_em=2026-08-09T23:20:08-03:00|validacao=pendente_desenvolvedor
 objetivo=Publicar manualmente o pacote npm inicial @jeancarloem/formulakit@0.1.0 e, após confirmação do registro, publicar o GitHub Release v0.1.0 com o mesmo artefato, latest e convergência Git comprovados.
 origem=prompt de retomada de 2026-08-09
-rcf=RCF.md
-dependencias=FT-002 concluída; autorização humana expressa; FT-005 deve registrar o gate gerenciado e não pode ser contornada; primeira publicação npm exige bootstrap manual de autenticação/identidade
-prioridade=alta
-nao_escopo=publicar versão diferente, retentar npm publish mutável implicitamente, expor credencial, substituir pacote existente, criar tag/release antes da confirmação npm ou anunciar sucesso parcial
-aceite=worktree limpo e dev publicado; suíte do produto aprovada; tarball único identificado por SHA-256; npm 0.1.0 publicado manualmente e confirmado; tag/GitHub Release v0.1.0 com o mesmo tarball e latest confirmado; dev/main/remotos convergidos; RCF, estado e handoff sincronizados
-evidencia_inicial=npm whoami retorna E401 mesmo fora do sandbox; GitHub CLI autenticado como JeanCarloEM; origin/dev estava em 5dfbbca antes do update oficial
-artefato_final=jeancarloem-formulakit-0.1.0.tgz; bytes=962626; sha256=3946ACE01D5828BCB051CE3802B99C30D924DE98DF4A633914B77DE36516D383; sha1_npm=df480f5896a56e37e75d886005f167f9057af017; integridade_npm=sha512-DUEiXZrFfPLXFR7Nx36ilb78z1fJ/QjLr/yM8kZ4T00b2br6cksz19aTAPoiLdTFTsBZDmU0Z6sXiDyJuEc9HA==
-estado_remoto_pre_publicacao=npm E404 para @jcempro/formulakit; tag v0.1.0 ausente; GitHub Release v0.1.0 ausente; origin/dev em 96da455; main em ec79956
-resultado_remoto=npm latest=0.1.0 confirmado; GitHub Release v0.1.0 publicado com asset de hash idêntico; workflow 31351906325 aprovado; tag em 6e78422; origin/dev e origin/main convergidos em 1053e16
-concluido_em=2026-08-10T00:20:00-03:00
-reter_ate=2026-08-25T00:20:00-03:00
-1/5 Preparação [concluído]
-  1/3 Ratificar versão, pacote, branches, remotos e inexistência de colisões [concluído]
-  2/3 Resolver regressão local do update e validar suíte completa [concluído]
-  3/3 Gerar exatamente um tarball final e registrar hash [concluído]
-2/5 npm manual [concluído]
-  1/3 Autenticar/bootstrapar manualmente a identidade npm [concluído]
-  2/3 Publicar uma única vez sem retry implícito [concluído]
-  3/3 Confirmar versão, digest e dist-tag latest por leitura [concluído]
-3/5 GitHub Release [concluído]
-  1/3 Criar tag v0.1.0 no commit validado [concluído]
-  2/3 Publicar release latest com notas e tarball idêntico [concluído]
-  3/3 Confirmar tag, asset, hash e latest remotamente [concluído]
-4/5 Convergência [concluído]
-  1/3 Convergir dev para main preservando histórico [concluído]
-  2/3 Publicar dev e main e comprovar refs remotas [concluído]
-  3/3 Revalidar estado limpo e pacote remoto [concluído]
-5/5 Encerramento [concluído]
-  1/3 Atualizar RCF/README somente com fatos remotos comprovados [concluído]
-  2/3 Atualizar continue.ia e handoff [concluído]
-  3/3 Commitar encerramento e confirmar release completa [concluído]
+pendencias=Validação do desenvolvedor.
+historico=.ia.rules/state/history/FT-006.ia|sha256=5c6f12e60329df765b1f7d0ace59568180415c76573e31cf5bc9bcb7521fb296
 
-FT-007|nome=Documentação pública automática|tipo=implementacao_normativa_tecnica|escopo=documentacao|status=concluido|criado_em=2026-08-10T00:00:00-03:00
+FT-007|nome=Documentação pública automática|tipo=implementacao_normativa_tecnica|escopo=documentacao|status=concluido|criado_em=2026-08-10T00:00:00-03:00|validacao=pendente_desenvolvedor
 objetivo=Corrigir a dívida documental da API pública, padronizar comentários TSDoc/JSDoc, gerar referência navegável determinística e publicá-la automaticamente após cada GitHub Release publicado.
 origem=.ia.rules/state/requests/FT-007/request.md
-rcf=RCF.md
-dependencias=FT-002 e FT-006 concluídas; autorização humana expressa no prompt da FT-007 para corrigir e aplicar
-prioridade=alta
-nao_escopo=publicar nova versão npm, criar tag/Release, alterar a Norma Operacional gerenciada ou substituir o workflow de release
-aceite=RCF e README sincronizados; comentários públicos documentais; gerador open source e mantido; referência HTML reproduzível; gate local/CI; workflow release.published e manual; validações aprovadas; dev/main convergidos
-commit_ft=13f8878
-commit_normativo=76b7f2e
-commit_material=5e9136482f9ec1ba52680062d543cf73bb0902bd
-commit_rastreabilidade=c6d84ebfefbaeb8873e5b8cf741cf83e807934a5
-validacao_focada=npm run check OK com 15/15 testes, 524 artefatos, 185 medições e 166 declarações documentadas; validate:package OK com 529 arquivos; npm audit sem vulnerabilidades; agent:rcf e rcf-trace 169/168 OK
-validacao_global=agent:verify alcança TYPECHECK_OK e permanece bloqueado em MANIFESTO_FONTE_AUSENTE, lacuna gerenciada já registrada na issue upstream #11 e não declarada aprovada
-publicacao_documental=workflow 31353801539 aprovado; Pages respondeu HTTP 200 em formulakit.jcem.pro com título e hash esperados; certificado HTTPS externo ainda em estado new
-concluido_em=2026-08-10T00:54:00-03:00
-reter_ate=2026-08-25T00:54:00-03:00
-1/5 Captura e equalização [concluído]
-  1/3 Preservar solicitação integral [concluído]
-  2/3 Triar recusas e contratos aplicáveis [concluído]
-  3/3 Delimitar automação sem nova publicação [concluído]
-2/5 Normatização [concluído]
-  1/3 Ampliar contrato documental no RCF [concluído]
-  2/3 Definir geração, gate e publicação Pages [concluído]
-  3/3 Sincronizar README e rastreabilidade [concluído]
-3/5 Fonte documental [concluído]
-  1/3 Converter comentários públicos para TSDoc/JSDoc [concluído]
-  2/3 Implementar gerador e validador determinísticos [concluído]
-  3/3 Gerar referência navegável [concluído]
-4/5 Automação [concluído]
-  1/3 Integrar comandos ao pacote e CI [concluído]
-  2/3 Criar workflow acionado por release.published [concluído]
-  3/3 Validar artefato e configuração GitHub Pages [concluído]
-5/5 Validação e encerramento [concluído]
-  1/3 Executar testes, build, pacote e RCF [concluído]
-  2/3 Auditar diff, documentação e regressões [concluído]
-  3/3 Commitar, publicar e convergir branches [concluído]
+pendencias=Validação do desenvolvedor.
+historico=.ia.rules/state/history/FT-007.ia|sha256=a1096e53813a6c8df1933889d1348bc1d151bacc5103640903d4e959f5d13fde
 
-FT-008|nome=Histórico público de chaves de procedência|tipo=implementacao_normativa|escopo=seguranca_distribuicao|status=concluido|criado_em=2026-08-10T01:10:00-03:00
+FT-008|nome=Histórico público de chaves de procedência|tipo=implementacao_normativa|escopo=seguranca_distribuicao|status=concluido|criado_em=2026-08-10T01:10:00-03:00|validacao=pendente_desenvolvedor
 objetivo=Normatizar a cadeia de keyIds e chaves públicas de procedência do FormulaKit, com histórico append-only, rotação verificável, fontes alternativas de obtenção e localização pública canônica.
 origem=.ia.rules/state/requests/FT-008/request.md
-origem_hash=fb8539db631d67609639e5d931fe8ae31f59f473003fbc8c842ba56f45098e90
-rcf=RCF.md
-dependencias=FT-004 e FT-006 concluídas
-prioridade=alta
-nao_escopo=gerar chaves privadas, assinar artefatos, alterar workflow, publicar release, modificar npm ou declarar procedência criptográfica já implementada
-aceite=RCF e README definem esquema, trust anchors, rotação, revogação, verificações, fontes alternativas e localização canônica; FT-009 recebe contrato executável segregado; rastreabilidade normativa validada e commitada
-autorizacao_codigo=ausente; o prompt de 2026-08-11 autoriza somente a FT-008 normativa, não a implementação criptográfica da FT-009
-validacao_focada=rcf-trace validate OK com 180 entradas e 179 sentenças materiais; agent:rcf RCF_OK; git diff --check OK
-validacao_global=não executada: FT exclusivamente normativa, sem alteração de código, build, pacote ou workflow
-concluido_em=2026-08-11T02:38:22-03:00
-reter_ate=2026-08-26T02:38:22-03:00
-1/4 Captura e conciliação [concluído]
-  1/3 Preservar solicitação integral e triagem de recusas [concluído]
-  2/3 Delimitar cadeia de confiança, histórico e rotação [concluído]
-  3/3 Vincular FT normativa e FT de código sem antecipação [concluído]
-2/4 Contrato normativo [concluído]
-  1/3 Definir documento canônico, esquema e fontes equivalentes [concluído]
-  2/3 Definir trust anchor, rotação, revogação e anti-downgrade [concluído]
-  3/3 Sincronizar RCF, README e rastreabilidade [concluído]
-3/4 Validação normativa [concluído]
-  1/3 Validar preservação e cobertura origem→RCF→FT [concluído]
-  2/3 Preparar contrato de aceitação para FT-009 [concluído]
-  3/3 Commitar norma e interromper antes do código [concluído]
-4/4 Transição técnica [concluído]
-  1/3 Registrar autorização humana necessária [concluído]
-  2/3 Atualizar estado canônico e handoff [concluído]
-  3/3 Entregar instrução interoperável para consumidor [concluído]
+pendencias=Validação do desenvolvedor.
+historico=.ia.rules/state/history/FT-008.ia|sha256=dacd82ef2c73695e4b3e4ceb67bec3714ae44abe116eb52a216e3e6dc73b2554
 
-FT-009|nome=Publicação automatizada do histórico de chaves|tipo=implementacao_codigo|escopo=seguranca_distribuicao|status=concluido|criado_em=2026-08-10T01:10:01-03:00
+FT-009|nome=Publicação automatizada do histórico de chaves|tipo=implementacao_codigo|escopo=seguranca_distribuicao|status=concluido|criado_em=2026-08-10T01:10:01-03:00|validacao=pendente_desenvolvedor
 objetivo=Materializar, validar, assinar e disponibilizar o histórico público de keyIds e chaves públicas em todas as superfícies de distribuição aprovadas, atualizando-o a cada release sem expor chave privada.
 origem=.ia.rules/state/requests/FT-009/request.md
-origem_hash=5ff59c119ad283e5c4e0341a46e121d069a5782a71cf73d9822f2f494ab6e47e
-rcf=RCF.md
-dependencias=FT-008 concluída e autorização humana explícita posterior
-prioridade=alta
-nao_escopo=alterar a Norma Operacional gerenciada, gerar ou exfiltrar segredos, publicar release não autorizado ou tratar um endpoint como fonte única de confiança
-aceite=gerador determinístico, cadeia de rotação validada, histórico assinado e append-only, presença sincronizada no pacote/Release/endpoint público, gates locais e CI, e teste de consumidor com chaves históricas aprovados
-autorizacao_codigo=humana
-autorizacao_texto=autorizo explícita iniciar a FT-009 técnica
-autorizacao_recebida_em=2026-08-11
-commit_material=dd5e74f40754d18396a7bc8c2c56728182d58a15
-validacao_focada=npm run check OK (19/19 testes, build 538 artefatos, docs, dist e size); validate:package OK (544 arquivos); provenance:check OK; workflow YAML OK; rcf-trace 180/179 e agent:rcf RCF_OK
-validacao_global=agent:verify reexecutado: TYPECHECK_OK e bloqueio gerenciado preexistente MANIFESTO_FONTE_AUSENTE, sem aprovação inferida
-nao_publicado=nenhum Release, publicação npm, configuração de segredo ou alteração externa executados nesta FT
-concluido_em=2026-08-11T03:20:40-03:00
-reter_ate=2026-08-26T03:20:40-03:00
-1/5 Arquitetura executável [concluído]
-  1/3 Derivar schema e localizações da FT-008 [concluído]
-  2/3 Definir armazenamento seguro e injeção externa da chave privada [concluído]
-  3/3 Definir matriz de distribuição e recuperação [concluído]
-2/5 Geração e verificação [concluído]
-  1/3 Gerar histórico canônico e assinaturas [concluído]
-  2/3 Validar continuidade, rotação, revogação e hashes [concluído]
-  3/3 Expor verificador reutilizável ao consumidor [concluído]
-3/5 Integração de release [concluído]
-  1/3 Incluir histórico no pacote e asset do Release [concluído]
-  2/3 Publicar espelho web após release publicado [concluído]
-  3/3 Bloquear release diante de divergência [concluído]
-4/5 Testes e documentação [concluído]
-  1/3 Cobrir consumidor atual, histórico e rotação [concluído]
-  2/3 Documentar fontes e recuperação sem exclusividade [concluído]
-  3/3 Executar gates locais e CI [concluído]
-5/5 Integração e encerramento [concluído]
-  1/3 Auditar regressões e segredos [concluído]
-  2/3 Sincronizar rastreabilidade causal [concluído]
-  3/3 Commitar, publicar e convergir conforme autorização [concluído]
+pendencias=Validação do desenvolvedor.
+historico=.ia.rules/state/history/FT-009.ia|sha256=648bbc4f2afc2d67d43f3ab823b338e2d34e45dbc0c43b4e5976dbfb1739f0f3
+
+FT-010|nome=Contrato de implementações e DSLens|tipo=implementacao_normativa|escopo=tecnico|prioridade=alta|status=em_andamento|criado_em=2026-12-20T14:01:10-03:00
+objetivo=Definir a fronteira do parser e a matriz TypeScript e Rust/WASM.
+origem=.ia.rules/state/requests/FT-010/request.md
+origem_hash=68d5c62a31394930aa0c0464d7a28abf8159a4e810cf4c2a8ba8ad1447ba3e17
+plano=.ia.rules/state/contexts/FT-014/master.md
+rcf=RCF.md, _RCF/implementacoes.md
+issue_id=github:Lexenora/FormulaKit#1
+issue_repo=Lexenora/FormulaKit
+issue_number=1
+issue_url=https://github.com/Lexenora/FormulaKit/issues/1
+issue_state=aberta
+release=pendente
+dependencias=FT-002
+aceite=Origem fixada, 13 critérios de #1 cobertos, paridade e isolamento verificáveis.
+1/2 Análise e conciliação [concluído]
+  1/1 Conferir API real do DSLens, granularidade e viabilidade [concluído]
+2/2 Contrato e validação [pendente]
+  1/1 Vincular matriz, escopos, limitações e vetores ao RCF [pendente]
+
+FT-011|nome=Implementações independentes e paridade|tipo=implementacao_codigo|escopo=tecnico|prioridade=alta|status=pendente|criado_em=2026-12-20T14:01:11-03:00
+objetivo=Entregar o adaptador DSLens, o binário Rust/WASM e a interface de consumo independente.
+origem=.ia.rules/state/requests/FT-010/request.md
+origem_hash=68d5c62a31394930aa0c0464d7a28abf8159a4e810cf4c2a8ba8ad1447ba3e17
+plano=.ia.rules/state/contexts/FT-014/master.md
+rcf=RCF.md, _RCF/implementacoes.md
+issue_id=github:Lexenora/FormulaKit#1
+issue_repo=Lexenora/FormulaKit
+issue_number=1
+issue_url=https://github.com/Lexenora/FormulaKit/issues/1
+issue_state=aberta
+release=pendente
+dependencias=FT-010, FT-012, FT-014, autorização posterior
+aceite=Vetores comuns e isolados, tipos, falhas, importação parcial e consumo dos dois pacotes por runtime.
+1/2 Execução [pendente]
+  1/1 Validar DSLens por subpath e compilar Rust para wasm32-unknown-unknown [pendente]
+2/2 Integração e validação [pendente]
+  1/1 Comparar o catálogo com FT-013 e validar artefatos nos ambientes homologados [pendente]
+
+FT-012|nome=Contrato dos utilitários e máscaras|tipo=implementacao_normativa|escopo=tecnico|prioridade=alta|status=em_andamento|criado_em=2026-12-20T14:01:12-03:00
+objetivo=Fixar tipos, coerção, separadores, apresentação e limites sem romper a API.
+origem=.ia.rules/state/requests/FT-012/request.md
+origem_hash=32d87f7cc0674c460b370ac630262abfcd93b50fb244f39214ee873c0624b313
+plano=.ia.rules/state/contexts/FT-014/master.md
+rcf=RCF.md, _RCF/utilitarios.md
+dependencias=FT-001, FT-002
+aceite=Dez nomes, ambiguidades, exemplos, limites e regressões ligados a testes identificáveis.
+1/2 Análise e conciliação [concluído]
+  1/1 Confrontar nomes, primitivos, lógica e limites de máscara [concluído]
+2/2 Contrato e validação [pendente]
+  1/1 Registrar opções, erros e casos de aceite normativos [pendente]
+
+FT-013|nome=Utilitários, máscaras e exemplos|tipo=implementacao_codigo|escopo=tecnico|prioridade=alta|status=pendente|criado_em=2026-12-20T14:01:13-03:00
+objetivo=Implementar os dez contratos, corrigir limites de máscara e comprovar os exemplos.
+origem=.ia.rules/state/requests/FT-012/request.md
+origem_hash=32d87f7cc0674c460b370ac630262abfcd93b50fb244f39214ee873c0624b313
+plano=.ia.rules/state/contexts/FT-014/master.md
+rcf=RCF.md, _RCF/utilitarios.md
+dependencias=FT-012, FT-014, autorização posterior
+aceite=Build, distribuição, documentação e testes cobrem exemplos, coerção, locale, opções e compatibilidade.
+1/2 Execução [pendente]
+  1/1 Reutilizar primitivas de validação, lógica e extremos e corrigir limites [pendente]
+2/2 Integração e validação [pendente]
+  1/1 Verificar exemplos, tipos, artefatos e paridade com FT-011 [pendente]
+
+FT-014|nome=Contrato de entrega contínua|tipo=implementacao_normativa|escopo=tecnico|prioridade=alta|status=em_andamento|criado_em=2026-12-20T14:01:14-03:00
+objetivo=Vincular os incrementos, canais, hooks e condições de recuperação às entregas reais.
+origem=.ia.rules/state/requests/FT-014/request.md
+origem_hash=b43319798c1aa1fd7dd104b34ef607655e13d492543c1c74de5f82afd1072bd1
+plano=.ia.rules/state/contexts/FT-014/master.md
+rcf=RCF.md, _RCF/entrega.md
+dependencias=FT-006, FT-007, FT-009
+aceite=Contrato separa pacote e conteúdo, exige evidência pública e preserva identidade e procedência.
+1/2 Análise e conciliação [concluído]
+  1/1 Conciliar SemVer, sucessão do repositório, eventos e destinos [concluído]
+2/2 Contrato e validação [pendente]
+  1/1 Validar índice, referências, assinaturas e cobertura das três frentes [pendente]
+
+FT-015|nome=Integração de release e publicação|tipo=implementacao_codigo|escopo=tecnico|prioridade=alta|status=pendente|criado_em=2026-12-20T14:01:15-03:00
+objetivo=Integrar os hooks do produto, o site, a demonstração e o portal aos fluxos oficiais.
+origem=.ia.rules/state/requests/FT-014/request.md
+origem_hash=b43319798c1aa1fd7dd104b34ef607655e13d492543c1c74de5f82afd1072bd1
+plano=.ia.rules/state/contexts/FT-014/master.md
+rcf=RCF.md, _RCF/entrega.md
+dependencias=FT-014, autorização posterior
+aceite=Dry-run sem efeitos, testes de falha e retomada, artefatos selecionados, conteúdo acessível e convergência remota.
+1/2 Execução [pendente]
+  1/1 Validar perfis de produto, hooks, gatilhos, metadados, chaves e credenciais [pendente]
+2/2 Integração e validação [pendente]
+  1/1 Integrar o portal, a demo e o site ao Pages e testar por revisão [pendente]
+
+FT-016|nome=Publicações incrementais e encerramento|tipo=release|escopo=tecnico|prioridade=alta|status=pendente|criado_em=2026-12-20T14:01:16-03:00
+objetivo=Publicar cada recurso validado e confirmar a versão final e todos os canais.
+origem=.ia.rules/state/requests/FT-014/request.md
+origem_hash=b43319798c1aa1fd7dd104b34ef607655e13d492543c1c74de5f82afd1072bd1
+plano=.ia.rules/state/contexts/FT-014/master.md
+rcf=RCF.md, _RCF/entrega.md
+dependencias=FT-015 e recurso validado de FT-011 ou FT-013, final após ambos
+aceite=Identidade npm, tag, assets por linguagem, documentação, hashes, Pages e branches confirmados por leitura.
+1/2 Execução [pendente]
+  1/1 Confirmar cada incremento patch e validar os canais sem duplicar efeitos [pendente]
+2/2 Integração e validação [pendente]
+  1/1 Publicar o minor final com patch zero e auditar fechamento e convergência [pendente]

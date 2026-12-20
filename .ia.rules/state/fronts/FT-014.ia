@@ -1,0 +1,12 @@
+FT-014|nome=Contrato de entrega contínua|tipo=implementacao_normativa|escopo=tecnico|prioridade=alta|status=em_andamento|criado_em=2026-12-20T14:01:14-03:00
+objetivo=Vincular os incrementos, canais, hooks e condições de recuperação às entregas reais.
+origem=.ia.rules/state/requests/FT-014/request.md
+origem_hash=b43319798c1aa1fd7dd104b34ef607655e13d492543c1c74de5f82afd1072bd1
+plano=.ia.rules/state/contexts/FT-014/master.md
+rcf=RCF.md, _RCF/entrega.md
+dependencias=FT-006, FT-007, FT-009
+aceite=Contrato separa pacote e conteúdo, exige evidência pública e preserva identidade e procedência.
+1/2 Análise e conciliação [concluído]
+  1/1 Conciliar SemVer, sucessão do repositório, eventos e destinos [concluído]
+2/2 Contrato e validação [pendente]
+  1/1 Validar índice, referências, assinaturas e cobertura das três frentes [pendente]

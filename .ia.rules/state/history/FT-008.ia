@@ -1,0 +1,30 @@
+FT-008|nome=Histórico público de chaves de procedência|tipo=implementacao_normativa|escopo=seguranca_distribuicao|status=concluido|criado_em=2026-08-10T01:10:00-03:00
+objetivo=Normatizar a cadeia de keyIds e chaves públicas de procedência do FormulaKit, com histórico append-only, rotação verificável, fontes alternativas de obtenção e localização pública canônica.
+origem=.ia.rules/state/requests/FT-008/request.md
+origem_hash=fb8539db631d67609639e5d931fe8ae31f59f473003fbc8c842ba56f45098e90
+rcf=RCF.md
+dependencias=FT-004 e FT-006 concluídas
+prioridade=alta
+nao_escopo=gerar chaves privadas, assinar artefatos, alterar workflow, publicar release, modificar npm ou declarar procedência criptográfica já implementada
+aceite=RCF e README definem esquema, trust anchors, rotação, revogação, verificações, fontes alternativas e localização canônica; FT-009 recebe contrato executável segregado; rastreabilidade normativa validada e commitada
+autorizacao_codigo=ausente; o prompt de 2026-08-11 autoriza somente a FT-008 normativa, não a implementação criptográfica da FT-009
+validacao_focada=rcf-trace validate OK com 180 entradas e 179 sentenças materiais; agent:rcf RCF_OK; git diff --check OK
+validacao_global=não executada: FT exclusivamente normativa, sem alteração de código, build, pacote ou workflow
+concluido_em=2026-08-11T02:38:22-03:00
+reter_ate=2026-08-26T02:38:22-03:00
+1/4 Captura e conciliação [concluído]
+  1/3 Preservar solicitação integral e triagem de recusas [concluído]
+  2/3 Delimitar cadeia de confiança, histórico e rotação [concluído]
+  3/3 Vincular FT normativa e FT de código sem antecipação [concluído]
+2/4 Contrato normativo [concluído]
+  1/3 Definir documento canônico, esquema e fontes equivalentes [concluído]
+  2/3 Definir trust anchor, rotação, revogação e anti-downgrade [concluído]
+  3/3 Sincronizar RCF, README e rastreabilidade [concluído]
+3/4 Validação normativa [concluído]
+  1/3 Validar preservação e cobertura origem→RCF→FT [concluído]
+  2/3 Preparar contrato de aceitação para FT-009 [concluído]
+  3/3 Commitar norma e interromper antes do código [concluído]
+4/4 Transição técnica [concluído]
+  1/3 Registrar autorização humana necessária [concluído]
+  2/3 Atualizar estado canônico e handoff [concluído]
+  3/3 Entregar instrução interoperável para consumidor [concluído]

@@ -1,0 +1,34 @@
+FT-006|nome=Primeira publicação remota do FormulaKit|tipo=release|escopo=distribuicao|status=concluido|criado_em=2026-08-09T23:20:08-03:00
+objetivo=Publicar manualmente o pacote npm inicial @jeancarloem/formulakit@0.1.0 e, após confirmação do registro, publicar o GitHub Release v0.1.0 com o mesmo artefato, latest e convergência Git comprovados.
+origem=prompt de retomada de 2026-08-09
+rcf=RCF.md
+dependencias=FT-002 concluída; autorização humana expressa; FT-005 deve registrar o gate gerenciado e não pode ser contornada; primeira publicação npm exige bootstrap manual de autenticação/identidade
+prioridade=alta
+nao_escopo=publicar versão diferente, retentar npm publish mutável implicitamente, expor credencial, substituir pacote existente, criar tag/release antes da confirmação npm ou anunciar sucesso parcial
+aceite=worktree limpo e dev publicado; suíte do produto aprovada; tarball único identificado por SHA-256; npm 0.1.0 publicado manualmente e confirmado; tag/GitHub Release v0.1.0 com o mesmo tarball e latest confirmado; dev/main/remotos convergidos; RCF, estado e handoff sincronizados
+evidencia_inicial=npm whoami retorna E401 mesmo fora do sandbox; GitHub CLI autenticado como JeanCarloEM; origin/dev estava em 5dfbbca antes do update oficial
+artefato_final=jeancarloem-formulakit-0.1.0.tgz; bytes=962626; sha256=3946ACE01D5828BCB051CE3802B99C30D924DE98DF4A633914B77DE36516D383; sha1_npm=df480f5896a56e37e75d886005f167f9057af017; integridade_npm=sha512-DUEiXZrFfPLXFR7Nx36ilb78z1fJ/QjLr/yM8kZ4T00b2br6cksz19aTAPoiLdTFTsBZDmU0Z6sXiDyJuEc9HA==
+estado_remoto_pre_publicacao=npm E404 para @jcempro/formulakit; tag v0.1.0 ausente; GitHub Release v0.1.0 ausente; origin/dev em 96da455; main em ec79956
+resultado_remoto=npm latest=0.1.0 confirmado; GitHub Release v0.1.0 publicado com asset de hash idêntico; workflow 31351906325 aprovado; tag em 6e78422; origin/dev e origin/main convergidos em 1053e16
+concluido_em=2026-08-10T00:20:00-03:00
+reter_ate=2026-08-25T00:20:00-03:00
+1/5 Preparação [concluído]
+  1/3 Ratificar versão, pacote, branches, remotos e inexistência de colisões [concluído]
+  2/3 Resolver regressão local do update e validar suíte completa [concluído]
+  3/3 Gerar exatamente um tarball final e registrar hash [concluído]
+2/5 npm manual [concluído]
+  1/3 Autenticar/bootstrapar manualmente a identidade npm [concluído]
+  2/3 Publicar uma única vez sem retry implícito [concluído]
+  3/3 Confirmar versão, digest e dist-tag latest por leitura [concluído]
+3/5 GitHub Release [concluído]
+  1/3 Criar tag v0.1.0 no commit validado [concluído]
+  2/3 Publicar release latest com notas e tarball idêntico [concluído]
+  3/3 Confirmar tag, asset, hash e latest remotamente [concluído]
+4/5 Convergência [concluído]
+  1/3 Convergir dev para main preservando histórico [concluído]
+  2/3 Publicar dev e main e comprovar refs remotas [concluído]
+  3/3 Revalidar estado limpo e pacote remoto [concluído]
+5/5 Encerramento [concluído]
+  1/3 Atualizar RCF/README somente com fatos remotos comprovados [concluído]
+  2/3 Atualizar continue.ia e handoff [concluído]
+  3/3 Commitar encerramento e confirmar release completa [concluído]

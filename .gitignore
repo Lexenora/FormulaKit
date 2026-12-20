@@ -242,3 +242,25 @@ coverage/
 /.ia.rules/agents-update.lock.json
 /agents-governance-backups/
 # END agents-governance managed
+
+# Estado do FormulaKit recuperável pelo gerenciador de FTs
+!/.ia.rules/state/
+!/.ia.rules/state/index.json
+!/.ia.rules/state/surfaces.json
+!/.ia.rules/state/FT.implementados.md
+!/.ia.rules/state/fix.md
+!/.ia.rules/state/memory.md
+!/.ia.rules/state/history/
+!/.ia.rules/state/history/index.json
+!/.ia.rules/state/history/FT-*.ia
+!/.ia.rules/state/fronts/
+!/.ia.rules/state/fronts/FT-*.ia
+!/.ia.rules/state/requests/
+!/.ia.rules/state/requests/FT-*/
+!/.ia.rules/state/requests/FT-*/request.md
+!/.ia.rules/state/requests/FT-*/adendo-*.md
+!/.ia.rules/state/requests/FT-*/metadata.json
+!/.ia.rules/state/contexts/
+!/.ia.rules/state/contexts/FT-014/
+!/.ia.rules/state/contexts/FT-014/master.md
+!/.ia.rules/state/contexts/FT-014/migracao.json
