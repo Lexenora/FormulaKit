@@ -4,6 +4,82 @@
 // RCF: ./RCF.md
 
 /**
+ * Identifica booleanos primitivos sem conversão ou efeitos colaterais.
+ *
+ * @param value - Entrada de qualquer tipo.
+ * @returns Verdadeiro para `true` e `false`. Strings e objetos retornam falso.
+ * @example
+ * `isBool(false); // true`
+ * `isBool("true"); // false`
+ */
+export function isBool(value: unknown): value is boolean {
+  return typeof value === "boolean";
+}
+
+/**
+ * Reconhece as duas condições afirmativas do FormulaKit sem coerção.
+ *
+ * @param value - Entrada de qualquer tipo, mantida intacta.
+ * @returns Verdadeiro somente para o booleano `true` ou o número `1`.
+ * @example
+ * `isTrue(1); // true`
+ * `isTrue("1"); // false`
+ */
+export function isTrue(value: unknown): boolean {
+  return value === true || value === 1;
+}
+
+/**
+ * Identifica strings primitivas sem converter a entrada nem acessar seus membros.
+ *
+ * @param value - Entrada de qualquer tipo.
+ * @returns Verdadeiro inclusive para a string vazia. Objetos retornam falso.
+ * @example
+ * `isStr(""); // true`
+ * `isStr(Object("")); // false`
+ */
+export function isStr(value: unknown): value is string {
+  return typeof value === "string";
+}
+
+/**
+ * Define separadamente se `null` e `undefined` representam ausência de conteúdo.
+ * Cada opção omitida vale `true`.
+ */
+export interface EmptyOptions {
+  readonly nullIsEmpty?: boolean;
+  readonly undefinedIsEmpty?: boolean;
+}
+
+/**
+ * Verifica se uma string fica vazia após `trim()` ou se a entrada é uma ausência
+ * aceita pelas opções. Não altera os argumentos nem converte objetos em texto.
+ *
+ * @param value - Entrada de qualquer tipo.
+ * @param options - Opções booleanas independentes para `null` e `undefined`.
+ * @returns Verdadeiro para uma ausência aceita ou texto em branco. Zero, falso,
+ * coleções e objetos, inclusive strings encapsuladas, retornam falso.
+ * @throws TypeError se a configuração não for um objeto de opções com valores booleanos.
+ * @example
+ * `isEmpty("  "); // true`
+ * `isEmpty(null, { nullIsEmpty: false }); // false`
+ * `isEmpty(undefined, { undefinedIsEmpty: false }); // false`
+ * `isEmpty(0); // false`
+ */
+export function isEmpty(value: unknown, options: EmptyOptions = {}): boolean {
+  if (options === null || typeof options !== "object" || Array.isArray(options)) {
+    throw new TypeError("isEmpty expects an options object");
+  }
+  const { nullIsEmpty = true, undefinedIsEmpty = true } = options;
+  if (!isBool(nullIsEmpty) || !isBool(undefinedIsEmpty)) {
+    throw new TypeError("isEmpty expects boolean options");
+  }
+  if (value === null) return nullIsEmpty;
+  if (value === undefined) return undefinedIsEmpty;
+  return isStr(value) && value.trim().length === 0;
+}
+
+/**
  * Diagnóstico reutilizável sem ecoar a entrada.
  *
  */

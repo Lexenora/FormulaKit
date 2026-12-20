@@ -2,7 +2,7 @@
 
 > Arquivo gerado automaticamente. Não edite manualmente. Fonte: comentários TSDoc em `src/`.
 
-Versão documentada: `0.1.0`. Declarações próprias documentadas: 166. Os níveis `advanced` também reexportam integralmente `basic`.
+Versão documentada: `0.1.0`. Declarações próprias documentadas: 171. Os níveis `advanced` também reexportam integralmente `basic`.
 
 ## math
 
@@ -1174,7 +1174,8 @@ Falhas:
 Exemplo:
 
 ```ts
-const cpf = compileMask("###.###.###-##");cpf.format("12345678901");
+const cpf = compileMask("###.###.###-##");
+cpf.format("12345678901");
 ```
 
 ### `MaskDiagnostic`
@@ -2040,9 +2041,18 @@ Retorno: Resultado correspondente à finalidade documentada: soma projeções nu
 
 Níveis cumulativos: `basic ⊆ advanced`.
 
-Exports de `basic` (11): `email`, `httpUrl`, `inspect`, `ipv4`, `luhn`, `uuid`, `validate`, `ValidationIssue`, `ValidationResult`, `validator`, `Validator`.
+Exports de `basic` (16): `email`, `EmptyOptions`, `httpUrl`, `inspect`, `ipv4`, `isBool`, `isEmpty`, `isStr`, `isTrue`, `luhn`, `uuid`, `validate`, `ValidationIssue`, `ValidationResult`, `validator`, `Validator`.
 
-Exports de `advanced` (18): `allOf`, `anyOf`, `email`, `httpUrl`, `inspect`, `ipv4`, `lengthBetween`, `luhn`, `notRule`, `oneOf`, `regex`, `RegexValidationOptions`, `uuid`, `validate`, `ValidationIssue`, `ValidationResult`, `validator`, `Validator`.
+Exports de `advanced` (23): `allOf`, `anyOf`, `email`, `EmptyOptions`, `httpUrl`, `inspect`, `ipv4`, `isBool`, `isEmpty`, `isStr`, `isTrue`, `lengthBetween`, `luhn`, `notRule`, `oneOf`, `regex`, `RegexValidationOptions`, `uuid`, `validate`, `ValidationIssue`, `ValidationResult`, `validator`, `Validator`.
+
+### `EmptyOptions`
+
+Define separadamente se `null` e `undefined` representam ausência de conteúdo. Cada opção omitida vale `true`.
+
+```ts
+export interface EmptyOptions { readonly nullIsEmpty?: boolean; readonly undefinedIsEmpty?: boolean; }
+```
+
 
 ### `inspect`
 
@@ -2059,6 +2069,97 @@ Parâmetros:
 
 Retorno: `true` quando e retorna diagnóstico estruturado; caso contrário, `false`.
 
+
+### `isBool`
+
+Identifica booleanos primitivos sem conversão ou efeitos colaterais.
+
+```ts
+isBool(value: unknown): value is boolean
+```
+
+Parâmetros:
+
+- `value`: Entrada de qualquer tipo.
+
+Retorno: Verdadeiro para `true` e `false`. Strings e objetos retornam falso.
+
+Exemplo:
+
+```ts
+isBool(false); // true
+isBool("true"); // false
+```
+
+### `isEmpty`
+
+Verifica se uma string fica vazia após `trim()` ou se a entrada é uma ausência aceita pelas opções. Não altera os argumentos nem converte objetos em texto.
+
+```ts
+isEmpty(value: unknown, options?: EmptyOptions): boolean
+```
+
+Parâmetros:
+
+- `value`: Entrada de qualquer tipo.
+- `options`: Opções booleanas independentes para `null` e `undefined`.
+
+Retorno: Verdadeiro para uma ausência aceita ou texto em branco. Zero, falso, coleções e objetos, inclusive strings encapsuladas, retornam falso.
+
+Falhas:
+
+- TypeError se a configuração não for um objeto de opções com valores booleanos.
+
+Exemplo:
+
+```ts
+isEmpty("  "); // true
+isEmpty(null, { nullIsEmpty: false }); // false
+isEmpty(undefined, { undefinedIsEmpty: false }); // false
+isEmpty(0); // false
+```
+
+### `isStr`
+
+Identifica strings primitivas sem converter a entrada nem acessar seus membros.
+
+```ts
+isStr(value: unknown): value is string
+```
+
+Parâmetros:
+
+- `value`: Entrada de qualquer tipo.
+
+Retorno: Verdadeiro inclusive para a string vazia. Objetos retornam falso.
+
+Exemplo:
+
+```ts
+isStr(""); // true
+isStr(Object("")); // false
+```
+
+### `isTrue`
+
+Reconhece as duas condições afirmativas do FormulaKit sem coerção.
+
+```ts
+isTrue(value: unknown): boolean
+```
+
+Parâmetros:
+
+- `value`: Entrada de qualquer tipo, mantida intacta.
+
+Retorno: Verdadeiro somente para o booleano `true` ou o número `1`.
+
+Exemplo:
+
+```ts
+isTrue(1); // true
+isTrue("1"); // false
+```
 
 ### `validate`
 

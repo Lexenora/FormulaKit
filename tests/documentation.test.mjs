@@ -21,6 +21,9 @@ test("a referência versionada corresponde aos comentários TSDoc", () => {
   const markdown = readFileSync("docs/API.md", "utf8");
   assert.match(markdown, /^# API pública do FormulaKit/u);
   assert.match(markdown, /### `compileMask`/u);
+  assert.match(markdown, /uma ausência aceita pelas opções/u);
+  assert.match(markdown, /isBool\(false\); \/\/ true\r?\nisBool\("true"\); \/\/ false/u);
+  assert.match(markdown, /isEmpty\(null, \{ nullIsEmpty: false \}\); \/\/ false\r?\nisEmpty\(undefined,/u);
   assert.match(markdown, /Falhas:/u);
   assert.doesNotMatch(markdown, /Resultado da operação descrita, com o tipo declarado/u);
 });

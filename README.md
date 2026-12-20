@@ -64,6 +64,19 @@ O compilador de máscaras é limitado, cacheável e não avalia código. A sinta
 
 O escopo `validation` inclui validadores de e-mail, UUID, IPv4, URL HTTP(S), Luhn e comprimento, além de regex fornecida pelo consumidor, composição `allOf`/`anyOf`/`oneOf`/`notRule`, retorno booleano e diagnóstico com motivo/posição. Regex potencialmente abusiva é rejeitada por padrão.
 
+Na branch `dev`, após `npm run build`, importe os predicados de `@jeancarloem/formulakit/validation/basic`. Eles também estão disponíveis no nível avançado. A versão 0.1.0 publicada ainda não os inclui.
+
+```ts
+import { isBool, isTrue, isStr, isEmpty } from "@jeancarloem/formulakit/validation/basic";
+
+isBool(false); // true
+isTrue(1); // true
+isTrue("1"); // false
+isStr(""); // true
+isEmpty("  "); // true
+isEmpty(null, { nullIsEmpty: false }); // false
+```
+
 O escopo `logic` separa variantes estritas (`and`, `or`, `xor`), truthy (`andTruthy`, `orTruthy`, `xorTruthy`), orientadas a valor (`andValue`, `orValue`, `exactlyOneValue`) e lazy (`lazyAnd`, `lazyOr`, `lazyXor`). Assim, coerção e curto-circuito nunca ficam implícitos.
 
 ## Assinatura de cada artefato
@@ -115,7 +128,7 @@ npm pack --dry-run
 
 ## Release e publicação
 
-A [release v0.1.0](https://github.com/Lexenora/FormulaKit/releases/tag/v0.1.0) e o [pacote npm](https://www.npmjs.com/package/@jeancarloem/formulakit) correspondem à primeira publicação. Os novos predicados, a integração DSLens e a variante Rust/WASM estão em planejamento. Consulte os [contratos especializados](./RCF.md#23-contratos-especializados-em-preparação) para acompanhar os critérios de entrega.
+A [release v0.1.0](https://github.com/Lexenora/FormulaKit/releases/tag/v0.1.0) e o [pacote npm](https://www.npmjs.com/package/@jeancarloem/formulakit) correspondem à primeira publicação. Na branch `dev`, os quatro predicados básicos e as correções de limites de máscaras aguardam publicação. Os predicados numéricos, a integração DSLens e a variante Rust/WASM ainda estão planejados. Consulte os [contratos especializados](./RCF.md#23-contratos-especializados-em-preparação) para acompanhar os critérios de entrega.
 
 O fluxo de pacote usa `npm run release -- <versão>` e o workflow `release.yml` em `dev`. O parâmetro `--dry-run` verifica a preparação local. Antes do primeiro envio, confirme o perfil de empacotamento do produto, o vínculo do Trusted Publisher com `Lexenora/FormulaKit` e as chaves de procedência. A [lacuna do empacotador compartilhado](https://github.com/Axiotrel/agents.md/issues/23) afeta a montagem do pacote de consumidor.
 

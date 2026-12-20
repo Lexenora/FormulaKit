@@ -8,7 +8,7 @@ import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
-import { TSDocParser } from "@microsoft/tsdoc";
+import { DocNodeKind, TSDocParser } from "@microsoft/tsdoc";
 import { marked } from "marked";
 import ts from "typescript-api";
 
@@ -61,10 +61,11 @@ function documentationRange(sourceFile, node) {
 }
 
 /** Converte nós TSDoc em texto Markdown compacto. */
-function renderDocNode(node) {
+function renderDocNode(node, separator = " ") {
+  if (node.kind === DocNodeKind.SoftBreak) return separator;
   if (typeof node.text === "string") return node.text;
   if (typeof node.code === "string") return `\`${node.code}\``;
-  return node.getChildNodes().map(renderDocNode).join("");
+  return node.getChildNodes().map((child) => renderDocNode(child, separator)).join("");
 }
 
 /** Retorna metadados documentais e rejeita qualquer diagnóstico do parser. */
@@ -79,7 +80,7 @@ function parseDocumentation(raw, identity) {
     params: new Map(doc.params.blocks.map((block) => [block.parameterName, renderDocNode(block.content).trim()])),
     returns: doc.returnsBlock ? renderDocNode(doc.returnsBlock.content).trim() : "",
     throws: doc.customBlocks.filter((block) => block.blockTag.tagName === "@throws").map((block) => renderDocNode(block.content).trim()),
-    examples: doc.customBlocks.filter((block) => block.blockTag.tagName === "@example").map((block) => renderDocNode(block.content).trim())
+    examples: doc.customBlocks.filter((block) => block.blockTag.tagName === "@example").map((block) => renderDocNode(block.content, "\n").trim())
   };
 }
 
