@@ -3,6 +3,30 @@
 // Licença: MPL-2.0 | https://www.mozilla.org/MPL/2.0/
 // RCF: ./RCF.md
 
+import { isTrue } from "../validation/basic.js";
+
+/**
+ * Seleciona um dos dois valores pela regra de `isTrue`. O chamador avalia
+ * ambos os argumentos antes da seleção. A operação preserva a identidade do
+ * valor escolhido e nunca chama funções recebidas como ramos.
+ *
+ * @typeParam T - Tipo do ramo afirmativo.
+ * @typeParam F - Tipo do ramo alternativo.
+ * @param condition - Condição examinada sem coerção.
+ * @param whenTrue - Valor para o booleano `true` ou o número `1`.
+ * @param whenFalse - Valor para as demais condições.
+ * @returns Um dos valores originais, inclusive `undefined` explícito.
+ * @throws TypeError quando a chamada não contém exatamente três argumentos.
+ * @example
+ * `IF(1, "sim", "não"); // "sim"`
+ * `IF("1", "sim", "não"); // "não"`
+ * `IF(false, 0, undefined); // undefined`
+ */
+export function IF<T, F>(condition: unknown, whenTrue: T, whenFalse: F): T | F {
+  if (arguments.length !== 3) throw new TypeError("IF expects exactly three arguments");
+  return isTrue(condition) ? whenTrue : whenFalse;
+}
+
 /**
  * Exige operandos booleanos e retorna conjunção; identidade vazia é true.
  *

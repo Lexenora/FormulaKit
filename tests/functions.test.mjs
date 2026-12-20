@@ -54,3 +54,29 @@ test("datas, finanças, coleções, conversões e planilhas são determinística
   assert.equal(conversion.base64ToUtf8(conversion.utf8ToBase64("Olá 🌎")), "Olá 🌎"); assert.deepEqual([...conversion.hexToBytes("00ff")], [0, 255]);
   assert.equal(spreadsheet.lookup("b", [["a", 1], ["b", 2]]), 2); assert.equal(spreadsheet.sumIf([1, 2, 3], (value) => value > 1), 5);
 });
+
+test("IF exige três argumentos e seleciona por identidade sem executar os ramos", () => {
+  assert.equal(typeof logic.IF, "function");
+  const sim = Object.freeze({ nome: "sim" });
+  const nao = () => assert.fail("IF executou um ramo");
+  const hostil = { [Symbol.toPrimitive]: () => assert.fail("IF converteu a condição") };
+  for (const c of [true, 1]) {
+    assert.equal(logic.IF(c, sim, nao), sim);
+    assert.equal(logic.IF(c, nao, sim), nao);
+    assert.equal(logic.IF(c, undefined, nao), undefined);
+  }
+  for (const c of [false, 0, -0, -1, 2, 1n, NaN, Infinity, null, undefined, "1", "true", {}, [], Object(true), Object(1), hostil, nao]) {
+    assert.equal(logic.IF(c, sim, nao), nao);
+    assert.equal(logic.IF(c, nao, sim), sim);
+    assert.equal(logic.IF(c, nao, undefined), undefined);
+  }
+  for (const args of [[], [1], [1, undefined], [true, sim, nao, undefined], [0, sim, nao, 1, 2]]) {
+    assert.throws(() => logic.IF(...args), TypeError);
+  }
+  const ordem = [];
+  const avaliar = (valor) => { ordem.push(valor); return valor; };
+  assert.equal(logic.IF("1", avaliar("sim"), avaliar("não")), "não");
+  assert.deepEqual(ordem, ["sim", "não"]);
+  assert.equal(logic.IF(1, "sim", "não"), "sim");
+  assert.equal(logic.IF(false, 0, undefined), undefined);
+});

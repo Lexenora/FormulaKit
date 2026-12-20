@@ -2,7 +2,7 @@
 
 > Arquivo gerado automaticamente. Não edite manualmente. Fonte: comentários TSDoc em `src/`.
 
-Versão documentada: `0.1.0`. Declarações próprias documentadas: 171. Os níveis `advanced` também reexportam integralmente `basic`.
+Versão documentada: `0.1.0`. Declarações próprias documentadas: 172. Os níveis `advanced` também reexportam integralmente `basic`.
 
 ## math
 
@@ -529,9 +529,9 @@ Retorno: Resultado correspondente à finalidade documentada: converte graus em r
 
 Níveis cumulativos: `basic ⊆ advanced`.
 
-Exports de `basic` (8): `and`, `andTruthy`, `exactlyOne`, `not`, `or`, `orTruthy`, `xor`, `xorTruthy`.
+Exports de `basic` (9): `and`, `andTruthy`, `exactlyOne`, `IF`, `not`, `or`, `orTruthy`, `xor`, `xorTruthy`.
 
-Exports de `advanced` (14): `and`, `andTruthy`, `andValue`, `exactlyOne`, `exactlyOneValue`, `lazyAnd`, `lazyOr`, `lazyXor`, `not`, `or`, `orTruthy`, `orValue`, `xor`, `xorTruthy`.
+Exports de `advanced` (15): `and`, `andTruthy`, `andValue`, `exactlyOne`, `exactlyOneValue`, `IF`, `lazyAnd`, `lazyOr`, `lazyXor`, `not`, `or`, `orTruthy`, `orValue`, `xor`, `xorTruthy`.
 
 ### `and`
 
@@ -590,6 +590,34 @@ Falhas:
 
 - Quando a entrada viola o contrato da operação (`TypeError`).
 
+
+### `IF`
+
+Seleciona um dos dois valores pela regra de `isTrue`. O chamador avalia ambos os argumentos antes da seleção. A operação preserva a identidade do valor escolhido e nunca chama funções recebidas como ramos.
+
+```ts
+IF<T, F>(condition: unknown, whenTrue: T, whenFalse: F): T | F
+```
+
+Parâmetros:
+
+- `condition`: Condição examinada sem coerção.
+- `whenTrue`: Valor para o booleano `true` ou o número `1`.
+- `whenFalse`: Valor para as demais condições.
+
+Retorno: Um dos valores originais, inclusive `undefined` explícito.
+
+Falhas:
+
+- TypeError quando a chamada não contém exatamente três argumentos.
+
+Exemplo:
+
+```ts
+IF(1, "sim", "não"); // "sim"
+IF("1", "sim", "não"); // "não"
+IF(false, 0, undefined); // undefined
+```
 
 ### `not`
 
