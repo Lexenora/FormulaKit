@@ -43,6 +43,25 @@ test("tipos estruturais e sourcemaps permanecem assinados e inventariados", () =
   assert.ok(maps.length > 0); for (const map of maps) { assert.deepEqual(map.signature.x, {}); assert.deepEqual(map.signature.t, {}); assert.ok(map.container); }
 });
 
+test("reexportações de tipos mantêm a estrutura sem criar valores em tempo de execução", () => {
+  const signatures = new Map(manifest.artifacts.map(({ file, signature }) => [file, signature]));
+  function conferir(origem, destino, nome) {
+    const tipo = signatures.get(origem)?.t[nome];
+    const assinatura = signatures.get(destino);
+    assert.ok(tipo, origem + " " + nome);
+    assert.deepEqual(assinatura?.t[nome], tipo, destino + " " + nome);
+    assert.ok(!Object.hasOwn(assinatura.x, nome), destino + " " + nome);
+  }
+  for (const nome of ["ArtifactSignature", "ManifestSnapshot"]) {
+    conferir("dist/types/manifest.d.ts", "dist/browser/index.d.ts", nome);
+  }
+  for (const nivel of ["basic/", "advanced/", ""]) {
+    for (const formato of ["d.ts", "mjs", "cjs"]) {
+      conferir("dist/types/numeric-locale.d.ts", "dist/validation/" + nivel + "index." + formato, "NumericOptions");
+    }
+  }
+});
+
 test("wrappers de tipos resolvem declarações canônicas existentes", async () => {
   const wrappers = manifest.artifacts.filter((artifact) => artifact.format === "types");
   for (const wrapper of wrappers) { const file = path.join(root, wrapper.file); const content = await readFile(file, "utf8"); for (const match of content.matchAll(/from\s+"([^"]+)"/gu)) { const resolved = path.resolve(path.dirname(file), match[1].replace(/\.js$/u, ".d.ts")); assert.ok(fs.existsSync(resolved), `${wrapper.file} -> ${match[1]}`); } }

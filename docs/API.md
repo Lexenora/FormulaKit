@@ -2,7 +2,7 @@
 
 > Arquivo gerado automaticamente. Não edite manualmente. Fonte: comentários TSDoc em `src/`.
 
-Versão documentada: `0.1.0`. Declarações próprias documentadas: 172. Os níveis `advanced` também reexportam integralmente `basic`.
+Versão documentada: `0.1.0`. Declarações próprias documentadas: 175. Os níveis `advanced` também reexportam integralmente `basic`.
 
 ## math
 
@@ -2069,9 +2069,9 @@ Retorno: Resultado correspondente à finalidade documentada: soma projeções nu
 
 Níveis cumulativos: `basic ⊆ advanced`.
 
-Exports de `basic` (16): `email`, `EmptyOptions`, `httpUrl`, `inspect`, `ipv4`, `isBool`, `isEmpty`, `isStr`, `isTrue`, `luhn`, `uuid`, `validate`, `ValidationIssue`, `ValidationResult`, `validator`, `Validator`.
+Exports de `basic` (20): `email`, `EmptyOptions`, `httpUrl`, `inspect`, `ipv4`, `isBool`, `isEmpty`, `isFloat`, `isInt`, `isNum`, `isStr`, `isTrue`, `luhn`, `NumericOptions`, `uuid`, `validate`, `ValidationIssue`, `ValidationResult`, `validator`, `Validator`.
 
-Exports de `advanced` (23): `allOf`, `anyOf`, `email`, `EmptyOptions`, `httpUrl`, `inspect`, `ipv4`, `isBool`, `isEmpty`, `isStr`, `isTrue`, `lengthBetween`, `luhn`, `notRule`, `oneOf`, `regex`, `RegexValidationOptions`, `uuid`, `validate`, `ValidationIssue`, `ValidationResult`, `validator`, `Validator`.
+Exports de `advanced` (27): `allOf`, `anyOf`, `email`, `EmptyOptions`, `httpUrl`, `inspect`, `ipv4`, `isBool`, `isEmpty`, `isFloat`, `isInt`, `isNum`, `isStr`, `isTrue`, `lengthBetween`, `luhn`, `notRule`, `NumericOptions`, `oneOf`, `regex`, `RegexValidationOptions`, `uuid`, `validate`, `ValidationIssue`, `ValidationResult`, `validator`, `Validator`.
 
 ### `EmptyOptions`
 
@@ -2145,6 +2145,86 @@ isEmpty("  "); // true
 isEmpty(null, { nullIsEmpty: false }); // false
 isEmpty(undefined, { undefinedIsEmpty: false }); // false
 isEmpty(0); // false
+```
+
+### `isFloat`
+
+Identifica um número fracionário ou uma fração explícita em texto decimal válido. Um separador de milhares sozinho não indica fração.
+
+```ts
+isFloat(value: unknown, options?: NumericOptions | undefined): boolean
+```
+
+Parâmetros:
+
+- `value`: Entrada examinada sem mutação nem coerção de objetos.
+- `options`: Locale opcional que distingue milhares de fração.
+
+Retorno: Verdadeiro para uma fração numérica ou escrita, inclusive quando o texto também satisfaz isInt.
+
+Falhas:
+
+- TypeError para opções inválidas, RangeError para locale incompatível ou Error se faltar Intl exigido.
+
+Exemplo:
+
+```ts
+isFloat("2,00"); // true
+isFloat(0); // false
+isFloat("1,234", { locale: "en-US" }); // false
+```
+
+### `isInt`
+
+Verifica se o valor numérico é integral, mesmo quando a fração escrita contém apenas zeros. Um número já fornecido como primitivo pode exceder a faixa de inteiros seguros.
+
+```ts
+isInt(value: unknown, options?: NumericOptions | undefined): boolean
+```
+
+Parâmetros:
+
+- `value`: Entrada examinada sem mutação nem coerção de objetos.
+- `options`: Locale opcional que distingue milhares de fração.
+
+Retorno: Verdadeiro se a análise decimal for válida e o valor for inteiro após arredondamento IEEE 754.
+
+Falhas:
+
+- TypeError para opções inválidas, RangeError para locale incompatível ou Error se faltar Intl exigido.
+
+Exemplo:
+
+```ts
+isInt("2,00"); // true
+isInt("1.234"); // false
+isInt("1.234", { locale: "pt-BR" }); // true
+```
+
+### `isNum`
+
+Reconhece números finitos e texto decimal sem converter objetos nem alterar a entrada. A conversão usa o arredondamento IEEE 754 e rejeita inteiros textuais fora da faixa segura e valores não nulos que seriam arredondados para zero.
+
+```ts
+isNum(value: unknown, options?: NumericOptions | undefined): boolean
+```
+
+Parâmetros:
+
+- `value`: Entrada a examinar. O resultado não altera o tipo de uma string.
+- `options`: Locale opcional para desambiguar um possível agrupamento de milhares.
+
+Retorno: Verdadeiro para uma entrada válida. Expoentes textuais e bases alternativas são inválidos.
+
+Falhas:
+
+- TypeError para opções inválidas, RangeError para locale incompatível ou Error se faltar Intl exigido.
+
+Exemplo:
+
+```ts
+isNum("1.234,56"); // true
+isNum("1e3"); // false
 ```
 
 ### `isStr`

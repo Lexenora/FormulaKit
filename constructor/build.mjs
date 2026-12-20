@@ -66,7 +66,15 @@ function describeDeclaration(file) {
   for (const match of content.matchAll(/import \{([^}]+)\} from ["']([^"']+)["'];/gu)) { const target = describeDeclaration(resolveDeclaration(file, match[2])); for (const item of splitTopLevel(match[1])) { const parts = item.split(/\s+as\s+/u).map((part) => part.trim()); imports.set(parts[1] ?? parts[0], { name: parts[0], target }); } }
   for (const match of content.matchAll(/export \* from ["']([^"']+)["'];/gu)) Object.assign(x, describeDeclaration(resolveDeclaration(file, match[1])).x), Object.assign(t, describeDeclaration(resolveDeclaration(file, match[1])).t);
   for (const match of content.matchAll(/export \* as ([A-Za-z_$][\w$]*) from ["']([^"']+)["'];/gu)) x[match[1]] = ["v", "namespace"];
-  for (const match of content.matchAll(/export \{([^}]+)\} from ["']([^"']+)["'];/gu)) { const target = describeDeclaration(resolveDeclaration(file, match[2])); for (const item of splitTopLevel(match[1])) { const parts = item.split(/\s+as\s+/u).map((part) => part.trim()); const original = parts[0]; const alias = parts[1] ?? original; if (target.x[original]) x[alias] = target.x[original]; if (target.t[original]) t[alias] = target.t[original]; } }
+  for (const match of content.matchAll(/export (type )?\{([^}]+)\} from ["']([^"']+)["'];/gu)) {
+    const [, typeOnly, names, specifier] = match;
+    const target = describeDeclaration(resolveDeclaration(file, specifier));
+    for (const item of splitTopLevel(names)) {
+      const [original, alias = original] = item.trim().split(/\s+as\s+/u);
+      if (!typeOnly && target.x[original]) x[alias] = target.x[original];
+      if (target.t[original]) t[alias] = target.t[original];
+    }
+  }
   for (const match of content.matchAll(/export \{([^}]+)\};/gu)) { for (const item of splitTopLevel(match[1])) { const parts = item.split(/\s+as\s+/u).map((part) => part.trim()); const original = parts[0]; const alias = parts[1] ?? original; const imported = imports.get(original); if (imported?.target.x[imported.name]) x[alias] = imported.target.x[imported.name]; if (imported?.target.t[imported.name]) t[alias] = imported.target.t[imported.name]; } }
   for (const match of content.matchAll(/export declare function ([A-Za-z_$][\w$]*)(?:<([^>]*)>)?\(([\s\S]*?)\):\s*([^;]+);/gu)) { const overload = [(match[2] ? splitTopLevel(match[2]).length : 0), positional(match[3]), match[4].trim()]; const current = x[match[1]]; if (current?.[0] === "f") current[1].push(overload); else x[match[1]] = ["f", [overload]]; }
   for (const match of content.matchAll(/export declare const ([A-Za-z_$][\w$]*):\s*([^;]+);/gu)) { const name = match[1]; const type = match[2].trim(); const arrow = /^(?:<([^>]*)>)?\((.*)\)\s*=>\s*(.+)$/u.exec(type); x[name] = arrow ? ["f", [[arrow[1] ? splitTopLevel(arrow[1]).length : 0, positional(arrow[2]), arrow[3].trim()]]] : ["v", type]; }

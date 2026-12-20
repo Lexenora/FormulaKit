@@ -67,7 +67,7 @@ O escopo `validation` inclui validadores de e-mail, UUID, IPv4, URL HTTP(S), Luh
 Na branch `dev`, após `npm run build`, importe os predicados de `@jeancarloem/formulakit/validation/basic`. Eles também estão disponíveis no nível avançado. A versão 0.1.0 publicada ainda não os inclui.
 
 ```ts
-import { isBool, isTrue, isStr, isEmpty } from "@jeancarloem/formulakit/validation/basic";
+import { isBool, isTrue, isStr, isEmpty, isNum, isInt, isFloat } from "@jeancarloem/formulakit/validation/basic";
 
 isBool(false); // true
 isTrue(1); // true
@@ -75,7 +75,16 @@ isTrue("1"); // false
 isStr(""); // true
 isEmpty("  "); // true
 isEmpty(null, { nullIsEmpty: false }); // false
+isNum("1.234,56"); // true
+isNum("1e3"); // false
+isInt("1.234"); // false
+isInt("1.234", { locale: "pt-BR" }); // true
+isInt("2,00"); // true
+isFloat("2,00"); // true
+isFloat("1,234", { locale: "en-US" }); // false
 ```
+
+Sem `locale`, um único ponto ou vírgula separa a fração. Com `locale` explícito, o agrupamento de milhares tem prioridade quando válido. A opção exige suporte de `Intl.NumberFormat` e uma convenção compatível. Com os dois sinais, o último separa a fração. O texto `"2,00"` representa um inteiro e também contém uma fração explícita. Os predicados preservam o tipo da entrada e usam o arredondamento IEEE 754. Inteiros textuais fora da faixa segura e valores não nulos que seriam convertidos em zero são inválidos.
 
 O escopo `logic` separa variantes estritas (`and`, `or`, `xor`), truthy (`andTruthy`, `orTruthy`, `xorTruthy`), orientadas a valor (`andValue`, `orValue`, `exactlyOneValue`) e lazy (`lazyAnd`, `lazyOr`, `lazyXor`). Assim, coerção e curto-circuito nunca ficam implícitos.
 

@@ -8,8 +8,17 @@ import test from "node:test";
 
 // A suíte regular usa o pacote reconstruído. O verificador local de edição
 // usa a fonte explicitamente para não validar uma distribuição desatualizada.
+async function loadSource() {
+  const { build } = await import("esbuild");
+  const bundle = await build({
+    entryPoints: ["src/validation/basic.ts"], platform: "node", target: "node20",
+    bundle: true, format: "esm", write: false, logLevel: "silent",
+  });
+  return import("data:text/javascript;base64," + Buffer.from(bundle.outputFiles[0].contents).toString("base64"));
+}
+
 const validation = process.argv[2] === "--source"
-  ? await import("../src/validation/basic.ts")
+  ? await loadSource()
   : await import("../dist/validation/index.mjs");
 
 const conversor = () => assert.fail("O predicado tentou converter um objeto");
@@ -81,6 +90,46 @@ test("isEmpty rejeita configuração inválida antes de classificar o valor", ()
   }
 });
 
+function verificarNumericos(api) {
+  const pt = Object.freeze({ locale: "pt-BR" });
+  const en = Object.freeze({ locale: "en-US" });
+  for (const [valor, inteiro, decimal, opcoes] of [
+    [0, true, false], [-0, true, false], [2.5, false, true], [1e25, true, false],
+    [" -002 ", true, false], ["2,00", true, true], ["+2.00", true, true],
+    ["1.234", false, true], ["1,234", false, true], ["1.234", true, false, pt],
+    ["1.234", false, true, en], ["1,234", true, false, en], ["1,234", false, true, pt],
+    ["1.234.567", true, false], ["-1,234,567", true, false, pt],
+    ...[undefined, pt, en].flatMap((perfil) => [
+      ["1.234,56", false, true, perfil], ["1,234.56", false, true, perfil],
+      ["-2.000,00", true, true, perfil], ["-0.03", false, true, perfil],
+    ]),
+  ]) {
+    assert.equal(api.isNum(valor, opcoes), true);
+    assert.equal(api.isInt(valor, opcoes), inteiro);
+    assert.equal(api.isFloat(valor, opcoes), decimal);
+  }
+
+  for (const nome of ["isNum", "isInt", "isFloat"]) {
+    const fn = api[nome];
+    for (const valor of [
+      "", " ", null, undefined, true, false, NaN, Infinity, -Infinity, 1n, Symbol(), [1],
+      Object(1), { [Symbol.toPrimitive]: conversor }, "1e3", "0xff", "12.3.4", "9007199254740992",
+    ]) {
+      assert.equal(fn(valor), false, nome);
+    }
+    for (const opcoes of [null, [], false, { locale: "pt_BR" }, { locale: "fr-FR" }]) {
+      for (const valor of [0, null, "1,234"]) assert.throws(() => fn(valor, opcoes), nome);
+    }
+    let leituras = 0;
+    assert.equal(fn("2,00", { get locale() { leituras++; return "pt-BR"; } }), true);
+    assert.equal(leituras, 1, nome);
+  }
+}
+
+test("isNum, isInt e isFloat preservam valor integral e fração explícita", () => {
+  verificarNumericos(validation);
+});
+
 if (process.argv[2] !== "--source") {
   test("predicados preservam as regras em todos os níveis ESM, CommonJS e navegador", async () => {
     const { createRequire } = await import("node:module");
@@ -90,6 +139,7 @@ if (process.argv[2] !== "--source") {
       const caminho = "/validation" + nivel;
       const modulos = [await import(pacote + caminho), require(pacote + caminho), await import(pacote + "/browser" + caminho)];
       for (const api of modulos) {
+        verificarNumericos(api);
         for (const grupo of entradas) {
           for (const valor of grupo.valores) {
             for (const nome of ["isBool", "isTrue", "isStr"]) assert.equal(api[nome](valor), grupo[nome]);

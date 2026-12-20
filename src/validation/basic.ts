@@ -3,6 +3,68 @@
 // Licença: MPL-2.0 | https://www.mozilla.org/MPL/2.0/
 // RCF: ./RCF.md
 
+import { analyzeDecimal } from "../decimal.js";
+import { resolveNumericGroup, type NumericOptions } from "../numeric-locale.js";
+
+export type { NumericOptions } from "../numeric-locale.js";
+
+// Uma consulta de locale e uma análise por chamada de predicado.
+function analyzeNumeric(value: unknown, options?: NumericOptions) {
+  return analyzeDecimal(value, resolveNumericGroup(options));
+}
+
+/**
+ * Reconhece números finitos e texto decimal sem converter objetos nem alterar a entrada.
+ * A conversão usa o arredondamento IEEE 754 e rejeita inteiros textuais fora da faixa segura
+ * e valores não nulos que seriam arredondados para zero.
+ *
+ * @param value - Entrada a examinar. O resultado não altera o tipo de uma string.
+ * @param options - Locale opcional para desambiguar um possível agrupamento de milhares.
+ * @returns Verdadeiro para uma entrada válida. Expoentes textuais e bases alternativas são inválidos.
+ * @throws TypeError para opções inválidas, RangeError para locale incompatível ou Error se faltar Intl exigido.
+ * @example
+ * `isNum("1.234,56"); // true`
+ * `isNum("1e3"); // false`
+ */
+export function isNum(value: unknown, options?: NumericOptions): boolean {
+  return analyzeNumeric(value, options) !== null;
+}
+
+/**
+ * Verifica se o valor numérico é integral, mesmo quando a fração escrita contém apenas zeros.
+ * Um número já fornecido como primitivo pode exceder a faixa de inteiros seguros.
+ *
+ * @param value - Entrada examinada sem mutação nem coerção de objetos.
+ * @param options - Locale opcional que distingue milhares de fração.
+ * @returns Verdadeiro se a análise decimal for válida e o valor for inteiro após arredondamento IEEE 754.
+ * @throws TypeError para opções inválidas, RangeError para locale incompatível ou Error se faltar Intl exigido.
+ * @example
+ * `isInt("2,00"); // true`
+ * `isInt("1.234"); // false`
+ * `isInt("1.234", { locale: "pt-BR" }); // true`
+ */
+export function isInt(value: unknown, options?: NumericOptions): boolean {
+  const result = analyzeNumeric(value, options);
+  return result !== null && Number.isInteger(result.value);
+}
+
+/**
+ * Identifica um número fracionário ou uma fração explícita em texto decimal válido.
+ * Um separador de milhares sozinho não indica fração.
+ *
+ * @param value - Entrada examinada sem mutação nem coerção de objetos.
+ * @param options - Locale opcional que distingue milhares de fração.
+ * @returns Verdadeiro para uma fração numérica ou escrita, inclusive quando o texto também satisfaz isInt.
+ * @throws TypeError para opções inválidas, RangeError para locale incompatível ou Error se faltar Intl exigido.
+ * @example
+ * `isFloat("2,00"); // true`
+ * `isFloat(0); // false`
+ * `isFloat("1,234", { locale: "en-US" }); // false`
+ */
+export function isFloat(value: unknown, options?: NumericOptions): boolean {
+  return analyzeNumeric(value, options)?.decimal ?? false;
+}
+
 /**
  * Identifica booleanos primitivos sem conversão ou efeitos colaterais.
  *
