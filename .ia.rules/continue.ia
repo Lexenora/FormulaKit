@@ -2,7 +2,7 @@ schema=agents-continue/v1
 repositorio=FormulaKit
 branch=dev
 fonte=TODO.ia.md
-fonte_hash_sha256=f59cd902be4ca302057e7fd1615ebe48bf041418d2dc73dcb8ee99a9ad843b5e
+fonte_hash_sha256=41e5dc05f54fc92979e8cf2612cf7afb703fbb1ad97f42e879ce8e3c85504b5b
 equalizer=perene_intocado
 objetivo_global=Integrar as implementações, os utilitários e a publicação verificável do FormulaKit.
 
@@ -81,7 +81,7 @@ aceite=Origem fixada, 13 critérios de #1 cobertos, paridade e isolamento verifi
 concluido_em=2026-12-20T17:08:22.406Z
 resultado=Critérios 1–3 e 10 em Portabilidade, 4–6 em DSLens, 7–9 e 11–13 em Portabilidade e Matriz de homologação. Execução reservada à FT-011.
 verificacoes=agent:rcf e rcf-trace 210/209, agent:verify, links e cinco casos do leitor.
-pendencias=Autorização humana posterior para implementação.
+pendencias=Validação do desenvolvedor. Implementação autorizada no adendo 06 da FT-014.
 
 FT-011|nome=Implementações independentes e paridade|tipo=implementacao_codigo|escopo=tecnico|prioridade=alta|status=pendente|criado_em=2026-12-20T14:01:11-03:00
 objetivo=Entregar o adaptador DSLens, o binário Rust/WASM e a interface de consumo independente.
@@ -95,7 +95,9 @@ issue_number=1
 issue_url=https://github.com/Lexenora/FormulaKit/issues/1
 issue_state=aberta
 release=pendente
-dependencias=FT-010, FT-012, FT-014, autorização posterior
+dependencias=FT-010, FT-012, FT-014
+autorizacao_codigo=humana|registrada_em=2026-12-20T17:27:30.264Z|fonte=.ia.rules/state/requests/FT-014/adendo-06.md|sha256=dd43382921d09d1b54c91bf2374510529aa1684593d86c4c197c164da97331e5|base=2a8d893ad9e93e169537477d2da605395327335c
+testes=.ia.rules/state/requests/FT-014/adendo-07.md
 aceite=Vetores comuns e isolados, tipos, falhas, importação parcial e consumo dos dois pacotes por runtime.
 1/2 Execução [pendente]
   1/1 Validar DSLens por subpath e compilar Rust para wasm32-unknown-unknown [pendente]
@@ -117,18 +119,20 @@ aceite=Dez nomes, ambiguidades, exemplos, limites e regressões ligados a testes
 concluido_em=2026-12-20T17:08:22.411Z
 resultado=Dez nomes na tabela de superfície, vetores de locale, opções, erros, documentação e limites de máscaras em utilitarios.md. Execução reservada à FT-013.
 verificacoes=agent:rcf e rcf-trace 210/209, agent:verify, links e cinco casos do leitor.
-pendencias=Autorização humana posterior para implementação.
+pendencias=Validação do desenvolvedor. Implementação autorizada no adendo 06 da FT-014.
 
-FT-013|nome=Utilitários, máscaras e exemplos|tipo=implementacao_codigo|escopo=tecnico|prioridade=alta|status=pendente|criado_em=2026-12-20T14:01:13-03:00
+FT-013|nome=Utilitários, máscaras e exemplos|tipo=implementacao_codigo|escopo=tecnico|prioridade=alta|status=em_andamento|criado_em=2026-12-20T14:01:13-03:00
 objetivo=Implementar os dez contratos, corrigir limites de máscara e comprovar os exemplos.
 origem=.ia.rules/state/requests/FT-012/request.md
 origem_hash=32d87f7cc0674c460b370ac630262abfcd93b50fb244f39214ee873c0624b313
 plano=.ia.rules/state/contexts/FT-014/master.md
 rcf=RCF.md, _RCF/utilitarios.md
-dependencias=FT-012, FT-014, autorização posterior
+dependencias=FT-012, FT-014
+autorizacao_codigo=humana|registrada_em=2026-12-20T17:27:30.264Z|fonte=.ia.rules/state/requests/FT-014/adendo-06.md|sha256=dd43382921d09d1b54c91bf2374510529aa1684593d86c4c197c164da97331e5|base=2a8d893ad9e93e169537477d2da605395327335c
+testes=.ia.rules/state/requests/FT-014/adendo-07.md
 aceite=Build, distribuição, documentação e testes cobrem exemplos, coerção, locale, opções e compatibilidade.
-1/2 Execução [pendente]
-  1/1 Reutilizar primitivas de validação, lógica e extremos e corrigir limites [pendente]
+1/2 Execução [em_andamento]
+  1/1 Reutilizar primitivas de validação, lógica e extremos e corrigir limites [em_andamento]
 2/2 Integração e validação [pendente]
   1/1 Verificar exemplos, tipos, artefatos e paridade com FT-011 [pendente]
 
@@ -147,7 +151,7 @@ aceite=Contrato separa pacote e conteúdo, exige evidência pública e preserva 
 concluido_em=2026-12-20T17:08:22.411Z
 resultado=Identidade, cadência, eventos de release, publicação e recuperação em entrega.md. Execução reservada às FTs 015 e 016.
 verificacoes=agent:rcf e rcf-trace 210/209, agent:verify, links e cinco casos do leitor.
-pendencias=Autorização humana posterior para implementação.
+pendencias=Validação do desenvolvedor. Implementação autorizada no adendo 06 da FT-014.
 
 FT-015|nome=Integração de release e publicação|tipo=implementacao_codigo|escopo=tecnico|prioridade=alta|status=pendente|criado_em=2026-12-20T14:01:15-03:00
 objetivo=Integrar os hooks do produto, o site, a demonstração e o portal aos fluxos oficiais.
@@ -155,7 +159,9 @@ origem=.ia.rules/state/requests/FT-014/request.md
 origem_hash=b43319798c1aa1fd7dd104b34ef607655e13d492543c1c74de5f82afd1072bd1
 plano=.ia.rules/state/contexts/FT-014/master.md
 rcf=RCF.md, _RCF/entrega.md
-dependencias=FT-014, autorização posterior
+dependencias=FT-014
+autorizacao_codigo=humana|registrada_em=2026-12-20T17:27:30.264Z|fonte=.ia.rules/state/requests/FT-014/adendo-06.md|sha256=dd43382921d09d1b54c91bf2374510529aa1684593d86c4c197c164da97331e5|base=2a8d893ad9e93e169537477d2da605395327335c
+testes=.ia.rules/state/requests/FT-014/adendo-07.md
 aceite=Dry-run sem efeitos, testes de falha e retomada, artefatos selecionados, conteúdo acessível e convergência remota.
 1/2 Execução [pendente]
   1/1 Validar perfis de produto, hooks, gatilhos, metadados, chaves e credenciais [pendente]
@@ -169,6 +175,8 @@ origem_hash=b43319798c1aa1fd7dd104b34ef607655e13d492543c1c74de5f82afd1072bd1
 plano=.ia.rules/state/contexts/FT-014/master.md
 rcf=RCF.md, _RCF/entrega.md
 dependencias=FT-015 e recurso validado de FT-011 ou FT-013, final após ambos
+autorizacao_humana=sim|registrada_em=2026-12-20T17:27:30.264Z|fonte=.ia.rules/state/requests/FT-014/adendo-06.md|sha256=dd43382921d09d1b54c91bf2374510529aa1684593d86c4c197c164da97331e5|base=2a8d893ad9e93e169537477d2da605395327335c
+testes=.ia.rules/state/requests/FT-014/adendo-07.md
 aceite=Identidade npm, tag, assets por linguagem, documentação, hashes, Pages e branches confirmados por leitura.
 1/2 Execução [pendente]
   1/1 Confirmar cada incremento patch e validar os canais sem duplicar efeitos [pendente]

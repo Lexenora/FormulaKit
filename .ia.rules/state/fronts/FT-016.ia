@@ -5,6 +5,8 @@ origem_hash=b43319798c1aa1fd7dd104b34ef607655e13d492543c1c74de5f82afd1072bd1
 plano=.ia.rules/state/contexts/FT-014/master.md
 rcf=RCF.md, _RCF/entrega.md
 dependencias=FT-015 e recurso validado de FT-011 ou FT-013, final após ambos
+autorizacao_humana=sim|registrada_em=2026-12-20T17:27:30.264Z|fonte=.ia.rules/state/requests/FT-014/adendo-06.md|sha256=dd43382921d09d1b54c91bf2374510529aa1684593d86c4c197c164da97331e5|base=2a8d893ad9e93e169537477d2da605395327335c
+testes=.ia.rules/state/requests/FT-014/adendo-07.md
 aceite=Identidade npm, tag, assets por linguagem, documentação, hashes, Pages e branches confirmados por leitura.
 1/2 Execução [pendente]
   1/1 Confirmar cada incremento patch e validar os canais sem duplicar efeitos [pendente]

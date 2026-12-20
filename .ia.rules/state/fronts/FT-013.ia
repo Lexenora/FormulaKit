@@ -1,12 +1,14 @@
-FT-013|nome=Utilitários, máscaras e exemplos|tipo=implementacao_codigo|escopo=tecnico|prioridade=alta|status=pendente|criado_em=2026-12-20T14:01:13-03:00
+FT-013|nome=Utilitários, máscaras e exemplos|tipo=implementacao_codigo|escopo=tecnico|prioridade=alta|status=em_andamento|criado_em=2026-12-20T14:01:13-03:00
 objetivo=Implementar os dez contratos, corrigir limites de máscara e comprovar os exemplos.
 origem=.ia.rules/state/requests/FT-012/request.md
 origem_hash=32d87f7cc0674c460b370ac630262abfcd93b50fb244f39214ee873c0624b313
 plano=.ia.rules/state/contexts/FT-014/master.md
 rcf=RCF.md, _RCF/utilitarios.md
-dependencias=FT-012, FT-014, autorização posterior
+dependencias=FT-012, FT-014
+autorizacao_codigo=humana|registrada_em=2026-12-20T17:27:30.264Z|fonte=.ia.rules/state/requests/FT-014/adendo-06.md|sha256=dd43382921d09d1b54c91bf2374510529aa1684593d86c4c197c164da97331e5|base=2a8d893ad9e93e169537477d2da605395327335c
+testes=.ia.rules/state/requests/FT-014/adendo-07.md
 aceite=Build, distribuição, documentação e testes cobrem exemplos, coerção, locale, opções e compatibilidade.
-1/2 Execução [pendente]
-  1/1 Reutilizar primitivas de validação, lógica e extremos e corrigir limites [pendente]
+1/2 Execução [em_andamento]
+  1/1 Reutilizar primitivas de validação, lógica e extremos e corrigir limites [em_andamento]
 2/2 Integração e validação [pendente]
   1/1 Verificar exemplos, tipos, artefatos e paridade com FT-011 [pendente]

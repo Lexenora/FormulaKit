@@ -10,7 +10,9 @@ issue_number=1
 issue_url=https://github.com/Lexenora/FormulaKit/issues/1
 issue_state=aberta
 release=pendente
-dependencias=FT-010, FT-012, FT-014, autorização posterior
+dependencias=FT-010, FT-012, FT-014
+autorizacao_codigo=humana|registrada_em=2026-12-20T17:27:30.264Z|fonte=.ia.rules/state/requests/FT-014/adendo-06.md|sha256=dd43382921d09d1b54c91bf2374510529aa1684593d86c4c197c164da97331e5|base=2a8d893ad9e93e169537477d2da605395327335c
+testes=.ia.rules/state/requests/FT-014/adendo-07.md
 aceite=Vetores comuns e isolados, tipos, falhas, importação parcial e consumo dos dois pacotes por runtime.
 1/2 Execução [pendente]
   1/1 Validar DSLens por subpath e compilar Rust para wasm32-unknown-unknown [pendente]

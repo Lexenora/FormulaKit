@@ -13,4 +13,4 @@ aceite=Dez nomes, ambiguidades, exemplos, limites e regressões ligados a testes
 concluido_em=2026-12-20T17:08:22.411Z
 resultado=Dez nomes na tabela de superfície, vetores de locale, opções, erros, documentação e limites de máscaras em utilitarios.md. Execução reservada à FT-013.
 verificacoes=agent:rcf e rcf-trace 210/209, agent:verify, links e cinco casos do leitor.
-pendencias=Autorização humana posterior para implementação.
+pendencias=Validação do desenvolvedor. Implementação autorizada no adendo 06 da FT-014.

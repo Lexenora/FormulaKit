@@ -13,4 +13,4 @@ aceite=Contrato separa pacote e conteúdo, exige evidência pública e preserva 
 concluido_em=2026-12-20T17:08:22.411Z
 resultado=Identidade, cadência, eventos de release, publicação e recuperação em entrega.md. Execução reservada às FTs 015 e 016.
 verificacoes=agent:rcf e rcf-trace 210/209, agent:verify, links e cinco casos do leitor.
-pendencias=Autorização humana posterior para implementação.
+pendencias=Validação do desenvolvedor. Implementação autorizada no adendo 06 da FT-014.

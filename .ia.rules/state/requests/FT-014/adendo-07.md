@@ -1,0 +1,1 @@
+Crie testes exautivos, contra falhas, erros, bugs e demais. Os teste devem ser deterministicos, e não consumir IA paga. Rode-os antes de publicar, corrija erros.

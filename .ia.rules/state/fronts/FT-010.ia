@@ -19,4 +19,4 @@ aceite=Origem fixada, 13 critérios de #1 cobertos, paridade e isolamento verifi
 concluido_em=2026-12-20T17:08:22.406Z
 resultado=Critérios 1–3 e 10 em Portabilidade, 4–6 em DSLens, 7–9 e 11–13 em Portabilidade e Matriz de homologação. Execução reservada à FT-011.
 verificacoes=agent:rcf e rcf-trace 210/209, agent:verify, links e cinco casos do leitor.
-pendencias=Autorização humana posterior para implementação.
+pendencias=Validação do desenvolvedor. Implementação autorizada no adendo 06 da FT-014.

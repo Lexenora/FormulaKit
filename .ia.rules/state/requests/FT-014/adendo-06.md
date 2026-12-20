@@ -1,0 +1,2 @@
+Autorizo expressamente, após a normatização, a implementação integral das FTs 011, 013, 015 e 016, incluindo hooks, integrações e publicações. Continue com o LocalWorker até a conclusão, seguindo integralmente o último adendo.
+Conclua efetivamente; fica autorizado testar e publicar.
