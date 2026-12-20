@@ -22,7 +22,7 @@ As operações abaixo DEVEM integrar o nível basic da família indicada, seus n
 
 As opções booleanas independentes `nullIsEmpty` e `undefinedIsEmpty` DEVEM valer true por padrão. Outros tipos, inclusive false, zero, arrays, objetos e wrappers, nunca indicam vazio. Objetos com conversores próprios NÃO DEVEM ser coercidos. As strings "true" e "1" falham em isBool e isTrue. [044aaee]
 
-A condição de IF DEVE aceitar unknown e escolher o segundo argumento exclusivamente para true ou 1. Os três argumentos são exigidos, inclusive quando um ramo contém undefined explícito. Aridade inválida DEVE gerar TypeError. Os argumentos são avaliados pelo chamador antes da seleção e funções passadas como valores jamais são invocadas pela operação. [PENDENTE-CODIGO]
+A condição de IF DEVE aceitar unknown e escolher o segundo argumento exclusivamente para true ou 1. Os três argumentos são exigidos, inclusive quando um ramo contém undefined explícito. Aridade inválida DEVE gerar TypeError. Os argumentos são avaliados pelo chamador antes da seleção e funções passadas como valores jamais são invocadas pela operação. [db00540]
 
 ## Normalização decimal compartilhada
 
