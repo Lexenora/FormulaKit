@@ -10,6 +10,7 @@ testes=.ia.rules/state/requests/FT-014/adendo-07.md
 incremento_mascaras=1d363f219dbd63bf552d91baa15d5d165057fdc3|testes=26/26|release=pendente_FT-015_e_FT-016
 incremento_predicados=f3453c48deaa79940c5a6c7d55df15d6e044aaee|testes=33/33|release=pendente_FT-015_e_FT-016
 incremento_if=5bc62a7753c9c21ae7abc90df7a27702adb00540|testes=35/35|release=pendente_FT-015_e_FT-016
+incremento_numericos=65d3f891ddaebf044c1f106fd348d40dadcf4606|testes=48/48|release=pendente_FT-015_e_FT-016
 aceite=Build, distribuição, documentação e testes cobrem exemplos, coerção, locale, opções e compatibilidade.
 1/2 Execução [em_andamento]
   1/4 Corrigir profundidade e saída de máscaras e validar alternativas [concluído]

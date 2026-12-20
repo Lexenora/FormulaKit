@@ -361,53 +361,50 @@
     },
     {
       "artifacts": [
-        "src/logic/basic.ts",
-        "src/math/basic.ts",
-        "src/text/mask.ts",
+        "src/decimal.ts",
         "src/validation/basic.ts",
-        "tests/functions.test.mjs"
+        "tests/decimal.test.mjs",
+        "tests/validation-primitives.test.mjs"
       ],
-      "commit": "",
+      "commit": "65d3f891ddaebf044c1f106fd348d40dadcf4606",
       "ft": "FT-013",
       "id": "04d56d5f3b3a470b62423182",
       "line": 31,
       "rcf": "_RCF/utilitarios.md",
       "sentenceSha256": "a35491a9c2f0211cc1e803bf941aaf84c68016eeb74bb05deb4acf2499b442e7",
-      "state": "pending",
+      "state": "synchronized",
       "syncCommit": ""
     },
     {
       "artifacts": [
-        "src/logic/basic.ts",
-        "src/math/basic.ts",
-        "src/text/mask.ts",
+        "src/decimal.ts",
         "src/validation/basic.ts",
-        "tests/functions.test.mjs"
+        "tests/decimal.test.mjs",
+        "tests/validation-primitives.test.mjs"
       ],
-      "commit": "",
+      "commit": "65d3f891ddaebf044c1f106fd348d40dadcf4606",
       "ft": "FT-013",
       "id": "3d5cbd338e8d118313fb539f",
       "line": 33,
       "rcf": "_RCF/utilitarios.md",
       "sentenceSha256": "d734681f50cfc4608f879ba8e27d9bf136f192a7271f1913fe893764d7991146",
-      "state": "pending",
+      "state": "synchronized",
       "syncCommit": ""
     },
     {
       "artifacts": [
-        "src/logic/basic.ts",
-        "src/math/basic.ts",
-        "src/text/mask.ts",
+        "src/numeric-locale.ts",
         "src/validation/basic.ts",
-        "tests/functions.test.mjs"
+        "tests/numeric-locale.test.mjs",
+        "tests/validation-primitives.test.mjs"
       ],
-      "commit": "",
+      "commit": "65d3f891ddaebf044c1f106fd348d40dadcf4606",
       "ft": "FT-013",
       "id": "966cfe0551a9130c63d7adba",
       "line": 35,
       "rcf": "_RCF/utilitarios.md",
       "sentenceSha256": "48418415cbe958790dd935ffd2f4bff256a236e491b0827008dd03d4f11d1c73",
-      "state": "pending",
+      "state": "synchronized",
       "syncCommit": ""
     },
     {
