@@ -2,15 +2,15 @@
 
 Biblioteca TypeScript universal de funções utilitárias, granular por escopo e nível, para navegador, Node.js e runtimes ECMAScript compatíveis.
 
-[![Status](https://img.shields.io/badge/status-implementado-success)](./RCF.md)
+[![Release v0.1.0](https://img.shields.io/badge/release-v0.1.0-blue)](https://github.com/Lexenora/FormulaKit/releases/tag/v0.1.0)
 [![Licença](https://img.shields.io/badge/licen%C3%A7a-MPL--2.0-blue)](./LICENSE)
 
 ## Uso
 
-A versão `0.1.0` está publicada no npm. Instale com:
+O pacote TypeScript publicado no npm é o `@jeancarloem/formulakit@0.1.0`. O manifesto declara Node.js 20 ou superior. Para instalar essa versão, execute
 
 ```sh
-npm install @jeancarloem/formulakit
+npm install @jeancarloem/formulakit@0.1.0
 ```
 
 ```ts
@@ -83,11 +83,11 @@ Object.isFrozen(manifests); // true
 
 `FormulaKitSignature/v1` comprova a superfície declarada e o manifesto superior comprova os bytes, mas nenhum dos dois certifica isoladamente a autoria do produtor. O histórico `FormulaKitKeyHistory/v1` é validado por assinatura Ed25519, encadeamento append-only, rotação e revogação; o release `0.1.0` permanece explicitamente não atestável, pois precede a capacidade.
 
-A descoberta canônica é [provenance/keys/v1.json](https://raw.githubusercontent.com/jcempro/FormulaKit/main/provenance/keys/v1.json). O mesmo snapshot integra o subpath `@jeancarloem/formulakit/provenance/keys`, o asset `provenance-keys-v1.json` do GitHub Release e o commit da tag. O consumidor deve manter uma trust anchor independente e verificar a assinatura, a cadeia append-only, a rotação, a revogação, o intervalo da versão e o SHA-256 de `dist/manifest.json` extraído do pacote.
+A fonte de desenvolvimento está em [provenance/keys/v1.json](./provenance/keys/v1.json). A primeira release com procedência assinada deverá fornecer o mesmo snapshot no subpath `@jeancarloem/formulakit/provenance/keys`, no anexo `provenance-keys-v1.json` e no commit da tag. O consumidor deve manter uma trust anchor independente e verificar a assinatura, a cadeia append-only, a rotação, a revogação, o intervalo da versão e o SHA-256 de `dist/manifest.json` extraído do pacote.
 
 A URL do repositório, o subpath público do pacote, o asset do GitHub Release, a tag e um cache previamente validado são fontes alternativas de obtenção; nenhuma delas é uma fonte única de confiança. Releases anteriores à adoção nunca recebem assinatura retrospectiva fictícia.
 
-O verificador reutilizável é exportado por `@jeancarloem/formulakit/provenance`:
+Na árvore de desenvolvimento, o verificador é exportado por `@jeancarloem/formulakit/provenance`:
 
 ```ts
 import { verifyProvenanceHistory } from "@jeancarloem/formulakit/provenance";
@@ -113,15 +113,13 @@ npm pack --dry-run
 
 `npm run docs` gera uma referência HTML navegável diretamente da fonte TypeScript e dos blocos TSDoc/JSDoc. `npm run check` também valida o contrato documental, compila, testa funções e distribuição, verifica equivalência das assinaturas e gera a medição determinística de tamanhos. Qualquer divergência entre fonte, documentação, `.d.ts`, exports, assinatura embutida, registro do navegador ou manifesto superior invalida o gate.
 
-## Release
+## Release e publicação
 
-A primeira publicação de `@jeancarloem/formulakit` no npm é manual. Depois dela, o Trusted Publisher do npm deve apontar para a organização `jcempro`, repositório `FormulaKit` e workflow `release.yml` (nome visível: `Release do pacote FormulaKit`), sem environment.
+A [release v0.1.0](https://github.com/Lexenora/FormulaKit/releases/tag/v0.1.0) e o [pacote npm](https://www.npmjs.com/package/@jeancarloem/formulakit) correspondem à primeira publicação. Os novos predicados, a integração DSLens e a variante Rust/WASM estão em planejamento. Consulte os [contratos especializados](./RCF.md#23-contratos-especializados-em-preparação) para acompanhar os critérios de entrega.
 
-Somente após esse vínculo, `npm run release:trigger -- 0.1.0` cria o arquivo-gatilho `release`. O workflow valida e empacota uma única vez, publica ou confirma bytes idênticos no npm, cria o GitHub Release `v0.1.0`, remove o gatilho e converge `dev` em `main`.
+O fluxo de pacote usa `npm run release -- <versão>` e o workflow `release.yml` em `dev`. O parâmetro `--dry-run` verifica a preparação local. Antes do primeiro envio, confirme o perfil de empacotamento do produto, o vínculo do Trusted Publisher com `Lexenora/FormulaKit` e as chaves de procedência. A [lacuna do empacotador compartilhado](https://github.com/Axiotrel/agents.md/issues/23) afeta a montagem do pacote de consumidor.
 
-A primeira publicação foi concluída: [pacote npm](https://www.npmjs.com/package/@jeancarloem/formulakit) e [GitHub Release v0.1.0](https://github.com/jcempro/FormulaKit/releases/tag/v0.1.0).
-
-O workflow `Documentação da API` gera e publica a referência no GitHub Pages após todo GitHub Release publicado e também aceita execução manual. Ele não altera pacote, versão, tag, Release ou branches; a fonte documental permanece nos comentários públicos da implementação.
+O workflow `Documentação da API` aceita o evento de release publicada e execução manual para gerar e publicar a referência no GitHub Pages. A integração de site, demo e portal com `npm run publish` está prevista no [contrato de entrega](./_RCF/entrega.md).
 
 - [Referência da API](./docs/API.md)
 - [Referência navegável publicada](https://formulakit.jcem.pro/)
@@ -132,5 +130,5 @@ O workflow `Documentação da API` gera e publica a referência no GitHub Pages 
 ## Autoria e licença
 
 - JeanCarloEM — [https://jeancarloem.com](https://www.jeancarloem.com)
-- Repositório: [jcempro/FormulaKit](https://github.com/jcempro/FormulaKit)
+- Repositório: [Lexenora/FormulaKit](https://github.com/Lexenora/FormulaKit)
 - [Mozilla Public License 2.0](./LICENSE) — uso, cópia, modificação e distribuição conforme seus termos.

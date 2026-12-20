@@ -247,6 +247,8 @@ coverage/
 !/.ia.rules/state/
 !/.ia.rules/state/index.json
 !/.ia.rules/state/surfaces.json
+!/.ia.rules/state/traceability/
+!/.ia.rules/state/traceability/rcf-map.json
 !/.ia.rules/state/FT.implementados.md
 !/.ia.rules/state/fix.md
 !/.ia.rules/state/memory.md

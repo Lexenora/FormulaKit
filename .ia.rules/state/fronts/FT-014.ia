@@ -1,4 +1,4 @@
-FT-014|nome=Contrato de entrega contínua|tipo=implementacao_normativa|escopo=tecnico|prioridade=alta|status=em_andamento|criado_em=2026-12-20T14:01:14-03:00
+FT-014|nome=Contrato de entrega contínua|tipo=implementacao_normativa|escopo=tecnico|prioridade=alta|status=concluido|validacao=pendente_desenvolvedor|criado_em=2026-12-20T14:01:14-03:00
 objetivo=Vincular os incrementos, canais, hooks e condições de recuperação às entregas reais.
 origem=.ia.rules/state/requests/FT-014/request.md
 origem_hash=b43319798c1aa1fd7dd104b34ef607655e13d492543c1c74de5f82afd1072bd1
@@ -8,5 +8,9 @@ dependencias=FT-006, FT-007, FT-009
 aceite=Contrato separa pacote e conteúdo, exige evidência pública e preserva identidade e procedência.
 1/2 Análise e conciliação [concluído]
   1/1 Conciliar SemVer, sucessão do repositório, eventos e destinos [concluído]
-2/2 Contrato e validação [pendente]
-  1/1 Validar índice, referências, assinaturas e cobertura das três frentes [pendente]
+2/2 Contrato e validação [concluído]
+  1/1 Validar índice, referências, assinaturas e cobertura das três frentes [concluído]
+concluido_em=2026-12-20T17:08:22.411Z
+resultado=Identidade, cadência, eventos de release, publicação e recuperação em entrega.md. Execução reservada às FTs 015 e 016.
+verificacoes=agent:rcf e rcf-trace 210/209, agent:verify, links e cinco casos do leitor.
+pendencias=Autorização humana posterior para implementação.

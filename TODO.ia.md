@@ -66,4 +66,4 @@ Este marcador encerra a seção de governança e inicia exclusivamente as TO-DOs
 
 ✅ Derivação do RCF universal e catálogo inicial · FT-001/request.md · FT-001, FT-002
 
-📌 Predicados, IF, extremos, locale e exemplos de máscaras · FT-012/request.md · FT-012, FT-013
+📜 Predicados, IF, extremos, locale e exemplos de máscaras · FT-012/request.md · FT-012, FT-013

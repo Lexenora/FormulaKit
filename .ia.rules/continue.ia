@@ -2,7 +2,7 @@ schema=agents-continue/v1
 repositorio=FormulaKit
 branch=dev
 fonte=TODO.ia.md
-fonte_hash_sha256=bb94e33f7d5b777e4bf2d86414478d6af683432b971b490a1cfdc13752e5a1f3
+fonte_hash_sha256=f59cd902be4ca302057e7fd1615ebe48bf041418d2dc73dcb8ee99a9ad843b5e
 equalizer=perene_intocado
 objetivo_global=Integrar as implementações, os utilitários e a publicação verificável do FormulaKit.
 
@@ -60,7 +60,7 @@ origem=.ia.rules/state/requests/FT-009/request.md
 pendencias=Validação do desenvolvedor.
 historico=.ia.rules/state/history/FT-009.ia|sha256=648bbc4f2afc2d67d43f3ab823b338e2d34e45dbc0c43b4e5976dbfb1739f0f3
 
-FT-010|nome=Contrato de implementações e DSLens|tipo=implementacao_normativa|escopo=tecnico|prioridade=alta|status=em_andamento|criado_em=2026-12-20T14:01:10-03:00
+FT-010|nome=Contrato de implementações e DSLens|tipo=implementacao_normativa|escopo=tecnico|prioridade=alta|status=concluido|validacao=pendente_desenvolvedor|criado_em=2026-12-20T14:01:10-03:00
 objetivo=Definir a fronteira do parser e a matriz TypeScript e Rust/WASM.
 origem=.ia.rules/state/requests/FT-010/request.md
 origem_hash=68d5c62a31394930aa0c0464d7a28abf8159a4e810cf4c2a8ba8ad1447ba3e17
@@ -76,8 +76,12 @@ dependencias=FT-002
 aceite=Origem fixada, 13 critérios de #1 cobertos, paridade e isolamento verificáveis.
 1/2 Análise e conciliação [concluído]
   1/1 Conferir API real do DSLens, granularidade e viabilidade [concluído]
-2/2 Contrato e validação [pendente]
-  1/1 Vincular matriz, escopos, limitações e vetores ao RCF [pendente]
+2/2 Contrato e validação [concluído]
+  1/1 Vincular matriz, escopos, limitações e vetores ao RCF [concluído]
+concluido_em=2026-12-20T17:08:22.406Z
+resultado=Critérios 1–3 e 10 em Portabilidade, 4–6 em DSLens, 7–9 e 11–13 em Portabilidade e Matriz de homologação. Execução reservada à FT-011.
+verificacoes=agent:rcf e rcf-trace 210/209, agent:verify, links e cinco casos do leitor.
+pendencias=Autorização humana posterior para implementação.
 
 FT-011|nome=Implementações independentes e paridade|tipo=implementacao_codigo|escopo=tecnico|prioridade=alta|status=pendente|criado_em=2026-12-20T14:01:11-03:00
 objetivo=Entregar o adaptador DSLens, o binário Rust/WASM e a interface de consumo independente.
@@ -98,7 +102,7 @@ aceite=Vetores comuns e isolados, tipos, falhas, importação parcial e consumo 
 2/2 Integração e validação [pendente]
   1/1 Comparar o catálogo com FT-013 e validar artefatos nos ambientes homologados [pendente]
 
-FT-012|nome=Contrato dos utilitários e máscaras|tipo=implementacao_normativa|escopo=tecnico|prioridade=alta|status=em_andamento|criado_em=2026-12-20T14:01:12-03:00
+FT-012|nome=Contrato dos utilitários e máscaras|tipo=implementacao_normativa|escopo=tecnico|prioridade=alta|status=concluido|validacao=pendente_desenvolvedor|criado_em=2026-12-20T14:01:12-03:00
 objetivo=Fixar tipos, coerção, separadores, apresentação e limites sem romper a API.
 origem=.ia.rules/state/requests/FT-012/request.md
 origem_hash=32d87f7cc0674c460b370ac630262abfcd93b50fb244f39214ee873c0624b313
@@ -108,8 +112,12 @@ dependencias=FT-001, FT-002
 aceite=Dez nomes, ambiguidades, exemplos, limites e regressões ligados a testes identificáveis.
 1/2 Análise e conciliação [concluído]
   1/1 Confrontar nomes, primitivos, lógica e limites de máscara [concluído]
-2/2 Contrato e validação [pendente]
-  1/1 Registrar opções, erros e casos de aceite normativos [pendente]
+2/2 Contrato e validação [concluído]
+  1/1 Registrar opções, erros e casos de aceite normativos [concluído]
+concluido_em=2026-12-20T17:08:22.411Z
+resultado=Dez nomes na tabela de superfície, vetores de locale, opções, erros, documentação e limites de máscaras em utilitarios.md. Execução reservada à FT-013.
+verificacoes=agent:rcf e rcf-trace 210/209, agent:verify, links e cinco casos do leitor.
+pendencias=Autorização humana posterior para implementação.
 
 FT-013|nome=Utilitários, máscaras e exemplos|tipo=implementacao_codigo|escopo=tecnico|prioridade=alta|status=pendente|criado_em=2026-12-20T14:01:13-03:00
 objetivo=Implementar os dez contratos, corrigir limites de máscara e comprovar os exemplos.
@@ -124,7 +132,7 @@ aceite=Build, distribuição, documentação e testes cobrem exemplos, coerção
 2/2 Integração e validação [pendente]
   1/1 Verificar exemplos, tipos, artefatos e paridade com FT-011 [pendente]
 
-FT-014|nome=Contrato de entrega contínua|tipo=implementacao_normativa|escopo=tecnico|prioridade=alta|status=em_andamento|criado_em=2026-12-20T14:01:14-03:00
+FT-014|nome=Contrato de entrega contínua|tipo=implementacao_normativa|escopo=tecnico|prioridade=alta|status=concluido|validacao=pendente_desenvolvedor|criado_em=2026-12-20T14:01:14-03:00
 objetivo=Vincular os incrementos, canais, hooks e condições de recuperação às entregas reais.
 origem=.ia.rules/state/requests/FT-014/request.md
 origem_hash=b43319798c1aa1fd7dd104b34ef607655e13d492543c1c74de5f82afd1072bd1
@@ -134,8 +142,12 @@ dependencias=FT-006, FT-007, FT-009
 aceite=Contrato separa pacote e conteúdo, exige evidência pública e preserva identidade e procedência.
 1/2 Análise e conciliação [concluído]
   1/1 Conciliar SemVer, sucessão do repositório, eventos e destinos [concluído]
-2/2 Contrato e validação [pendente]
-  1/1 Validar índice, referências, assinaturas e cobertura das três frentes [pendente]
+2/2 Contrato e validação [concluído]
+  1/1 Validar índice, referências, assinaturas e cobertura das três frentes [concluído]
+concluido_em=2026-12-20T17:08:22.411Z
+resultado=Identidade, cadência, eventos de release, publicação e recuperação em entrega.md. Execução reservada às FTs 015 e 016.
+verificacoes=agent:rcf e rcf-trace 210/209, agent:verify, links e cinco casos do leitor.
+pendencias=Autorização humana posterior para implementação.
 
 FT-015|nome=Integração de release e publicação|tipo=implementacao_codigo|escopo=tecnico|prioridade=alta|status=pendente|criado_em=2026-12-20T14:01:15-03:00
 objetivo=Integrar os hooks do produto, o site, a demonstração e o portal aos fluxos oficiais.

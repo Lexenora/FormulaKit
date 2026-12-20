@@ -1,4 +1,4 @@
-FT-012|nome=Contrato dos utilitários e máscaras|tipo=implementacao_normativa|escopo=tecnico|prioridade=alta|status=em_andamento|criado_em=2026-12-20T14:01:12-03:00
+FT-012|nome=Contrato dos utilitários e máscaras|tipo=implementacao_normativa|escopo=tecnico|prioridade=alta|status=concluido|validacao=pendente_desenvolvedor|criado_em=2026-12-20T14:01:12-03:00
 objetivo=Fixar tipos, coerção, separadores, apresentação e limites sem romper a API.
 origem=.ia.rules/state/requests/FT-012/request.md
 origem_hash=32d87f7cc0674c460b370ac630262abfcd93b50fb244f39214ee873c0624b313
@@ -8,5 +8,9 @@ dependencias=FT-001, FT-002
 aceite=Dez nomes, ambiguidades, exemplos, limites e regressões ligados a testes identificáveis.
 1/2 Análise e conciliação [concluído]
   1/1 Confrontar nomes, primitivos, lógica e limites de máscara [concluído]
-2/2 Contrato e validação [pendente]
-  1/1 Registrar opções, erros e casos de aceite normativos [pendente]
+2/2 Contrato e validação [concluído]
+  1/1 Registrar opções, erros e casos de aceite normativos [concluído]
+concluido_em=2026-12-20T17:08:22.411Z
+resultado=Dez nomes na tabela de superfície, vetores de locale, opções, erros, documentação e limites de máscaras em utilitarios.md. Execução reservada à FT-013.
+verificacoes=agent:rcf e rcf-trace 210/209, agent:verify, links e cinco casos do leitor.
+pendencias=Autorização humana posterior para implementação.

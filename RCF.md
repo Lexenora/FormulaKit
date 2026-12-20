@@ -434,3 +434,9 @@ A implementação DEVE seguir: decisões e catálogo → schemas/manifesto/assin
 Prioridade inicial DEVERIA favorecer contratos transversais e famílias com maior reutilização — texto, números, coleções, datas, validação e dígitos — antes de expandir a cobertura financeira ou equivalências extensas de planilhas.
 
 A FT-002 foi expressamente autorizada pelo prompt da FT-004, alcançou conclusão técnica e mantém a publicação remota condicionada a credenciais, ambiente e validações exigidas por este RCF.
+
+## 23. Contratos especializados em preparação
+
+- [Implementações e DSLens](_RCF/implementacoes.md) — portabilidade, parser oficial, conformidade e distribuição independente.
+- [Utilitários e máscaras](_RCF/utilitarios.md) — assinaturas, coerção, locale, limites e exemplos verificáveis.
+- [Entrega contínua](_RCF/entrega.md) — sucessão de repositório, cadência autorizada, hooks, canais e retomada.

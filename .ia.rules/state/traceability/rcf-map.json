@@ -4,6 +4,488 @@
   "entries": [
     {
       "artifacts": [
+        ".github/workflows/documentation.yml",
+        ".github/workflows/release.yml",
+        ".ia.rules/hooks/publish.ts",
+        ".ia.rules/hooks/release.ts"
+      ],
+      "commit": "",
+      "ft": "FT-015",
+      "id": "05b38d2d5e2dac4521f39c00",
+      "line": 8,
+      "rcf": "_RCF/entrega.md",
+      "sentenceSha256": "8c6fb5ec241a40210383fd05ccd287fefe2098beb3ef14ccd3d14cedbf3b0b5a",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        ".github/workflows/documentation.yml",
+        ".github/workflows/release.yml",
+        ".ia.rules/hooks/publish.ts",
+        ".ia.rules/hooks/release.ts"
+      ],
+      "commit": "",
+      "ft": "FT-015",
+      "id": "11127a207518605286595a5c",
+      "line": 10,
+      "rcf": "_RCF/entrega.md",
+      "sentenceSha256": "b9a892bf59649818d0f17bd57715dc0e3fe8d2b4ffe3cdfeef29a7373a507eff",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        ".github/workflows/documentation.yml",
+        ".github/workflows/release.yml",
+        ".ia.rules/hooks/publish.ts",
+        ".ia.rules/hooks/release.ts"
+      ],
+      "commit": "",
+      "ft": "FT-015",
+      "id": "f327a2081b29b530a803bc3a",
+      "line": 14,
+      "rcf": "_RCF/entrega.md",
+      "sentenceSha256": "e2aace4c4f9faacfaabd67137b918bd712a377d3ff9df816e4b1861a5d03cc14",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        ".github/workflows/documentation.yml",
+        ".github/workflows/release.yml",
+        ".ia.rules/hooks/publish.ts",
+        ".ia.rules/hooks/release.ts"
+      ],
+      "commit": "",
+      "ft": "FT-015",
+      "id": "85ac8f867d72209d5a7d8a72",
+      "line": 16,
+      "rcf": "_RCF/entrega.md",
+      "sentenceSha256": "9e96086563e89d471d04a3fc8f7e0582f0722910e11a06db0a4af7762d3c586b",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        ".github/workflows/documentation.yml",
+        ".github/workflows/release.yml",
+        ".ia.rules/hooks/publish.ts",
+        ".ia.rules/hooks/release.ts"
+      ],
+      "commit": "",
+      "ft": "FT-015",
+      "id": "868473e72970ea38a6359520",
+      "line": 18,
+      "rcf": "_RCF/entrega.md",
+      "sentenceSha256": "57da119671aa6bb9e44cab9c8e8669d2d5b5825338725f3ea7533338f80f3255",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        ".github/workflows/documentation.yml",
+        ".github/workflows/release.yml",
+        ".ia.rules/hooks/publish.ts",
+        ".ia.rules/hooks/release.ts"
+      ],
+      "commit": "",
+      "ft": "FT-015",
+      "id": "0e3b5c1458e6dc6cbb463698",
+      "line": 20,
+      "rcf": "_RCF/entrega.md",
+      "sentenceSha256": "ee9dd3149dff33e8075860c8a6e2850f2d281fc8acb97a4713e4a93073025153",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        ".github/workflows/documentation.yml",
+        ".github/workflows/release.yml",
+        ".ia.rules/hooks/publish.ts",
+        ".ia.rules/hooks/release.ts"
+      ],
+      "commit": "",
+      "ft": "FT-015",
+      "id": "88a6f0c46bbe6d4db3f357f6",
+      "line": 24,
+      "rcf": "_RCF/entrega.md",
+      "sentenceSha256": "b7edeb0589b08fed253ceacade43b1d9a0e46d08fe6c932e951165c576ac89b2",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        ".github/workflows/documentation.yml",
+        ".github/workflows/release.yml",
+        ".ia.rules/hooks/publish.ts",
+        ".ia.rules/hooks/release.ts"
+      ],
+      "commit": "",
+      "ft": "FT-015",
+      "id": "bdf44f2cb8bc423a1b8ace39",
+      "line": 26,
+      "rcf": "_RCF/entrega.md",
+      "sentenceSha256": "27dc67753620e46e16b938adeb931cf54e416ff1d71d8d5e76b89435996f0dff",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        ".github/workflows/documentation.yml",
+        ".github/workflows/release.yml",
+        ".ia.rules/hooks/publish.ts",
+        ".ia.rules/hooks/release.ts"
+      ],
+      "commit": "",
+      "ft": "FT-015",
+      "id": "5aea85aa8f9141dd0a2c8c28",
+      "line": 28,
+      "rcf": "_RCF/entrega.md",
+      "sentenceSha256": "d617247168cd7bd41585d637bd1583dfcc6b021b0af41e83e62514e0686800ad",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        ".github/workflows/documentation.yml",
+        ".github/workflows/release.yml",
+        ".ia.rules/hooks/publish.ts",
+        ".ia.rules/hooks/release.ts"
+      ],
+      "commit": "",
+      "ft": "FT-015",
+      "id": "cfdc380795cfa5580113346d",
+      "line": 30,
+      "rcf": "_RCF/entrega.md",
+      "sentenceSha256": "0c2ba5c7d03509554d273003444db119cf21e9765241a88f14bc4ac0fed5e7d0",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "constructor/build.mjs",
+        "src/index.ts",
+        "tests/distribution.test.mjs"
+      ],
+      "commit": "",
+      "ft": "FT-011",
+      "id": "9ee11729406903a2ee6662d9",
+      "line": 8,
+      "rcf": "_RCF/implementacoes.md",
+      "sentenceSha256": "70a3aaaf7522f575dcf1a7480079e71ebe21e356efb59ead9aca8a79fbe3a3f3",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "constructor/build.mjs",
+        "src/index.ts",
+        "tests/distribution.test.mjs"
+      ],
+      "commit": "",
+      "ft": "FT-011",
+      "id": "0e53f648bb52cfb1af1fa117",
+      "line": 10,
+      "rcf": "_RCF/implementacoes.md",
+      "sentenceSha256": "b8e7a878e43363eca8f03024df27d42843bbc12c1e9f3506e6ff31f977960ec3",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "constructor/build.mjs",
+        "src/index.ts",
+        "tests/distribution.test.mjs"
+      ],
+      "commit": "",
+      "ft": "FT-011",
+      "id": "6349dfdc307b3bdc11e36bec",
+      "line": 12,
+      "rcf": "_RCF/implementacoes.md",
+      "sentenceSha256": "920f291aab62770203e578a0808ed8e4dd8aea05a8c51c1a50101c3c1f755cc6",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "constructor/build.mjs",
+        "src/index.ts",
+        "tests/distribution.test.mjs"
+      ],
+      "commit": "",
+      "ft": "FT-011",
+      "id": "979bd5d03eb4359de3a96c80",
+      "line": 14,
+      "rcf": "_RCF/implementacoes.md",
+      "sentenceSha256": "e5982631ac4cbd77c8affae2712d9b1ad8fd8ab248ecc31b61c3bbcc3d3d259d",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "constructor/build.mjs",
+        "src/index.ts",
+        "tests/distribution.test.mjs"
+      ],
+      "commit": "",
+      "ft": "FT-011",
+      "id": "956980a36d306bae582f8096",
+      "line": 18,
+      "rcf": "_RCF/implementacoes.md",
+      "sentenceSha256": "a2291c6666c7c27e9681a429bf16b4eb42da578815a758ab4cbbe04ed56b1225",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "constructor/build.mjs",
+        "src/index.ts",
+        "tests/distribution.test.mjs"
+      ],
+      "commit": "",
+      "ft": "FT-011",
+      "id": "afad3d9bdc0840bc86c8fc9e",
+      "line": 20,
+      "rcf": "_RCF/implementacoes.md",
+      "sentenceSha256": "b967c5d53ffb1c103f8dcfe920e0e29d8adcf0362822ef971b21987642411b44",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "constructor/build.mjs",
+        "src/index.ts",
+        "tests/distribution.test.mjs"
+      ],
+      "commit": "",
+      "ft": "FT-011",
+      "id": "d7de639c3ff32e8f47396c79",
+      "line": 22,
+      "rcf": "_RCF/implementacoes.md",
+      "sentenceSha256": "4cfc8b461e9ecd0c3c29bd6505e6448afb4a77f47706f3bf34d6ef682f81b427",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "constructor/build.mjs",
+        "src/index.ts",
+        "tests/distribution.test.mjs"
+      ],
+      "commit": "",
+      "ft": "FT-011",
+      "id": "3a49a26941035e55330f67ba",
+      "line": 26,
+      "rcf": "_RCF/implementacoes.md",
+      "sentenceSha256": "d9b8338cdc196a74e53d3e72be105abfea9e5b9ff6d94946aa02b155a447fd6a",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "constructor/build.mjs",
+        "src/index.ts",
+        "tests/distribution.test.mjs"
+      ],
+      "commit": "",
+      "ft": "FT-011",
+      "id": "a232ef5769261ade1559aabe",
+      "line": 35,
+      "rcf": "_RCF/implementacoes.md",
+      "sentenceSha256": "7ec52477d87f142f69c1aaeddb47e3ed014b3d2d92b4e70273a45d02b94bf5a0",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/logic/basic.ts",
+        "src/math/basic.ts",
+        "src/text/mask.ts",
+        "src/validation/basic.ts",
+        "tests/functions.test.mjs"
+      ],
+      "commit": "",
+      "ft": "FT-013",
+      "id": "ec1009bee38b4953b66ea1c7",
+      "line": 8,
+      "rcf": "_RCF/utilitarios.md",
+      "sentenceSha256": "fdf3663fb53ee807c1cd14c1b030ef5f5f030d0ae66888c35b35f355220c673d",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/logic/basic.ts",
+        "src/math/basic.ts",
+        "src/text/mask.ts",
+        "src/validation/basic.ts",
+        "tests/functions.test.mjs"
+      ],
+      "commit": "",
+      "ft": "FT-013",
+      "id": "6377ae03c6634446fa3c1c44",
+      "line": 23,
+      "rcf": "_RCF/utilitarios.md",
+      "sentenceSha256": "a2361e43727a79c86b8a6644ee5d099debefa07deddb542314b988244a893298",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/logic/basic.ts",
+        "src/math/basic.ts",
+        "src/text/mask.ts",
+        "src/validation/basic.ts",
+        "tests/functions.test.mjs"
+      ],
+      "commit": "",
+      "ft": "FT-013",
+      "id": "186463e75b1f9b81aa245a85",
+      "line": 25,
+      "rcf": "_RCF/utilitarios.md",
+      "sentenceSha256": "d0aab719f272c759fd361199e75088de6e16569ee4a315f36c8f8906894916ec",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/logic/basic.ts",
+        "src/math/basic.ts",
+        "src/text/mask.ts",
+        "src/validation/basic.ts",
+        "tests/functions.test.mjs"
+      ],
+      "commit": "",
+      "ft": "FT-013",
+      "id": "0fade5321205c37b5f15d561",
+      "line": 29,
+      "rcf": "_RCF/utilitarios.md",
+      "sentenceSha256": "a7d82fc2a94dee4773ca4c6176c9571ec6ffcd63103fa2336b882a171762d65d",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/logic/basic.ts",
+        "src/math/basic.ts",
+        "src/text/mask.ts",
+        "src/validation/basic.ts",
+        "tests/functions.test.mjs"
+      ],
+      "commit": "",
+      "ft": "FT-013",
+      "id": "04d56d5f3b3a470b62423182",
+      "line": 31,
+      "rcf": "_RCF/utilitarios.md",
+      "sentenceSha256": "a35491a9c2f0211cc1e803bf941aaf84c68016eeb74bb05deb4acf2499b442e7",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/logic/basic.ts",
+        "src/math/basic.ts",
+        "src/text/mask.ts",
+        "src/validation/basic.ts",
+        "tests/functions.test.mjs"
+      ],
+      "commit": "",
+      "ft": "FT-013",
+      "id": "3d5cbd338e8d118313fb539f",
+      "line": 33,
+      "rcf": "_RCF/utilitarios.md",
+      "sentenceSha256": "d734681f50cfc4608f879ba8e27d9bf136f192a7271f1913fe893764d7991146",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/logic/basic.ts",
+        "src/math/basic.ts",
+        "src/text/mask.ts",
+        "src/validation/basic.ts",
+        "tests/functions.test.mjs"
+      ],
+      "commit": "",
+      "ft": "FT-013",
+      "id": "966cfe0551a9130c63d7adba",
+      "line": 35,
+      "rcf": "_RCF/utilitarios.md",
+      "sentenceSha256": "48418415cbe958790dd935ffd2f4bff256a236e491b0827008dd03d4f11d1c73",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/logic/basic.ts",
+        "src/math/basic.ts",
+        "src/text/mask.ts",
+        "src/validation/basic.ts",
+        "tests/functions.test.mjs"
+      ],
+      "commit": "",
+      "ft": "FT-013",
+      "id": "036367773132e832d0adfbcb",
+      "line": 44,
+      "rcf": "_RCF/utilitarios.md",
+      "sentenceSha256": "2037458b14b457dc9013845a886c5710b1413f3496c4ed0cefd3f4b1db1eb1ca",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/logic/basic.ts",
+        "src/math/basic.ts",
+        "src/text/mask.ts",
+        "src/validation/basic.ts",
+        "tests/functions.test.mjs"
+      ],
+      "commit": "",
+      "ft": "FT-013",
+      "id": "d01a4a9280f8074e850c2e12",
+      "line": 48,
+      "rcf": "_RCF/utilitarios.md",
+      "sentenceSha256": "1b23be914745430ac9f1663ac7ec42c7392a97db615aac77956511c2d1a0eae0",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/logic/basic.ts",
+        "src/math/basic.ts",
+        "src/text/mask.ts",
+        "src/validation/basic.ts",
+        "tests/functions.test.mjs"
+      ],
+      "commit": "",
+      "ft": "FT-013",
+      "id": "a8fe22a69a5d9c889d0bb89b",
+      "line": 50,
+      "rcf": "_RCF/utilitarios.md",
+      "sentenceSha256": "9991b6acc5fea0853d340b01833c95f1557f2a35338251334cf7263f81460f05",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/logic/basic.ts",
+        "src/math/basic.ts",
+        "src/text/mask.ts",
+        "src/validation/basic.ts",
+        "tests/functions.test.mjs"
+      ],
+      "commit": "",
+      "ft": "FT-013",
+      "id": "fe825c1f3727b0d735ed64c6",
+      "line": 52,
+      "rcf": "_RCF/utilitarios.md",
+      "sentenceSha256": "ad41aef61b25d49124fa52af8fe1a0d9bff3d839034c2d85ed9c6ff937da7a7a",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
         "src/catalog/manifest.json",
         "src/index.ts"
       ],
