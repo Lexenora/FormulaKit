@@ -8,9 +8,9 @@ Versão documentada: `0.1.0`. Declarações próprias documentadas: 175. Os nív
 
 Níveis cumulativos: `basic ⊆ advanced`.
 
-Exports de `basic` (19): `abs`, `add`, `average`, `ceil`, `clamp`, `divide`, `floor`, `gcd`, `lcm`, `max`, `min`, `mod`, `multiply`, `percentage`, `percentOf`, `round`, `sign`, `subtract`, `sum`.
+Exports de `basic` (20): `abs`, `add`, `average`, `ceil`, `clamp`, `divide`, `floor`, `gcd`, `lcm`, `max`, `min`, `mod`, `multiply`, `NumericOptions`, `percentage`, `percentOf`, `round`, `sign`, `subtract`, `sum`.
 
-Exports de `advanced` (30): `abs`, `add`, `approximatelyEqual`, `average`, `cbrt`, `ceil`, `clamp`, `combinations`, `divide`, `factorial`, `floor`, `gcd`, `lcm`, `lerp`, `max`, `min`, `mod`, `multiply`, `normalizeRange`, `percentage`, `percentOf`, `permutations`, `power`, `round`, `sign`, `sqrt`, `subtract`, `sum`, `toDegrees`, `toRadians`.
+Exports de `advanced` (31): `abs`, `add`, `approximatelyEqual`, `average`, `cbrt`, `ceil`, `clamp`, `combinations`, `divide`, `factorial`, `floor`, `gcd`, `lcm`, `lerp`, `max`, `min`, `mod`, `multiply`, `normalizeRange`, `NumericOptions`, `percentage`, `percentOf`, `permutations`, `power`, `round`, `sign`, `sqrt`, `subtract`, `sum`, `toDegrees`, `toRadians`.
 
 ### `abs`
 
@@ -172,41 +172,57 @@ Retorno: Resultado correspondente à finalidade documentada: calcula o mínimo m
 
 ### `max`
 
-Retorna o maior número finito.
+Seleciona o maior valor numérico em uma passagem, sem modificar a entrada.
 
 ```ts
-max(values: readonly number[]): number
+max(...values: (string | number)[] | [readonly (string | number)[], NumericOptions?]): number
 ```
 
 Parâmetros:
 
-- `values`: Valores de entrada, preservados na ordem fornecida.
+- `values`: Vetor de números e textos decimais com opções de locale ou escalares sem opções.
 
-Retorno: O maior número finito.
+Retorno: O maior valor após conversão IEEE 754. Em empate entre zeros, prefere o positivo.
 
 Falhas:
 
-- Quando a entrada viola o contrato da operação (`RangeError`).
+- RangeError para entrada vazia ou locale incompatível.
+- TypeError para valor inválido, lacuna, vetor aninhado ou opções inválidas.
+- Error se a preferência explícita exigir recursos de Intl indisponíveis.
 
+Exemplo:
+
+```ts
+max("-2,5", 0, "3.5"); // 3.5
+max(["1,234", 10], { locale: "en-US" }); // 1234
+```
 
 ### `min`
 
-Retorna o menor número finito.
+Seleciona o menor valor numérico em uma passagem, sem modificar a entrada.
 
 ```ts
-min(values: readonly number[]): number
+min(...values: (string | number)[] | [readonly (string | number)[], NumericOptions?]): number
 ```
 
 Parâmetros:
 
-- `values`: Valores de entrada, preservados na ordem fornecida.
+- `values`: Vetor de números e textos decimais com opções de locale ou escalares sem opções.
 
-Retorno: O menor número finito.
+Retorno: O menor valor após conversão IEEE 754. Em empate entre zeros, prefere o negativo.
 
 Falhas:
 
-- Quando a entrada viola o contrato da operação (`RangeError`).
+- RangeError para entrada vazia ou locale incompatível.
+- TypeError para valor inválido, lacuna, vetor aninhado ou opções inválidas.
+- Error se a preferência explícita exigir recursos de Intl indisponíveis.
 
+Exemplo:
+
+```ts
+min("-2,5", 0, "3.5"); // -2.5
+min(["1.234", 10], { locale: "pt-BR" }); // 10
+```
 
 ### `mod`
 
@@ -1246,9 +1262,9 @@ export type MaskResult = Readonly<{ ok: true; value: string; consumed: number } 
 
 Níveis cumulativos: `basic ⊆ advanced`.
 
-Exports de `basic` (7): `max`, `mean`, `median`, `min`, `modes`, `range`, `sum`.
+Exports de `basic` (8): `max`, `mean`, `median`, `min`, `modes`, `NumericOptions`, `range`, `sum`.
 
-Exports de `advanced` (12): `correlation`, `covariance`, `max`, `mean`, `median`, `min`, `modes`, `quantile`, `range`, `standardDeviation`, `sum`, `variance`.
+Exports de `advanced` (13): `correlation`, `covariance`, `max`, `mean`, `median`, `min`, `modes`, `NumericOptions`, `quantile`, `range`, `standardDeviation`, `sum`, `variance`.
 
 ### `median`
 
@@ -1286,7 +1302,7 @@ Retorno: Todas as modas em ordem crescente.
 
 ### `range`
 
-Retorna amplitude máxima menos mínima.
+Calcula a amplitude de números finitos em uma passagem, sem normalizar textos.
 
 ```ts
 range(values: readonly number[]): number
@@ -1294,10 +1310,20 @@ range(values: readonly number[]): number
 
 Parâmetros:
 
-- `values`: Valores de entrada, preservados na ordem fornecida.
+- `values`: Vetor numérico preservado na ordem original.
 
-Retorno: Amplitude máxima menos mínima.
+Retorno: Diferença IEEE 754 entre o maior e o menor número.
 
+Falhas:
+
+- RangeError se o vetor estiver vazio.
+- TypeError para lacunas ou elementos que não sejam números finitos.
+
+Exemplo:
+
+```ts
+range([3, -1, 9]); // 10
+```
 
 ### `correlation`
 

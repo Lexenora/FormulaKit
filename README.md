@@ -86,6 +86,16 @@ isFloat("1,234", { locale: "en-US" }); // false
 
 Sem `locale`, um único ponto ou vírgula separa a fração. Com `locale` explícito, o agrupamento de milhares tem prioridade quando válido. A opção exige suporte de `Intl.NumberFormat` e uma convenção compatível. Com os dois sinais, o último separa a fração. O texto `"2,00"` representa um inteiro e também contém uma fração explícita. Os predicados preservam o tipo da entrada e usam o arredondamento IEEE 754. Inteiros textuais fora da faixa segura e valores não nulos que seriam convertidos em zero são inválidos.
 
+Na branch `dev`, `min` e `max` aceitam esses mesmos formatos decimais. Use um vetor para fornecer o `locale`. Também é possível passar valores separados sem opções. A função `range` de `statistics` continua exigindo números finitos.
+
+```ts
+import { min, max } from "@jeancarloem/formulakit/math/basic";
+
+min("-2,5", 0, "3.5"); // -2.5
+min(["1.234", 10], { locale: "pt-BR" }); // 10
+max(["1,234", 10], { locale: "en-US" }); // 1234
+```
+
 O escopo `logic` separa variantes estritas (`and`, `or`, `xor`), truthy (`andTruthy`, `orTruthy`, `xorTruthy`), orientadas a valor (`andValue`, `orValue`, `exactlyOneValue`) e lazy (`lazyAnd`, `lazyOr`, `lazyXor`). Assim, coerção e curto-circuito nunca ficam implícitos.
 
 A função `IF` em `@jeancarloem/formulakit/logic/basic` na branch `dev` requer três argumentos. Apenas `true` e o número `1` selecionam o primeiro ramo. Por exemplo, `IF("1", "sim", "não")` retorna `"não"`. O chamador avalia ambos os argumentos antes da seleção. A função preserva o valor escolhido sem invocá-lo.

@@ -57,7 +57,17 @@ test("reexportações de tipos mantêm a estrutura sem criar valores em tempo de
   }
   for (const nivel of ["basic/", "advanced/", ""]) {
     for (const formato of ["d.ts", "mjs", "cjs"]) {
-      conferir("dist/types/numeric-locale.d.ts", "dist/validation/" + nivel + "index." + formato, "NumericOptions");
+      for (const escopo of ["validation", "math", "statistics"]) {
+        const destino = "dist/" + escopo + "/" + nivel + "index." + formato;
+        conferir("dist/types/numeric-locale.d.ts", destino, "NumericOptions");
+        if (escopo === "statistics") {
+          const math = signatures.get("dist/math/" + nivel + "index." + formato);
+          for (const nome of ["min", "max"]) {
+            assert.ok(math.x[nome][1][0][1][0].includes("NumericOptions"));
+            assert.deepEqual(signatures.get(destino).x[nome], math.x[nome]);
+          }
+        }
+      }
     }
   }
 });

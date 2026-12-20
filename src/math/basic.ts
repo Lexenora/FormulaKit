@@ -4,6 +4,9 @@
 // RCF: ./RCF.md
 
 import { finite, integer } from "../internal.js";
+import { analyzeDecimal } from "../decimal.js";
+import { resolveNumericGroup, type NumericOptions } from "../numeric-locale.js";
+export type { NumericOptions } from "../numeric-locale.js";
 
 /**
  * Soma dois números finitos.
@@ -60,28 +63,63 @@ export function average(values: readonly number[]): number {
   if (values.length === 0) throw new RangeError("values must not be empty");
   return sum(values) / values.length;
 }
+
 /**
- * Retorna o menor número finito.
- *
- * @param values - Valores de entrada, preservados na ordem fornecida.
- * @returns O menor número finito.
- * @throws Quando a entrada viola o contrato da operação (`RangeError`).
+ * Percorre os argumentos uma vez sem transformar o vetor em uma lista de chamadas.
+ * Valida o locale antes de ler os elementos e rejeita posições ausentes, inclusive herdadas.
  */
-export function min(values: readonly number[]): number {
-  if (values.length === 0) throw new RangeError("values must not be empty");
-  return Math.min(...values.map((value) => finite(value)));
+function extreme(args: readonly unknown[], select: (a: number, b: number) => number): number {
+  const first = args[0];
+  const vector = Array.isArray(first);
+  if (vector && args.length > 2) throw new TypeError("expected a vector and optional options");
+  const values: readonly unknown[] = vector ? first : args;
+  const length = values.length;
+  if (length === 0) throw new RangeError("values must not be empty");
+  const group = vector ? resolveNumericGroup(args[1] as NumericOptions | undefined) : undefined;
+
+  // Comparações por pares mantêm a preferência de Math.min e Math.max entre +0 e -0.
+  let result = 0;
+  for (let i = 0; i < length; i++) {
+    if (!Object.hasOwn(values, i)) throw new TypeError("values must not contain holes");
+    const parsed = analyzeDecimal(values[i], group);
+    if (parsed === null) throw new TypeError("invalid numeric value at index " + i);
+    result = i === 0 ? parsed.value : select(result, parsed.value);
+  }
+  return result;
 }
+
 /**
- * Retorna o maior número finito.
+ * Seleciona o menor valor numérico em uma passagem, sem modificar a entrada.
  *
- * @param values - Valores de entrada, preservados na ordem fornecida.
- * @returns O maior número finito.
- * @throws Quando a entrada viola o contrato da operação (`RangeError`).
+ * @param values - Vetor de números e textos decimais com opções de locale ou escalares sem opções.
+ * @returns O menor valor após conversão IEEE 754. Em empate entre zeros, prefere o negativo.
+ * @throws RangeError para entrada vazia ou locale incompatível.
+ * @throws TypeError para valor inválido, lacuna, vetor aninhado ou opções inválidas.
+ * @throws Error se a preferência explícita exigir recursos de Intl indisponíveis.
+ * @example
+ * `min("-2,5", 0, "3.5"); // -2.5`
+ * `min(["1.234", 10], { locale: "pt-BR" }); // 10`
  */
-export function max(values: readonly number[]): number {
-  if (values.length === 0) throw new RangeError("values must not be empty");
-  return Math.max(...values.map((value) => finite(value)));
+export function min(...values: [readonly (number | string)[], NumericOptions?] | (number | string)[]): number {
+  return extreme(values, Math.min);
 }
+
+/**
+ * Seleciona o maior valor numérico em uma passagem, sem modificar a entrada.
+ *
+ * @param values - Vetor de números e textos decimais com opções de locale ou escalares sem opções.
+ * @returns O maior valor após conversão IEEE 754. Em empate entre zeros, prefere o positivo.
+ * @throws RangeError para entrada vazia ou locale incompatível.
+ * @throws TypeError para valor inválido, lacuna, vetor aninhado ou opções inválidas.
+ * @throws Error se a preferência explícita exigir recursos de Intl indisponíveis.
+ * @example
+ * `max("-2,5", 0, "3.5"); // 3.5`
+ * `max(["1,234", 10], { locale: "en-US" }); // 1234`
+ */
+export function max(...values: [readonly (number | string)[], NumericOptions?] | (number | string)[]): number {
+  return extreme(values, Math.max);
+}
+
 /**
  * Limita um número ao intervalo fechado.
  *
