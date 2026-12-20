@@ -65,3 +65,26 @@ test("ordem de carregamento não altera a composição observada", () => {
   const right = childProcess.spawnSync(process.execPath, ["--input-type=module", "--eval", program([second, first])], { encoding: "utf8" });
   assert.equal(left.status, 0, left.stderr); assert.equal(right.status, 0, right.stderr); assert.equal(left.stdout.trim(), right.stdout.trim());
 });
+
+test("importar somente isTrue permite eliminar os validadores prontos do bundle", async () => {
+  const { build } = await import("esbuild");
+  const empacotar = async (nomes) => {
+    const resultado = await build({
+      stdin: {
+        contents: `export { ${nomes} } from "./src/validation/basic.ts";`,
+        resolveDir: process.cwd(),
+        loader: "ts",
+      },
+      platform: "neutral", format: "esm", target: "es2024", bundle: true,
+      treeShaking: true, minify: true, write: false,
+    });
+    return resultado.outputFiles[0].text;
+  };
+  const minimo = await empacotar("isTrue");
+  const completo = await empacotar("isTrue, email, uuid, ipv4, httpUrl, luhn");
+  assert.match(minimo, /\bisTrue\b/u);
+  for (const codigo of ["EMAIL_INVALID", "UUID_INVALID", "IPV4_INVALID", "URL_INVALID", "LUHN_INVALID"]) {
+    assert.ok(completo.includes(codigo), codigo);
+    assert.ok(!minimo.includes(codigo), codigo);
+  }
+});

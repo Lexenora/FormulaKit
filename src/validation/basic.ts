@@ -127,13 +127,13 @@ export const validate = <T>(value: T, rule: Validator<T>): boolean => rule.test(
 export const inspect = <T>(value: T, rule: Validator<T>): ValidationResult => rule.inspect(value);
 
 /** Valida endereço de e-mail prático, sem alegar conformidade SMTP completa. */
-export const email = validator<string>((value) => /^(?=.{3,254}$)[^\s@]+@[^\s@]+\.[^\s@]+$/u.test(value), { code: "EMAIL_INVALID", message: "invalid email" });
+export const email = /* @__PURE__ */ validator<string>((value) => /^(?=.{3,254}$)[^\s@]+@[^\s@]+\.[^\s@]+$/u.test(value), { code: "EMAIL_INVALID", message: "invalid email" });
 /** Valida UUID versões 1 a 8 e variante RFC. */
-export const uuid = validator<string>((value) => /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/iu.test(value), { code: "UUID_INVALID", message: "invalid UUID" });
+export const uuid = /* @__PURE__ */ validator<string>((value) => /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/iu.test(value), { code: "UUID_INVALID", message: "invalid UUID" });
 /** Valida IPv4 decimal sem zeros de preenchimento ambíguos. */
-export const ipv4 = validator<string>((value) => { const parts = value.split("."); return parts.length === 4 && parts.every((part) => /^(?:0|[1-9]\d{0,2})$/u.test(part) && Number(part) <= 255); }, { code: "IPV4_INVALID", message: "invalid IPv4" });
+export const ipv4 = /* @__PURE__ */ validator<string>((value) => { const parts = value.split("."); return parts.length === 4 && parts.every((part) => /^(?:0|[1-9]\d{0,2})$/u.test(part) && Number(part) <= 255); }, { code: "IPV4_INVALID", message: "invalid IPv4" });
 /** Valida URL HTTP(S) absoluta por parser nativo. */
-export const httpUrl = validator<string>((value) => { try { const url = new URL(value); return (url.protocol === "http:" || url.protocol === "https:") && Boolean(url.hostname); } catch { return false; } }, { code: "URL_INVALID", message: "invalid HTTP URL" });
+export const httpUrl = /* @__PURE__ */ validator<string>((value) => { try { const url = new URL(value); return (url.protocol === "http:" || url.protocol === "https:") && Boolean(url.hostname); } catch { return false; } }, { code: "URL_INVALID", message: "invalid HTTP URL" });
 /** Valida dígitos de cartão pelo algoritmo de Luhn. */
-export const luhn = validator<string>((value) => { const digits = value.replace(/[ -]/gu, ""); if (!/^\d{12,19}$/u.test(digits)) return false; let total = 0; let double = false; for (let index = digits.length - 1; index >= 0; index -= 1) { let digit = Number(digits[index]); if (double && (digit *= 2) > 9) digit -= 9; total += digit; double = !double; } return total % 10 === 0; }, { code: "LUHN_INVALID", message: "invalid check digit" });
+export const luhn = /* @__PURE__ */ validator<string>((value) => { const digits = value.replace(/[ -]/gu, ""); if (!/^\d{12,19}$/u.test(digits)) return false; let total = 0; let double = false; for (let index = digits.length - 1; index >= 0; index -= 1) { let digit = Number(digits[index]); if (double && (digit *= 2) > 9) digit -= 9; total += digit; double = !double; } return total % 10 === 0; }, { code: "LUHN_INVALID", message: "invalid check digit" });
 
