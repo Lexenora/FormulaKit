@@ -132,18 +132,22 @@
     },
     {
       "artifacts": [
-        ".github/workflows/documentation.yml",
-        ".github/workflows/release.yml",
-        ".ia.rules/hooks/publish.ts",
-        ".ia.rules/hooks/release.ts"
+        "constructor/demo.mjs",
+        "constructor/documentation.mjs",
+        "constructor/site-release.mjs",
+        "constructor/site.mjs",
+        "constructor/site/client.mjs",
+        "constructor/site/index.html",
+        "constructor/site/site.css",
+        "tests/demo.test.mjs"
       ],
-      "commit": "",
+      "commit": "3965ab6237ebaf5133384acbac12359496e1af53",
       "ft": "FT-015",
       "id": "5aea85aa8f9141dd0a2c8c28",
       "line": 28,
       "rcf": "_RCF/entrega.md",
       "sentenceSha256": "d617247168cd7bd41585d637bd1583dfcc6b021b0af41e83e62514e0686800ad",
-      "state": "pending",
+      "state": "synchronized",
       "syncCommit": ""
     },
     {
