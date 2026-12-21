@@ -135,6 +135,7 @@ incremento_predicados=f3453c48deaa79940c5a6c7d55df15d6e044aaee|testes=33/33|rele
 incremento_if=5bc62a7753c9c21ae7abc90df7a27702adb00540|testes=35/35|release=pendente_FT-015_e_FT-016
 incremento_numericos=65d3f891ddaebf044c1f106fd348d40dadcf4606|testes=48/48|release=pendente_FT-015_e_FT-016
 incremento_extremos=d7133197ea2d7adeb28b85ad5723236ac6bac97e|testes=55/55|release=pendente_FT-015_e_FT-016
+incremento_guia=a0fc800a07eed2dd1c01ac4017236a364c3b0cc9|testes=61/61|release=pendente_FT-015_e_FT-016
 aceite=Build, distribuição, documentação e testes cobrem exemplos, coerção, locale, opções e compatibilidade.
 1/2 Execução [concluído]
   1/4 Corrigir profundidade e saída de máscaras e validar alternativas [concluído]
