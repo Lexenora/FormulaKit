@@ -115,7 +115,7 @@
     "docs:normalize": "node constructor/documentation.mjs normalize",
     "lint": "tsc --noEmit",
     "typecheck": "tsc --noEmit",
-    "prepare": "npm run build",
+    "prepare": "node constructor/prepare.mjs",
     "prepack": "npm run check",
     "verify:dist": "node constructor/verify-dist.mjs",
     "provenance:prepare": "node constructor/provenance.mjs prepare",

@@ -1,6 +1,6 @@
 {
   "schema": "formulakit-build/v1",
-  "package": "@jcempro/formulakit",
+  "package": "@jeancarloem/formulakit",
   "ecmascript": {
     "formula": "latest-published-edition-minus-2-years",
     "publishedEditions": [2020, 2021, 2022, 2023, 2024, 2025, 2026],

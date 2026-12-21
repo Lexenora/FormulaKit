@@ -18,6 +18,7 @@ const sourceRoot = path.join(root, "src");
 const targetRoot = path.join(root, "dist");
 const config = JSON.parse(await readFile(path.join(root, "config", "build.json"), "utf8"));
 const packageData = JSON.parse(await readFile(path.join(root, "package.json"), "utf8"));
+if (config.package !== packageData.name) throw new Error("BUILD_PACKAGE_DIVERGENT");
 const BANNER = "/* Autor: JeanCarloEM.com | https://jeancarloem.com | Repositório: https://github.com/jcempro/FormulaKit | Licença: MPL-2.0 | https://www.mozilla.org/MPL/2.0/ | RCF: ./RCF.md */";
 const manifest = { schema: "formulakit-distribution/v1", package: packageData.name, version: packageData.version, target: `ES${config.ecmascript.resolved}`, formula: config.ecmascript.formula, artifacts: [] };
 

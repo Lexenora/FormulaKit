@@ -175,8 +175,8 @@ autorizacao_codigo=humana|registrada_em=2026-12-20T17:27:30.264Z|fonte=.ia.rules
 testes=.ia.rules/state/requests/FT-014/adendo-07.md
 aceite=Dry-run sem efeitos, testes de falha e retomada, artefatos selecionados, conteúdo acessível e convergência remota.
 1/2 Execução [em_andamento]
-  1/2 Evitar recompilação ao empacotar a distribuição validada [em_andamento]
-  2/2 Validar perfis de produto, hooks, gatilhos, metadados, chaves e credenciais [pendente]
+  1/2 Evitar recompilação ao empacotar a distribuição validada [concluído]
+  2/2 Validar perfis de produto, hooks, gatilhos, metadados, chaves e credenciais [em_andamento]
 2/2 Integração e validação [pendente]
   1/1 Integrar o portal, a demo e o site ao Pages e testar por revisão [pendente]
 
