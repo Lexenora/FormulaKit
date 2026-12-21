@@ -267,3 +267,6 @@ coverage/
 !/.ia.rules/state/contexts/FT-014/
 !/.ia.rules/state/contexts/FT-014/master.md
 !/.ia.rules/state/contexts/FT-014/migracao.json
+!/.ia.rules/config/formulakit-pages.json
+!/.ia.rules/hooks/
+!/.ia.rules/hooks/publish.js

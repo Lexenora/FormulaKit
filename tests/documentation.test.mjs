@@ -51,7 +51,21 @@ test("a saída HTML é autocontida e reproduzível", () => {
 test("o workflow publica Pages somente após release ou despacho manual", () => {
   const workflow = parse(readFileSync(".github/workflows/documentation.yml", "utf8"));
   assert.deepEqual(workflow.on.release.types, ["published"]);
-  assert.deepEqual(workflow.on.workflow_dispatch, null);
+  assert.deepEqual(Object.keys(workflow.on).sort(), ["release", "workflow_dispatch"]);
+  const { inputs } = workflow.on.workflow_dispatch;
+  assert.deepEqual(Object.keys(inputs), ["revision"]);
+  assert.equal(inputs.revision.required, true);
+  assert.equal(inputs.revision.type, "string");
+  assert.equal(workflow.jobs.deploy.permissions.contents, undefined);
+  const steps = workflow.jobs.build.steps;
+  assert.equal(steps[0].env.REQUESTED, "${{ inputs.revision }}");
+  assert.match(steps[0].run, /test "\$REQUESTED" = "\$GITHUB_SHA"/u);
+  assert.equal(steps.find(s => s.uses?.startsWith("actions/checkout@")).with["fetch-depth"], 0);
+  const site = steps.findIndex(s => s.run === "npm run docs -- --site");
+  const revision = steps.findIndex(s => s.run?.includes("site.json"));
+  const upload = steps.findIndex(s => s.uses?.startsWith("actions/upload-pages-artifact@"));
+  assert.ok(site > 0 && site < revision && revision < upload);
+  assert.equal(steps[upload].with.path, ".tmp/docs-site");
   assert.equal(workflow.jobs.build.steps.find((step) => step.uses === "actions/setup-node@v6").with["node-version"], 24);
   assert.equal(workflow.jobs.deploy.needs, "build");
   assert.equal(workflow.jobs.deploy.permissions.pages, "write");

@@ -176,9 +176,13 @@ Para testar o site, execute `npm run docs -- --site` com os mesmos pré-requisit
 
 A [release v0.1.0](https://github.com/Lexenora/FormulaKit/releases/tag/v0.1.0) e o [pacote npm](https://www.npmjs.com/package/@jeancarloem/formulakit) correspondem à primeira publicação. Na branch `dev`, os predicados básicos e numéricos, `IF`, as correções de limites de máscaras, o guia de formatação e o adaptador opcional DSLens aguardam publicação. A variante Rust/WASM está planejada. Consulte os [contratos especializados](./RCF.md#23-contratos-especializados-em-preparação) para acompanhar os critérios de entrega.
 
-O fluxo de pacote usa `npm run release -- <versão>` e o workflow `release.yml` em `dev`. O parâmetro `--dry-run` verifica a preparação local. Antes do primeiro envio, confirme o perfil de empacotamento do produto, o vínculo do Trusted Publisher com `Lexenora/FormulaKit` e as chaves de procedência. A [lacuna do empacotador compartilhado](https://github.com/Axiotrel/agents.md/issues/23) afeta a montagem do pacote de consumidor.
+O fluxo de pacote usa `npm run release -- <versão>` e o workflow `release.yml` em `dev`. O parâmetro `--dry-run` verifica a preparação local. Antes do primeiro envio, confirme o perfil de empacotamento do produto, o vínculo do Trusted Publisher com `Lexenora/FormulaKit` e as chaves de procedência. A governança 0.1.24 [separou a montagem do consumidor](https://github.com/Axiotrel/governance/issues/23) da distribuição da própria governança. A integração do produto exige declarar os artefatos em `agentsGovernance.release.assets` e validar o workflow de release.
 
-O workflow `Documentação da API` aceita o evento de release publicada e execução manual para gerar e publicar a referência no GitHub Pages. A integração de site, demo e portal com `npm run publish` está prevista no [contrato de entrega](./_RCF/entrega.md).
+O workflow `Documentação da API` gera o site, a demo e o portal no GitHub Pages a cada release publicada ou por acionamento manual com o commit completo de `dev`. O [contrato de entrega](./_RCF/entrega.md) separa esse fluxo da publicação de pacotes.
+
+- `npm run publish -- --dry-run` mostra a revisão local, o destino, o workflow e o conteúdo sem acesso à rede ou gravação pelo hook.
+- `npm run publish` requer `dev` limpa, revisão enviada, CLI `gh` autenticada com acesso ao Pages e ao Actions, e HTTPS válido. O hook identifica uma execução da mesma revisão ou solicita uma nova, acompanha o envio iniciado e confere o deploy e os arquivos públicos.
+- `npm run publish -- --verify` confere a execução e o conteúdo sem disparar outro envio. Use após falha de leitura, espera pelo cache ou resposta incerta. Se o workflow falhar, examine o ID no Actions e retome apenas os jobs com falha quando a causa estiver corrigida. Uma reserva em `.tmp/pages-<commit>.lock` evita repetir um envio sem confirmação nesta cópia local. Para reverter conteúdo, reverta a alteração em `dev`, valide e publique a nova revisão.
 
 - [Referência da API](./docs/API.md)
 - [Formatação de números e máscaras de texto](./docs/formatacao.md) reúne exemplos executáveis da branch `dev`.

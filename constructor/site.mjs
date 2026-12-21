@@ -3,6 +3,7 @@
 // Licença: MPL-2.0 | https://www.mozilla.org/MPL/2.0/
 // RCF: ./RCF.md, ./_RCF/entrega.md
 
+import { createHash } from "node:crypto";
 import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -43,7 +44,14 @@ export function buildSite(reference) {
   write("assets/client.mjs", source("site/client.mjs"));
   write("assets/demo.mjs", source("demo.mjs"));
   write("api/index.html", reference);
-  write("site.json", JSON.stringify({ revision, release: metadata, assets }, null, 2) + "\n");
   write("index.html", html);
+  const { content } = JSON.parse(readFileSync(target(".ia.rules/config/formulakit-pages.json"), "utf8"));
+  const checksums = {};
+  for (const file of content) {
+    if (!/^[a-z]+(?:\/[a-z]+)?\.(?:html|json|mjs|css)$/u.test(file)) throw new Error("SITE_CONTENT_INVALID");
+    const bytes = readFileSync(target(join(directory, file)));
+    checksums[file] = createHash("sha256").update(bytes).digest("hex");
+  }
+  write("site.json", JSON.stringify({ revision, release: metadata, assets, checksums }, null, 2) + "\n");
   return { code: "FORMULAKIT_SITE_OK", revision, release: metadata.tag };
 }

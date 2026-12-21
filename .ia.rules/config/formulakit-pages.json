@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "repository": "Lexenora/FormulaKit",
+  "destination": "https://formulakit.jcem.pro/",
+  "workflow": "documentation.yml",
+  "content": [
+    "index.html",
+    "assets/demo.mjs",
+    "assets/client.mjs",
+    "assets/site.css",
+    "assets/math.mjs",
+    "assets/text.mjs",
+    "portal/index.html",
+    "portal/history.json",
+    "portal/portal.css",
+    "api/index.html"
+  ]
+}
