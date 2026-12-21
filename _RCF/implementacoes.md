@@ -15,7 +15,7 @@ O grafo DEVE fluir de entry points para funções compostas, primitivas e depend
 
 ## DSLens
 
-A única fonte de definição da DSL, gramática e parser DEVE ser [Lexenora/DSLens](https://github.com/Lexenora/DSLens). São proibidos parser paralelo, interpretação local de seletores, cópia de gramática ou substituição por outra DSL. As máscaras textuais do § 5.1 continuam limitadas à formatação de caracteres, sem resolução de expressões DSLens. [PENDENTE-CODIGO]
+A única fonte de definição da DSL, gramática e parser DEVE ser [Lexenora/DSLens](https://github.com/Lexenora/DSLens). São proibidos parser paralelo, interpretação local de seletores, cópia de gramática ou substituição por outra DSL. As máscaras textuais do § 5.1 continuam limitadas à formatação de caracteres, sem resolução de expressões DSLens. [1b4a313]
 
 A integração DEVE partir de [v0.1.0](https://github.com/Lexenora/DSLens/tree/394b3c1148b5550d1ec294873ee157c06fbe921d), commit `394b3c1148b5550d1ec294873ee157c06fbe921d`, pacote `@jeancarloem/dslens`. Registrar origem, versão exata, integridade, licença e lock. A atualização DEVE invalidar a matriz afetada nas duas variantes e exigir nova comprovação antes da adoção. [PENDENTE-CODIGO]
 

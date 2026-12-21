@@ -1,4 +1,4 @@
-FT-015|nome=Integração de release e publicação|tipo=implementacao_codigo|escopo=tecnico|prioridade=alta|status=pendente|criado_em=2026-12-20T14:01:15-03:00
+FT-015|nome=Integração de release e publicação|tipo=implementacao_codigo|escopo=tecnico|prioridade=alta|status=em_andamento|criado_em=2026-12-20T14:01:15-03:00
 objetivo=Integrar os hooks do produto, o site, a demonstração e o portal aos fluxos oficiais.
 origem=.ia.rules/state/requests/FT-014/request.md
 origem_hash=b43319798c1aa1fd7dd104b34ef607655e13d492543c1c74de5f82afd1072bd1
@@ -8,7 +8,8 @@ dependencias=FT-014
 autorizacao_codigo=humana|registrada_em=2026-12-20T17:27:30.264Z|fonte=.ia.rules/state/requests/FT-014/adendo-06.md|sha256=dd43382921d09d1b54c91bf2374510529aa1684593d86c4c197c164da97331e5|base=2a8d893ad9e93e169537477d2da605395327335c
 testes=.ia.rules/state/requests/FT-014/adendo-07.md
 aceite=Dry-run sem efeitos, testes de falha e retomada, artefatos selecionados, conteúdo acessível e convergência remota.
-1/2 Execução [pendente]
-  1/1 Validar perfis de produto, hooks, gatilhos, metadados, chaves e credenciais [pendente]
+1/2 Execução [em_andamento]
+  1/2 Evitar recompilação ao empacotar a distribuição validada [em_andamento]
+  2/2 Validar perfis de produto, hooks, gatilhos, metadados, chaves e credenciais [pendente]
 2/2 Integração e validação [pendente]
   1/1 Integrar o portal, a demo e o site ao Pages e testar por revisão [pendente]

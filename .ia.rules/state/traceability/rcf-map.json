@@ -225,16 +225,17 @@
     {
       "artifacts": [
         "constructor/build.mjs",
-        "src/index.ts",
-        "tests/distribution.test.mjs"
+        "package.json",
+        "src/dslens.ts",
+        "tests/dslens.test.mjs"
       ],
-      "commit": "",
+      "commit": "24f1c13a0012ce1c5516eb69028eda5801b4a313",
       "ft": "FT-011",
       "id": "956980a36d306bae582f8096",
       "line": 18,
       "rcf": "_RCF/implementacoes.md",
       "sentenceSha256": "a2291c6666c7c27e9681a429bf16b4eb42da578815a758ab4cbbe04ed56b1225",
-      "state": "pending",
+      "state": "synchronized",
       "syncCommit": ""
     },
     {

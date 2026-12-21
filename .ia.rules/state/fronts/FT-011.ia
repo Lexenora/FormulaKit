@@ -13,9 +13,10 @@ release=pendente
 dependencias=FT-010, FT-012, FT-014
 autorizacao_codigo=humana|registrada_em=2026-12-20T17:27:30.264Z|fonte=.ia.rules/state/requests/FT-014/adendo-06.md|sha256=dd43382921d09d1b54c91bf2374510529aa1684593d86c4c197c164da97331e5|base=2a8d893ad9e93e169537477d2da605395327335c
 testes=.ia.rules/state/requests/FT-014/adendo-07.md
+incremento_dslens=24f1c13a0012ce1c5516eb69028eda5801b4a313|testes=70/70|release=pendente_FT-015_e_FT-016
 aceite=Vetores comuns e isolados, tipos, falhas, importação parcial e consumo dos dois pacotes por runtime.
 1/2 Execução [em_andamento]
-  1/2 Validar DSLens por subpath [em_andamento]
+  1/2 Validar DSLens por subpath em Node 22 [concluído]
   2/2 Compilar Rust para wasm32-unknown-unknown [pendente]
 2/2 Integração e validação [pendente]
   1/1 Comparar o catálogo com FT-013 e validar artefatos nos ambientes homologados [pendente]
