@@ -1,0 +1,109 @@
+/* JeanCarloEM.com · https://jeancarloem.com · https://github.com/Lexenora/FormulaKit · MPL-2.0 · https://mozilla.org/MPL/2.0/ */
+:root {
+  color-scheme: light;
+  --base: #171332;
+  --mint: #abf4ce;
+  --violet: #6039ce;
+  --ink: #201c38;
+  --dim: #615c77;
+  --paper: #fbfafd;
+  --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  font: 100%/1.55 "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box }
+body, h1, h2, p, fieldset, pre { margin: 0 }
+body { color: var(--ink); background: var(--paper); overflow-wrap: anywhere }
+a { color: inherit; text-decoration: none; font-weight: 600 }
+a:hover { text-decoration: underline; text-underline-offset: .3em }
+a, button, input { touch-action: manipulation }
+a, button, nav, header, .actions, .demo-title, .command, .input-row, footer, .eyebrow { display: flex; align-items: center }
+a, button { width: fit-content; min-height: 44px; gap: .55rem }
+a:focus-visible, input:focus-visible, button:focus-visible, pre:focus-visible, input:focus-visible + span {
+  outline: 3px solid #f79232; outline-offset: 3px; box-shadow: 0 0 0 3px #18112f;
+}
+[hidden] { display: none !important }
+.sr, .skip:not(:focus), fieldset input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden }
+.skip:focus { background: white; color: black; padding: .5rem 1rem; position: absolute; z-index: 2 }
+.wrap { width: min(1120px, 90%); margin-inline: auto }
+.hero {
+  color: #fff;
+  background: radial-gradient(ellipse at 77% 56%, #4d3597 0%, transparent 48%),
+    radial-gradient(ellipse at 94% 4%, #312060 0%, transparent 46%), var(--base);
+}
+header, footer, .demo-title { justify-content: space-between; gap: 1rem; flex-wrap: wrap }
+header { padding-block: 1.2rem; border-bottom: 1px solid #ffffff29 }
+.brand { font-size: 1.44rem; letter-spacing: -.05em; font-weight: 700; gap: .7rem }
+.brand b { display: grid; grid-auto-flow: column; place-content: center; place-items: baseline; width: 2.25rem; height: 2.25rem; color: #171332; background: var(--mint); border-radius: 11px; font: italic bold 1.6rem Georgia, serif }
+.brand b span { font-size: 1.05rem }
+nav, footer { font-size: .94rem }
+nav { gap: clamp(1rem, 3vw, 2.5rem); color: #eeeafa; flex-wrap: wrap }
+main, .install { display: grid; align-items: center; grid-template-columns: 1.04fr 1fr; gap: clamp(2rem, 6vw, 6rem) }
+main { padding-block: clamp(4rem, 7vw, 7rem) }
+.eyebrow, .kicker, #status { font-weight: 700; font-size: .75rem; letter-spacing: .11em; text-transform: uppercase }
+.eyebrow { gap: .85rem; color: #d7ceff; flex-wrap: wrap }
+.eyebrow span { border-radius: 6px; padding: .2rem .55rem; background: #ffffff16; color: var(--mint); font: 600 .86rem var(--mono); letter-spacing: normal; text-transform: none }
+h1 { font-size: clamp(2.6rem, 5.25vw, 4.65rem); letter-spacing: -.045em; line-height: 1.06; margin: .33em 0 }
+h1 em { color: var(--mint); font-style: normal }
+.lead { font-size: clamp(1.05rem, 1.5vw, 1.22rem); line-height: 1.6; color: #d7d3e9; max-width: 43ch }
+.actions { gap: .65rem 1.65rem; flex-wrap: wrap; margin-top: 2.15rem }
+.button { padding: .9rem 1.28rem; border-radius: 10px; background: var(--mint); color: var(--base); font-weight: 700 }
+.button:hover { background: white; text-decoration: none }
+.button svg { width: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+.demo { border-radius: 22px; overflow: hidden; box-shadow: 0 22px 54px #08051e55, 0 0 0 1px #ffffff26; min-width: 0; background: white; color: var(--ink) }
+.controls, .output { padding: clamp(1.25rem, 2.3vw, 2rem) }
+.demo-title { gap: .5rem; margin-bottom: 1.35rem }
+h2 { font-size: 1.32rem; letter-spacing: -.04em; line-height: 1.2 }
+.engine { font: 600 .78rem var(--mono); color: #5b429a }
+fieldset { display: grid; grid-template-columns: repeat(3,1fr); padding: 4px; gap: 2px; margin-bottom: 1.25rem; border: 0; border-radius: 11px; background: #efedf6; min-width: 0 }
+fieldset span { display: grid; place-items: center; min-height: 44px; border-radius: 8px; font-size: .92rem; font-weight: 600; cursor: pointer; color: var(--dim) }
+fieldset input:checked + span { background: #fff; box-shadow: 0 2px 5px #27184c20; color: #5130bc }
+#prompt { font-weight: 600; font-size: .94rem }
+button, input { font: inherit; border-radius: 9px }
+.input-row { margin-top: .5rem; gap: .65rem }
+#value { flex: 1; min-width: 0; width: 100%; padding: .7rem .9rem; border: 1px solid #89839d; color: inherit; font: 1.1rem var(--mono); min-height: 48px }
+button { border: 0; min-height: 48px; padding: .72rem 1rem; background: var(--violet); color: white; cursor: pointer; font-weight: 600; justify-content: center }
+button:hover { background: #45289e }
+.hint { color: var(--dim); margin-top: .58rem; font-size: .84rem }
+.output { background: #100e25; color: white; padding-block: 1.3rem 1.55rem }
+.line { text-wrap: balance; color: #d8cdff; padding-bottom: 1rem; margin-bottom: 1rem; border-bottom: 1px solid #ffffff24; font-size: .95rem }
+.line span { color: var(--mint); padding-right: .4rem }
+code, pre { font-family: var(--mono) }
+#status { color: #b9b4d1; font-size: .7rem }
+#result { display: block; font: 600 1.8rem/1.3 var(--mono); color: var(--mint); margin-top: .25rem }
+.output.error #result { color: #ffc39f; line-height: 1.45; font-family: "Segoe UI", sans-serif; font-size: 1.05rem }
+.install { padding-block: clamp(3rem, 6vw, 5rem); grid-template-columns: .85fr 1.15fr }
+.kicker, .install a { color: #5635b2 }
+.install h2 { font-size: clamp(1.9rem, 3vw, 2.5rem); margin-block: .45rem .8rem }
+.install p:not(.kicker) { color: var(--dim); font-size: 1.05rem; max-width: 42ch }
+.install a { margin-top: .6rem }
+.code { min-width: 0; border-radius: 15px; background: white; border: 1px solid #dbd7e8; box-shadow: 0 4px 20px #25185206 }
+.command, pre { padding: 1.2rem 1.4rem; font-size: .97rem }
+.command { border-bottom: 1px solid #e3dfef; gap: .75rem; flex-wrap: wrap }
+.command span, pre b { color: #6240bc }
+.command code { flex: 1; min-width: 10rem }
+#copy { background: #eeebf7; padding: .5rem .8rem; color: #462b98; font-size: .85rem; min-height: 44px }
+#copy:hover { background: #e3dafa }
+pre { overflow-x: auto; line-height: 1.65 }
+pre i { color: #076448; font-style: normal }
+pre span, footer { color: var(--dim) }
+footer { padding-block: 1.5rem; border-top: 1px solid #dedbe9; gap: .5rem 1.5rem }
+footer span a { display: inline-flex }
+@media (max-width: 880px) {
+  main, .install { grid-template-columns: minmax(0, 1fr); gap: 2.25rem }
+  .wrap { width: min(92%, 600px) }
+  main { padding-block: 3rem }
+  h1 { font-size: clamp(2.5rem, 9.8vw, 4rem) }
+  header { gap: .25rem; padding-block: .9rem }
+  nav { font-size: .88rem; gap: 1rem }
+}
+@media (max-width: 480px) {
+  .input-row { flex-direction: column }
+  .input-row button { width: 100% }
+  .actions { margin-top: 1.5rem }
+  nav { width: 100%; justify-content: space-between; gap: .3rem; font-size: .84rem }
+  .command, pre { padding: 1rem; font-size: .9rem }
+  .command { display: grid; grid-template-columns: 1ch 1fr; align-items: baseline }
+  #copy { grid-column: 2; justify-self: start }
+  pre { white-space: pre; font-size: min(.875rem, 3.5vw) }
+  footer { flex-direction: column; align-items: start }
+}

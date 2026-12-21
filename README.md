@@ -170,6 +170,8 @@ npm run validate:package
 
 Para gerar também o portal histórico em `.tmp/docs-site/portal/index.html`, execute `npm run docs -- --portal` com as tags locais disponíveis e a CLI `gh` autenticada. Esse modo consulta o inventário público do GitHub e gera arquivos locais. O seletor abre a documentação publicada mais recente e agrupa as versões de conteúdo idêntico. A geração padrão continua disponível sem acesso à rede.
 
+Para testar o site, execute `npm run docs -- --site` com os mesmos pré-requisitos, npm, `tar` e acesso ao registro público do npm. Sirva `.tmp/docs-site/` por HTTP local para carregar os módulos da demo. Esse comando não publica conteúdo. Ele confere o tamanho e o SHA-256 do pacote da release estável, a integridade SHA-512 do npm e os módulos de navegador listados no manifesto. O arquivo `site.json` identifica a revisão do site, o commit da tag, a revisão informada pelo npm quando disponível e os hashes dos módulos.
+
 ## Release e publicação
 
 A [release v0.1.0](https://github.com/Lexenora/FormulaKit/releases/tag/v0.1.0) e o [pacote npm](https://www.npmjs.com/package/@jeancarloem/formulakit) correspondem à primeira publicação. Na branch `dev`, os predicados básicos e numéricos, `IF`, as correções de limites de máscaras, o guia de formatação e o adaptador opcional DSLens aguardam publicação. A variante Rust/WASM está planejada. Consulte os [contratos especializados](./RCF.md#23-contratos-especializados-em-preparação) para acompanhar os critérios de entrega.

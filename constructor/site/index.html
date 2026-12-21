@@ -1,0 +1,83 @@
+<!doctype html>
+<!-- JeanCarloEM.com · https://jeancarloem.com · https://github.com/Lexenora/FormulaKit · MPL-2.0 · https://mozilla.org/MPL/2.0/ -->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Biblioteca de utilitários para JavaScript e TypeScript. Experimente cálculos e máscaras no navegador e consulte a documentação por versão.">
+  <meta name="theme-color" content="#171332">
+  <meta name="formulakit-revision" content="{{revision}}">
+  <title>FormulaKit · Utilitários para JavaScript e TypeScript</title>
+  <link rel="stylesheet" href="./assets/site.css">
+  <script type="module" src="./assets/client.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#principal">Ir para o conteúdo</a>
+  <div class="hero">
+    <header class="wrap">
+      <a class="brand" href="./" aria-label="FormulaKit, início"><b aria-hidden="true">ƒ<span>x</span></b>FormulaKit</a>
+      <nav aria-label="Navegação principal">
+        <a href="#instalar">Instalação</a>
+        <a href="./portal/">Documentação</a>
+        <a href="https://github.com/Lexenora/FormulaKit">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+    <main id="principal" class="wrap">
+      <section class="intro" aria-labelledby="titulo">
+        <p class="eyebrow"><span>v{{version}}</span> JavaScript &amp; TypeScript</p>
+        <h1 id="titulo">Funções úteis.<br><em>Código enxuto.</em></h1>
+        <p class="lead">Cálculos, máscaras e validações em uma biblioteca modular. Importe só o que usar, no navegador ou no Node.js.</p>
+        <div class="actions">
+          <a class="button" href="https://github.com/Lexenora/FormulaKit/releases"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Baixar FormulaKit</a>
+          <a href="./portal/states/{{digest}}/docs/API.md.html">Explorar a API <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+      <section class="demo" id="demo" aria-labelledby="demo-title">
+        <div class="controls">
+          <div class="demo-title"><h2 id="demo-title">Teste no navegador</h2><span class="engine">TypeScript · v{{version}}</span></div>
+          <p id="fallback">Esta demonstração interativa precisa de JavaScript. O exemplo abaixo mostra como formatar um CEP.</p>
+          <form hidden autocomplete="off">
+            <fieldset>
+              <legend class="sr">Escolha a operação</legend>
+              <label><input type="radio" name="operation" value="cep" checked><span>CEP</span></label>
+              <label><input type="radio" name="operation" value="factorial"><span>Fatorial</span></label>
+              <label><input type="radio" name="operation" value="clamp"><span>Limites</span></label>
+            </fieldset>
+            <label for="value" id="prompt">CEP com 8 dígitos</label>
+            <div class="input-row"><input id="value" inputmode="numeric" maxlength="64" value="01234567" spellcheck="false">
+              <button type="submit">Executar <span aria-hidden="true">→</span></button>
+            </div>
+            <p class="hint">A entrada fica neste navegador.</p>
+          </form>
+        </div>
+        <div class="output">
+          <div class="line"><span aria-hidden="true">›</span> <code id="call">applyMask("01234567", "#####-###").value</code></div>
+          <div role="status" aria-live="polite" aria-atomic="true">
+            <span id="status">Exemplo de saída</span>
+            <strong id="result">01234-567</strong>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <section class="wrap install" id="instalar" aria-labelledby="install-title">
+    <div><p class="kicker">Primeiros passos</p>
+      <h2 id="install-title">Instale com npm</h2>
+      <p>Use Node.js 20 ou superior. Cada um dos 11 escopos tem uma entrada própria para importação.</p>
+      <a href="./portal/states/{{digest}}/docs/API.md.html">Consultar os escopos <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="code">
+      <div class="command"><span aria-hidden="true">$</span><code id="command">npm install @jeancarloem/formulakit@{{version}}</code><button type="button" hidden id="copy">Copiar</button></div>
+      <pre tabindex="0" aria-label="Exemplo em JavaScript"><code><b>import</b> { factorial } <b>from</b>
+  <i>"@jeancarloem/formulakit/math/advanced"</i>;
+
+factorial(6); <span>// 720</span></code></pre>
+    </div>
+  </section>
+  <footer class="wrap">
+    <span>FormulaKit por <a href="https://www.jeancarloem.com">JeanCarloEM</a></span>
+    <a href="./api/">Referência da revisão {{short}}</a>
+    <a href="https://github.com/Lexenora/FormulaKit/blob/{{commit}}/LICENSE">MPL-2.0</a>
+  </footer>
+</body>
+</html>

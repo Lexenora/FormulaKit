@@ -279,7 +279,7 @@ async function generateDocumentation() {
 /** Materializa a documentação ou confirma que a cópia versionada está atual. */
 async function main(command = process.argv[2] ?? "build") {
   const flags = process.argv.slice(3);
-  if (flags.length && (command !== "build" || flags.length !== 1 || flags[0] !== "--portal")) throw new Error("DOC_ARGUMENTO_INVALIDO");
+  if (flags.length && (command !== "build" || flags.length !== 1 || !["--portal", "--site"].includes(flags[0]))) throw new Error("DOC_ARGUMENTO_INVALIDO");
   if (command === "normalize") return normalizeSources();
   const generated = await generateDocumentation();
   if (command === "check") {
@@ -292,11 +292,16 @@ async function main(command = process.argv[2] ?? "build") {
   await mkdir(path.dirname(MARKDOWN_PATH), { recursive: true });
   await mkdir(SITE_ROOT, { recursive: true });
   await writeFile(MARKDOWN_PATH, generated.markdown, "utf8");
-  await writeFile(path.join(SITE_ROOT, "index.html"), generated.html, "utf8");
   await writeFile(path.join(SITE_ROOT, ".nojekyll"), "", "utf8");
-  if (flags.includes("--portal")) {
+  if (flags.length) {
     const { buildPortal } = await import("./portal.mjs");
     process.stdout.write(JSON.stringify({ code: "FORMULAKIT_PORTAL_OK", ...buildPortal() }) + "\n");
+  }
+  if (flags.includes("--site")) {
+    const { buildSite } = await import("./site.mjs");
+    process.stdout.write(JSON.stringify(buildSite(generated.html)) + "\n");
+  } else {
+    await writeFile(path.join(SITE_ROOT, "index.html"), generated.html, "utf8");
   }
   process.stdout.write(`FORMULAKIT_DOC_BUILT:${generated.declarationCount}:${generated.digest}\n`);
 }
