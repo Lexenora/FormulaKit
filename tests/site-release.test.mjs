@@ -33,6 +33,80 @@ test("a revisão da tag identifica o produto mesmo quando o npm informa outro co
   assert.equal(selectRelease(history, release, registry).npmRevision, null);
 });
 
+test("rascunho gera SITE_RELEASE_INVALID", () => {
+  const { history, release, registry } = inventory();
+  assert.throws(() => selectRelease(history, { ...release, isDraft: true }, registry), { message: "SITE_RELEASE_INVALID" });
+});
+
+test("pré-release gera SITE_RELEASE_INVALID", () => {
+  const { history, release, registry } = inventory();
+  assert.throws(() => selectRelease(history, { ...release, isPrerelease: true }, registry), { message: "SITE_RELEASE_INVALID" });
+});
+
+test("tag malformada gera SITE_RELEASE_INVALID", () => {
+  const { history, release, registry } = inventory();
+  assert.throws(() => selectRelease(history, { ...release, tagName: "1.2.3" }, registry), { message: "SITE_RELEASE_INVALID" });
+});
+
+test("versão ausente no portal gera SITE_PORTAL_DIVERGENT", () => {
+  const { history, release, registry } = inventory();
+  const brokenHistory = { latest: history.latest, releases: [] };
+  assert.throws(() => selectRelease(brokenHistory, release, registry), { message: "SITE_PORTAL_DIVERGENT" });
+});
+
+test("digest diferente de latest gera SITE_PORTAL_DIVERGENT", () => {
+  const { history, release, registry } = inventory();
+  const brokenHistory = { ...history, latest: "d".repeat(64) };
+  assert.throws(() => selectRelease(brokenHistory, release, registry), { message: "SITE_PORTAL_DIVERGENT" });
+});
+
+test("digest malformado é rejeitado mesmo quando coincide com latest", () => {
+  const { history, release, registry } = inventory();
+  const latest = "x".repeat(64);
+  const brokenHistory = { latest, releases: [{ ...history.releases[0], digest: latest }] };
+  assert.throws(() => selectRelease(brokenHistory, release, registry), { message: "SITE_PORTAL_DIVERGENT" });
+});
+
+test("ativo ausente gera SITE_ASSET_INVALID", () => {
+  const { history, release, registry } = inventory();
+  assert.throws(() => selectRelease(history, { ...release, assets: [] }, registry), { message: "SITE_ASSET_INVALID" });
+});
+
+test("ativo duplicado gera SITE_ASSET_INVALID", () => {
+  const { history, release, registry } = inventory();
+  assert.throws(() => selectRelease(history, { ...release, assets: [release.assets[0], release.assets[0]] }, registry), { message: "SITE_ASSET_INVALID" });
+});
+
+test("tamanho zero do ativo gera SITE_ASSET_INVALID", () => {
+  const { history, release, registry } = inventory();
+  assert.throws(() => selectRelease(history, { ...release, assets: [{ ...release.assets[0], size: 0 }] }, registry), { message: "SITE_ASSET_INVALID" });
+});
+
+test("digest malformado do ativo gera SITE_ASSET_INVALID", () => {
+  const { history, release, registry } = inventory();
+  assert.throws(() => selectRelease(history, { ...release, assets: [{ ...release.assets[0], digest: "invalid" }] }, registry), { message: "SITE_ASSET_INVALID" });
+});
+
+test("nome do pacote divergente gera SITE_REGISTRY_DIVERGENT", () => {
+  const { history, release, registry } = inventory();
+  assert.throws(() => selectRelease(history, release, { ...registry, name: "outro" }), { message: "SITE_REGISTRY_DIVERGENT" });
+});
+
+test("versão do pacote divergente gera SITE_REGISTRY_DIVERGENT", () => {
+  const { history, release, registry } = inventory();
+  assert.throws(() => selectRelease(history, release, { ...registry, version: "1.2.4" }), { message: "SITE_REGISTRY_DIVERGENT" });
+});
+
+test("gitHead malformado gera SITE_REGISTRY_DIVERGENT", () => {
+  const { history, release, registry } = inventory();
+  assert.throws(() => selectRelease(history, release, { ...registry, gitHead: "abc" }), { message: "SITE_REGISTRY_DIVERGENT" });
+});
+
+test("integridade inválida do npm gera SITE_REGISTRY_DIVERGENT", () => {
+  const { history, release, registry } = inventory();
+  assert.throws(() => selectRelease(history, release, { ...registry, "dist.integrity": "sha512-abc" }), { message: "SITE_REGISTRY_DIVERGENT" });
+});
+
 const math = "dist/browser/math/advanced/index.mjs";
 const text = "dist/browser/text/index.mjs";
 
