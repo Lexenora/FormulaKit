@@ -173,6 +173,7 @@ rcf=RCF.md, _RCF/entrega.md
 dependencias=FT-014
 autorizacao_codigo=humana|registrada_em=2026-12-20T17:27:30.264Z|fonte=.ia.rules/state/requests/FT-014/adendo-06.md|sha256=dd43382921d09d1b54c91bf2374510529aa1684593d86c4c197c164da97331e5|base=2a8d893ad9e93e169537477d2da605395327335c
 testes=.ia.rules/state/requests/FT-014/adendo-07.md
+incremento_portal=283a15e508c5b20238f4cf1aa0da31abdd2d57be|testes=154/154|release=pendente_FT-015_e_FT-016
 aceite=Dry-run sem efeitos, testes de falha e retomada, artefatos selecionados, conteúdo acessível e convergência remota.
 1/2 Execução [em_andamento]
   1/2 Evitar recompilação ao empacotar a distribuição validada [concluído]
