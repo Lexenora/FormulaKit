@@ -2,6 +2,8 @@
 
 > Arquivo gerado automaticamente. Não edite manualmente. Fonte: comentários TSDoc em `src/`.
 
+[Formatação de números e máscaras de texto](./formatacao.md)
+
 Versão documentada: `0.1.0`. Declarações próprias documentadas: 175. Os níveis `advanced` também reexportam integralmente `basic`.
 
 ## math

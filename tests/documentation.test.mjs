@@ -4,6 +4,7 @@
 // RCF: ./RCF.md
 
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
@@ -34,6 +35,16 @@ test("a saída HTML é autocontida e reproduzível", () => {
   assert.match(html, /<!doctype html>/u);
   assert.match(html, /FormulaKit — API/u);
   assert.match(html, /SHA-256 da referência/u);
+  const guia = readFileSync("docs/formatacao.md", "utf8").replace(/\r\n/gu, "\n");
+  const hash = createHash("sha256").update(guia, "utf8").digest("hex");
+  assert.ok(html.includes('href="#formatacao"'));
+  assert.ok(html.includes('href="#api"'));
+  assert.ok(html.includes('id="api"'));
+  assert.ok(html.includes('id="formatacao" tabindex="-1" data-sha256="' + hash + '"'));
+  assert.ok(html.includes("Peso: 12,5 kg"));
+  assert.doesNotMatch(html, /href="\.\/formatacao\.md"/u);
+  assert.ok(readFileSync("docs/API.md", "utf8").includes("](./formatacao.md)"));
+  assert.ok(readFileSync("README.md", "utf8").includes("](./docs/formatacao.md)"));
   assert.doesNotMatch(html, /<script\b/iu);
 });
 

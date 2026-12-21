@@ -156,6 +156,7 @@ O fluxo de pacote usa `npm run release -- <versão>` e o workflow `release.yml` 
 O workflow `Documentação da API` aceita o evento de release publicada e execução manual para gerar e publicar a referência no GitHub Pages. A integração de site, demo e portal com `npm run publish` está prevista no [contrato de entrega](./_RCF/entrega.md).
 
 - [Referência da API](./docs/API.md)
+- [Formatação de números e máscaras de texto](./docs/formatacao.md) reúne exemplos executáveis da branch `dev`.
 - [Referência navegável publicada](https://formulakit.jcem.pro/)
 - [RCF](./RCF.md): contratos normativos e critérios de aceite.
 - [AGENTS.md](./AGENTS.md): processo e precedência operacional.
