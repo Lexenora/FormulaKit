@@ -278,6 +278,8 @@ async function generateDocumentation() {
 
 /** Materializa a documentação ou confirma que a cópia versionada está atual. */
 async function main(command = process.argv[2] ?? "build") {
+  const flags = process.argv.slice(3);
+  if (flags.length && (command !== "build" || flags.length !== 1 || flags[0] !== "--portal")) throw new Error("DOC_ARGUMENTO_INVALIDO");
   if (command === "normalize") return normalizeSources();
   const generated = await generateDocumentation();
   if (command === "check") {
@@ -292,6 +294,10 @@ async function main(command = process.argv[2] ?? "build") {
   await writeFile(MARKDOWN_PATH, generated.markdown, "utf8");
   await writeFile(path.join(SITE_ROOT, "index.html"), generated.html, "utf8");
   await writeFile(path.join(SITE_ROOT, ".nojekyll"), "", "utf8");
+  if (flags.includes("--portal")) {
+    const { buildPortal } = await import("./portal.mjs");
+    process.stdout.write(JSON.stringify({ code: "FORMULAKIT_PORTAL_OK", ...buildPortal() }) + "\n");
+  }
   process.stdout.write(`FORMULAKIT_DOC_BUILT:${generated.declarationCount}:${generated.digest}\n`);
 }
 

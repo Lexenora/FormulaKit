@@ -177,8 +177,9 @@ aceite=Dry-run sem efeitos, testes de falha e retomada, artefatos selecionados, 
 1/2 Execução [em_andamento]
   1/2 Evitar recompilação ao empacotar a distribuição validada [concluído]
   2/2 Validar perfis de produto, hooks, gatilhos, metadados, chaves e credenciais [em_andamento]
-2/2 Integração e validação [pendente]
-  1/1 Integrar o portal, a demo e o site ao Pages e testar por revisão [pendente]
+2/2 Integração e validação [em_andamento]
+  1/2 Integrar o seletor ao histórico oficial do portal [concluído]
+  2/2 Integrar o portal, a demo e o site ao Pages e testar por revisão [em_andamento]
 
 FT-016|nome=Publicações incrementais e encerramento|tipo=release|escopo=tecnico|prioridade=alta|status=pendente|criado_em=2026-12-20T14:01:16-03:00
 objetivo=Publicar cada recurso validado e confirmar a versão final e todos os canais.

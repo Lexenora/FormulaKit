@@ -163,11 +163,12 @@ No GitHub Actions, `FORMULAKIT_PROVENANCE_PRIVATE_KEY` é um segredo externo PKC
 npm ci --ignore-scripts
 npm run check
 npm run docs
-npm run provenance:check
-npm pack --dry-run
+npm run validate:package
 ```
 
 `npm run docs` gera uma referência HTML navegável diretamente da fonte TypeScript e dos blocos TSDoc/JSDoc. `npm run check` também valida o contrato documental, compila, testa funções e distribuição, verifica equivalência das assinaturas e gera a medição determinística de tamanhos. Qualquer divergência entre fonte, documentação, `.d.ts`, exports, assinatura embutida, registro do navegador ou manifesto superior invalida o gate.
+
+Para gerar também o portal histórico em `.tmp/docs-site/portal/index.html`, execute `npm run docs -- --portal` com as tags locais disponíveis e a CLI `gh` autenticada. Esse modo consulta o inventário público do GitHub e gera arquivos locais. O seletor abre a documentação publicada mais recente e agrupa as versões de conteúdo idêntico. A geração padrão continua disponível sem acesso à rede.
 
 ## Release e publicação
 

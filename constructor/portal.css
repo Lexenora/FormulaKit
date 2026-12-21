@@ -1,0 +1,43 @@
+/* JeanCarloEM.com · https://jeancarloem.com · https://github.com/Lexenora/FormulaKit · MPL-2.0 · https://mozilla.org/MPL/2.0/ */
+:root {
+  color-scheme: light dark;
+  --paper: #f9fafc;
+  --panel: #edf2f7;
+  --ink: #15263c;
+  --line: #c4d2e2;
+  --link: #005d74;
+  --accent: #82390d;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #101923;
+    --panel: #192938;
+    --ink: #e4edf7;
+    --line: #435971;
+    --link: #77e1da;
+    --accent: #ffc590;
+  }
+}
+body {
+  max-width: 56rem;
+  padding: clamp(1rem, 4vw, 3rem);
+  background: var(--paper);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+a { color: var(--link); text-underline-offset: .2em }
+:focus-visible { outline: .2rem solid var(--accent); outline-offset: .18rem }
+header { border-color: var(--line) }
+.portal-bar, nav { display: flex; align-items: baseline; flex-wrap: wrap; gap: .25rem .75rem }
+.portal-bar { justify-content: space-between; font-weight: 700 }
+header a, summary { display: inline-block; padding: .65rem .25rem }
+summary { display: list-item; cursor: pointer; color: var(--link) }
+details { max-width: 100% }
+ol[aria-label] { list-style: none; margin: 0 0 .75rem; padding: .5rem 1rem; background: var(--panel); border-radius: .5rem }
+small { display: block; font-weight: 400 }
+[aria-current] { color: var(--accent) }
+nav { padding: .25rem; font-size: .92rem; overflow: visible }
+h1, h2, h3 { line-height: 1.25; margin-top: 1.75em; text-wrap: balance }
+pre, table { display: block; max-width: 100%; overflow-x: auto }
+pre { background: var(--panel); border-left: .2rem solid var(--link); padding: 1rem }
+td, th { padding: .5rem; border-bottom: 1px solid var(--line) }

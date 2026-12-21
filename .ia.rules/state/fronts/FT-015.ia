@@ -11,5 +11,6 @@ aceite=Dry-run sem efeitos, testes de falha e retomada, artefatos selecionados, 
 1/2 Execução [em_andamento]
   1/2 Evitar recompilação ao empacotar a distribuição validada [concluído]
   2/2 Validar perfis de produto, hooks, gatilhos, metadados, chaves e credenciais [em_andamento]
-2/2 Integração e validação [pendente]
-  1/1 Integrar o portal, a demo e o site ao Pages e testar por revisão [pendente]
+2/2 Integração e validação [em_andamento]
+  1/2 Integrar o seletor ao histórico oficial do portal [concluído]
+  2/2 Integrar o portal, a demo e o site ao Pages e testar por revisão [em_andamento]
