@@ -100,6 +100,28 @@ O escopo `logic` separa variantes estritas (`and`, `or`, `xor`), truthy (`andTru
 
 A função `IF` em `@jeancarloem/formulakit/logic/basic` na branch `dev` requer três argumentos. Apenas `true` e o número `1` selecionam o primeiro ramo. Por exemplo, `IF("1", "sim", "não")` retorna `"não"`. O chamador avalia ambos os argumentos antes da seleção. A função preserva o valor escolhido sem invocá-lo.
 
+## Analisar uma expressão DSLens
+
+Na branch `dev`, o adaptador opcional interpreta a expressão de forma síncrona. Ele devolve os dados da requisição e o seletor, sem acessar a URL. Se o parser rejeitar a expressão, o resultado será `null`. Os utilitários comuns funcionam sem instalar o DSLens.
+
+Para experimentar no próprio repositório, use Node.js 20.19.0 ou superior, execute `npm ci --ignore-scripts` e depois `npm run build`. O exemplo usa o código local. A versão publicada do FormulaKit 0.1.0 ainda não inclui o adaptador.
+
+```js
+import { parseDslExpression } from "@jeancarloem/formulakit/dslens";
+
+const dados = parseDslExpression('${"https://example.org/dados.json"}.cidade');
+console.log(dados?.path); // .cidade
+console.log(dados?.request); // null
+```
+
+Em um projeto que consuma a compilação de `dev`, instale também o pacote opcional `@jeancarloem/dslens` pelo [ativo da release v0.1.0](https://github.com/Lexenora/DSLens/releases/tag/v0.1.0).
+
+```sh
+npm install --ignore-scripts https://github.com/Lexenora/DSLens/releases/download/v0.1.0/jeancarloem-dslens-0.1.0.tgz
+```
+
+A revisão [394b3c11](https://github.com/Lexenora/DSLens/tree/394b3c1148b5550d1ec294873ee157c06fbe921d) usa a licença MPL-2.0. O SHA-256 do arquivo é `95c7131071680a5655a2557f803a7d4a325a4678824d56734d1ba642f9cef447`. O [lock de desenvolvimento](./package-lock.json) fixa a origem e a integridade SHA-512.
+
 ## Assinatura de cada artefato
 
 Cada arquivo de código, tipo ou fonte consumível gerado incorpora um bloco `FormulaKitSignature/v1` exclusivo da própria superfície. A assinatura ultracompacta omite nomes dispensáveis de parâmetros e contém somente identidade, exports, tipos estruturais indispensáveis e hash canônico. `dist/manifest.json` associa cada artefato ao SHA-256 de seus bytes, tamanho, formato, target e assinatura.
@@ -149,7 +171,7 @@ npm pack --dry-run
 
 ## Release e publicação
 
-A [release v0.1.0](https://github.com/Lexenora/FormulaKit/releases/tag/v0.1.0) e o [pacote npm](https://www.npmjs.com/package/@jeancarloem/formulakit) correspondem à primeira publicação. Na branch `dev`, os quatro predicados básicos, `IF` e as correções de limites de máscaras aguardam publicação. Os predicados numéricos, a integração DSLens e a variante Rust/WASM ainda estão planejados. Consulte os [contratos especializados](./RCF.md#23-contratos-especializados-em-preparação) para acompanhar os critérios de entrega.
+A [release v0.1.0](https://github.com/Lexenora/FormulaKit/releases/tag/v0.1.0) e o [pacote npm](https://www.npmjs.com/package/@jeancarloem/formulakit) correspondem à primeira publicação. Na branch `dev`, os predicados básicos e numéricos, `IF`, as correções de limites de máscaras, o guia de formatação e o adaptador opcional DSLens aguardam publicação. A variante Rust/WASM está planejada. Consulte os [contratos especializados](./RCF.md#23-contratos-especializados-em-preparação) para acompanhar os critérios de entrega.
 
 O fluxo de pacote usa `npm run release -- <versão>` e o workflow `release.yml` em `dev`. O parâmetro `--dry-run` verifica a preparação local. Antes do primeiro envio, confirme o perfil de empacotamento do produto, o vínculo do Trusted Publisher com `Lexenora/FormulaKit` e as chaves de procedência. A [lacuna do empacotador compartilhado](https://github.com/Axiotrel/agents.md/issues/23) afeta a montagem do pacote de consumidor.
 

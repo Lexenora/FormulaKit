@@ -4,7 +4,7 @@
 
 [Formatação de números e máscaras de texto](./formatacao.md)
 
-Versão documentada: `0.1.0`. Declarações próprias documentadas: 175. Os níveis `advanced` também reexportam integralmente `basic`.
+Versão documentada: `0.1.0`. Declarações próprias documentadas: 176. Os níveis `advanced` também reexportam integralmente `basic`.
 
 ## math
 
@@ -3099,3 +3099,29 @@ Parâmetros:
 - `weights`: Pesos inteiros aplicados aos dígitos.
 
 Retorno: `true` quando conta por módulo escolhido e pesos explícitos quando usar módulo 11; caso contrário, `false`.
+
+
+## Adaptador opcional DSLens
+
+Use o subpath `/dslens` com `@jeancarloem/dslens@0.1.0` instalado. A análise é síncrona.
+
+### `parseDslExpression`
+
+Analisa uma expressão com o parser oficial do DSLens sem executar a requisição. Disponível apenas no subpath opcional `@jeancarloem/formulakit/dslens` e na versão para navegador.
+
+```ts
+parseDslExpression(source: string): ParsedDslExpression | null
+```
+
+Parâmetros:
+
+- `source`: Expressão completa, incluindo a URL e o seletor.
+
+Retorno: O resultado original do parser ou `null` quando a expressão é inválida.
+
+Exemplo:
+
+```ts
+import { parseDslExpression } from "@jeancarloem/formulakit/dslens";
+parseDslExpression('${"https://example.org/dados.json"}.cidade')?.path; // ".cidade"
+```

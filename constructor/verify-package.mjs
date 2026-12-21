@@ -31,4 +31,10 @@ for (const file of ["provenance/keys/v1.json", "dist/provenance/index.mjs", "dis
 for (const file of ["docs/API.md", "docs/formatacao.md"]) {
   if (!result.files.some((entry) => entry.path === file)) throw new Error(`PACKAGE_DOCUMENTATION_MISSING:${file}`);
 }
+const files = new Set(result.files.map(({ path }) => path));
+for (const file of ["dist/dslens/index.mjs", "dist/dslens/index.cjs", "dist/browser/dslens/index.mjs",
+  "dist/dslens/index.d.ts", "dist/types/dslens.d.ts", "dist/source/dslens.ts"]) {
+  if (!files.has(file)) throw new Error(`PACKAGE_DSLENS_MISSING:${file}`);
+}
+if ([...files].some((file) => file.startsWith("node_modules/"))) throw new Error("PACKAGE_BUNDLED_DEPENDENCY");
 console.log(JSON.stringify({ code: "FORMULAKIT_PACKAGE_OK", files: result.files.length, name: result.name, version: result.version }));

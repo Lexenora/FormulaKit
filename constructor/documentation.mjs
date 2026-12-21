@@ -230,8 +230,9 @@ async function generateDocumentation() {
   if (diagnostics.length) throw new Error(ts.formatDiagnostics(diagnostics, { getCanonicalFileName: (value) => value, getCurrentDirectory: () => ROOT, getNewLine: () => "\n" }));
   const sections = [];
   let declarationCount = 0;
-  for (const scope of SCOPES) {
-    const files = [path.join(SOURCE_ROOT, scope, "basic.ts"), path.join(SOURCE_ROOT, scope, "advanced.ts")];
+  for (const scope of [...SCOPES, "dslens"]) {
+    const adapter = scope === "dslens";
+    const files = adapter ? [path.join(SOURCE_ROOT, "dslens.ts")] : [path.join(SOURCE_ROOT, scope, "basic.ts"), path.join(SOURCE_ROOT, scope, "advanced.ts")];
     if (scope === "text") files.push(path.join(SOURCE_ROOT, scope, "mask.ts"));
     const scopeDeclarations = [];
     const exportsByLevel = new Map();
@@ -256,6 +257,11 @@ async function generateDocumentation() {
       const failures = declaration.throws.length ? `\nFalhas:\n\n${declaration.throws.map((failure) => `- ${failure}`).join("\n")}\n` : "";
       return `### \`${declaration.name}\`\n\n${declaration.summary}\n\n\`\`\`ts\n${declaration.signature}\n\`\`\`\n${parameters ? `\nParâmetros:\n\n${parameters}\n` : ""}${declaration.returns ? `\nRetorno: ${declaration.returns}\n` : ""}${failures}${examples}`;
     }).join("\n\n");
+    if (adapter) {
+      if (scopeDeclarations.length !== 1 || scopeDeclarations[0].name !== "parseDslExpression") throw new Error("DOC_DSLENS_DIVERGENTE");
+      sections.push("## Adaptador opcional DSLens\n\nUse o subpath `/dslens` com `@jeancarloem/dslens@0.1.0` instalado. A análise é síncrona.\n\n" + body);
+      continue;
+    }
     sections.push(`## ${scope}\n\nNíveis cumulativos: \`basic ⊆ advanced\`.\n\nExports de \`basic\` (${basicExports.length}): ${basicExports.map((name) => `\`${name}\``).join(", ")}.\n\nExports de \`advanced\` (${advancedExports.length}): ${advancedExports.map((name) => `\`${name}\``).join(", ")}.\n\n${body}`);
   }
   const markdown = `# API pública do FormulaKit\n\n> Arquivo gerado automaticamente. Não edite manualmente. Fonte: comentários TSDoc em \`src/\`.\n\n[Formatação de números e máscaras de texto](./formatacao.md)\n\nVersão documentada: \`${packageMetadata.version}\`. Declarações próprias documentadas: ${declarationCount}. Os níveis \`advanced\` também reexportam integralmente \`basic\`.\n\n${sections.join("\n\n")}`.trimEnd() + "\n";

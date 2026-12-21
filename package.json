@@ -33,6 +33,11 @@
       "import": "./dist/provenance/index.mjs",
       "require": "./dist/provenance/index.cjs"
     },
+    "./dslens": {
+      "types": "./dist/dslens/index.d.ts",
+      "import": "./dist/dslens/index.mjs",
+      "require": "./dist/dslens/index.cjs"
+    },
     "./provenance/keys": "./provenance/keys/v1.json",
     "./browser/combinations/*": {
       "types": "./dist/combinations/*.d.ts",
@@ -239,7 +244,16 @@
     "agent:editorial": "node .ia.rules/core/runtime/scripts/editorial-authoring.js",
     "agent:spoken": "node .ia.rules/core/runtime/scripts/spoken-normalization.js"
   },
+  "peerDependencies": {
+    "@jeancarloem/dslens": "0.1.0"
+  },
+  "peerDependenciesMeta": {
+    "@jeancarloem/dslens": {
+      "optional": true
+    }
+  },
   "devDependencies": {
+    "@jeancarloem/dslens": "https://github.com/Lexenora/DSLens/releases/download/v0.1.0/jeancarloem-dslens-0.1.0.tgz",
     "@microsoft/tsdoc": "0.16.0",
     "esbuild": "0.28.2",
     "marked": "18.0.9",

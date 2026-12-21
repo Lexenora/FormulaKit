@@ -83,7 +83,7 @@ resultado=Critérios 1–3 e 10 em Portabilidade, 4–6 em DSLens, 7–9 e 11–
 verificacoes=agent:rcf e rcf-trace 210/209, agent:verify, links e cinco casos do leitor.
 pendencias=Validação do desenvolvedor. Implementação autorizada no adendo 06 da FT-014.
 
-FT-011|nome=Implementações independentes e paridade|tipo=implementacao_codigo|escopo=tecnico|prioridade=alta|status=pendente|criado_em=2026-12-20T14:01:11-03:00
+FT-011|nome=Implementações independentes e paridade|tipo=implementacao_codigo|escopo=tecnico|prioridade=alta|status=em_andamento|criado_em=2026-12-20T14:01:11-03:00
 objetivo=Entregar o adaptador DSLens, o binário Rust/WASM e a interface de consumo independente.
 origem=.ia.rules/state/requests/FT-010/request.md
 origem_hash=68d5c62a31394930aa0c0464d7a28abf8159a4e810cf4c2a8ba8ad1447ba3e17
@@ -99,8 +99,9 @@ dependencias=FT-010, FT-012, FT-014
 autorizacao_codigo=humana|registrada_em=2026-12-20T17:27:30.264Z|fonte=.ia.rules/state/requests/FT-014/adendo-06.md|sha256=dd43382921d09d1b54c91bf2374510529aa1684593d86c4c197c164da97331e5|base=2a8d893ad9e93e169537477d2da605395327335c
 testes=.ia.rules/state/requests/FT-014/adendo-07.md
 aceite=Vetores comuns e isolados, tipos, falhas, importação parcial e consumo dos dois pacotes por runtime.
-1/2 Execução [pendente]
-  1/1 Validar DSLens por subpath e compilar Rust para wasm32-unknown-unknown [pendente]
+1/2 Execução [em_andamento]
+  1/2 Validar DSLens por subpath [em_andamento]
+  2/2 Compilar Rust para wasm32-unknown-unknown [pendente]
 2/2 Integração e validação [pendente]
   1/1 Comparar o catálogo com FT-013 e validar artefatos nos ambientes homologados [pendente]
 

@@ -11,6 +11,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { brotliCompressSync, gzipSync } from "node:zlib";
 import { build as esbuild } from "esbuild";
+import ts from "typescript-api";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const sourceRoot = path.join(root, "src");
@@ -62,7 +63,11 @@ function customTypes(content) {
 function resolveDeclaration(from, specifier) { const candidate = path.resolve(path.dirname(from), specifier).replace(/\.(?:m?js|cjs)$/u, ".d.ts"); if (!candidate.startsWith(path.join(targetRoot, "types") + path.sep)) throw new Error(`TYPE_REFERENCE_INVALID:${specifier}`); return candidate; }
 /** Produz assinatura mínima a partir do `.d.ts` canônico emitido. */
 function describeDeclaration(file) {
-  const cached = descriptionCache.get(file); if (cached) return cached; const x = {}; const t = {}; const result = { x, t }; descriptionCache.set(file, result); const content = fs.readFileSync(file, "utf8"); const imports = new Map();
+  const cached = descriptionCache.get(file); if (cached) return cached; const x = {}; const t = {}; const result = { x, t }; descriptionCache.set(file, result);
+  // Exemplos em TSDoc podem conter imports e exports que não fazem parte da API.
+  const source = ts.createSourceFile(file, fs.readFileSync(file, "utf8"), ts.ScriptTarget.Latest);
+  const content = source.statements.map((statement) => statement.getText(source)).join("\n");
+  const imports = new Map();
   for (const match of content.matchAll(/import \{([^}]+)\} from ["']([^"']+)["'];/gu)) { const target = describeDeclaration(resolveDeclaration(file, match[2])); for (const item of splitTopLevel(match[1])) { const parts = item.split(/\s+as\s+/u).map((part) => part.trim()); imports.set(parts[1] ?? parts[0], { name: parts[0], target }); } }
   for (const match of content.matchAll(/export \* from ["']([^"']+)["'];/gu)) Object.assign(x, describeDeclaration(resolveDeclaration(file, match[1])).x), Object.assign(t, describeDeclaration(resolveDeclaration(file, match[1])).t);
   for (const match of content.matchAll(/export \* as ([A-Za-z_$][\w$]*) from ["']([^"']+)["'];/gu)) x[match[1]] = ["v", "namespace"];
@@ -101,14 +106,15 @@ for (const scope of config.scopes) {
 }
 entries.push({ key: "index", source: "index.ts", scope: "full", level: "advanced" });
 entries.push({ key: "provenance", source: "provenance.ts", scope: "provenance", level: "single" });
+entries.push({ key: "dslens", source: "dslens.ts", scope: "dslens", level: "single" });
 
 /** Constrói um módulo ou bundle em formato declarado e incorpora assinatura exclusiva. */
 async function bundle(entry, outfile, format, browser = false) {
   const description = entry.description ?? (browser && entry.key === "index" ? describe("browser.ts") : describe(entry.source)); const id = `${packageData.name}@${packageData.version}/${entry.key}#${browser ? "browser-" : ""}${format}:es${config.ecmascript.resolved}`; const surface = signature(id, description);
   const stdin = browser ? { contents: `import { registerArtifactManifest } from "./src/manifest.ts";\nregisterArtifactManifest(${JSON.stringify(surface)});\nexport * from "./src/${entry.source}";`, resolveDir: root, sourcefile: `browser-${entry.key.replaceAll("/", "-")}.ts`, loader: "ts" } : entry.virtual ? { contents: entry.virtual, resolveDir: root, sourcefile: `${entry.key}.ts`, loader: "ts" } : undefined;
-  const result = await esbuild({ absWorkingDir: root, banner: { js: BANNER }, bundle: true, entryPoints: stdin ? undefined : [path.join(sourceRoot, entry.source)], format: "esm", legalComments: "inline", minify: true, outfile, platform: "neutral", sourcemap: "external", stdin, target: `es${config.ecmascript.resolved}`, treeShaking: true, write: false });
+  const result = await esbuild({ absWorkingDir: root, banner: { js: BANNER }, bundle: true, entryPoints: stdin ? undefined : [path.join(sourceRoot, entry.source)], external: entry.key === "dslens" ? ["@jeancarloem/dslens"] : [], format: format === "cjs" ? "cjs" : "esm", legalComments: "inline", minify: true, outfile, platform: format === "cjs" ? "node" : "neutral", sourcemap: "external", stdin, target: `es${config.ecmascript.resolved}`, treeShaking: true, write: false });
   const code = result.outputFiles.find((file) => !file.path.endsWith(".map")); const map = result.outputFiles.find((file) => file.path.endsWith(".map")); if (!code) throw new Error(`BUILD_OUTPUT_MISSING:${entry.key}`);
-  let text = code.text; let mapBytes = map?.contents; if (format === "cjs") { const cjs = await esbuild({ absWorkingDir: root, banner: { js: BANNER }, bundle: true, entryPoints: stdin ? undefined : [path.join(sourceRoot, entry.source)], format: "cjs", legalComments: "inline", minify: true, outfile, platform: "node", sourcemap: "external", stdin, target: `es${config.ecmascript.resolved}`, treeShaking: true, write: false }); const cjsCode = cjs.outputFiles.find((file) => !file.path.endsWith(".map")); if (!cjsCode) throw new Error(`BUILD_CJS_MISSING:${entry.key}`); text = cjsCode.text; mapBytes = cjs.outputFiles.find((file) => file.path.endsWith(".map"))?.contents; }
+  const text = code.text; const mapBytes = map?.contents;
   await output(outfile, signed(text, surface)); await record(outfile, id, surface, browser ? "browser-esm" : format, entry.scope, entry.level); if (mapBytes) await signedMap(`${outfile}.map`, mapBytes, outfile, entry.scope, entry.level); return surface;
 }
 
